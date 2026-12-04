@@ -1,0 +1,30 @@
+{
+ "note": "explanation only; the sources are the individual",
+ "knobs": {
+  "constant_and_index_propagation": false,
+  "fusion_options": {
+   "pre_grad_fusion_options": {
+    "normalization_pass": {}
+   }
+  },
+  "allow_buffer_reuse": false,
+  "max_fusion_unique_io_buffers": 4,
+  "decode_act_l2_retain": 64,
+  "small_m_gemm_stream_kernel": [
+   16,
+   "gate_up"
+  ],
+  "gemm_out_pitch_pad_by_role": {
+   "n_gt_k": 64
+  },
+  "combo_pointwise_merge": "level_all_pointwise",
+  "act_region_kernels": 2,
+  "norm_reduction_passes": "two_pass",
+  "rope_rotate_keep_whole": 1,
+  "small_m_blas_route": [
+   16,
+   "n_ge_4k"
+  ],
+  "norm_side_pointwise_kernels": 0
+ }
+}

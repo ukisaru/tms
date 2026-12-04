@@ -1,0 +1,31 @@
+{
+ "status": "assigned",
+ "factors": [
+  {
+   "id": "F001",
+   "setting": {
+    "max_rows": 16,
+    "target": "MLP up-projection (4096 x 28672)"
+   },
+   "effect_alone_percent": -0.51
+  },
+  {
+   "id": "F002",
+   "setting": {
+    "max_rows": 64,
+    "target": "all kernels of middle and last"
+   },
+   "effect_alone_percent": -0.33
+  },
+  {
+   "id": "F003",
+   "setting": {
+    "XBLOCK": 1024,
+    "num_warps": 4
+   },
+   "effect_alone_percent": -0.06,
+   "note": "not resolved"
+  }
+ ],
+ "kind": "measured, sum of compiled fragments, ratio to stock"
+}

@@ -1,0 +1,34 @@
+title: "[Reproduction] "
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Path of the individual you measured.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Reproduced
+        - Partly reproduced
+        - Not reproduced
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: GPU, cloud instance if any, driver, CUDA, PyTorch, vLLM.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Measured values
+      description: Stock, individual, ratio, number of runs, clock. Attach the result files if you can.
+    validations:
+      required: true

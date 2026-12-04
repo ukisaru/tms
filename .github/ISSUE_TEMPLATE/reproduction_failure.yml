@@ -1,0 +1,44 @@
+name: Reproduction failure
+description: A package does not run, or the speed does not reproduce.
+labels: ["reproduction"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Path of the individual, e.g. gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - Does not run
+        - Runs, but slower than reported
+        - Runs, but the output is not correct
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: GPU, driver, CUDA, Python, PyTorch, vLLM. Paste the output of the environment check.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: precalibration
+    attributes:
+      label: precalibration.json
+      description: Output of common/measurement/precalibrate.py, if you ran it.
+      render: json
+  - type: textarea
+    id: details
+    attributes:
+      label: Commands and output
+      description: What you ran, and the full error or the measured values.
+      render: text
+    validations:
+      required: true

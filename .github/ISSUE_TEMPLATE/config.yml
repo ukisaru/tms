@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and performance discussion
+    url: https://github.com/ukisaru/tms/discussions
+    about: Ask about factors, results and measurement here.
+  - name: Request an optimization for your environment
+    url: https://github.com/ukisaru/tms/discussions/categories/optimization-requests
+    about: Name the GPU, model and software versions.
+  - name: Collaboration and commercial use
+    url: https://tugw.jp
+    about: Contact ukiuki@tugw.jp. Do not post private details in public issues.

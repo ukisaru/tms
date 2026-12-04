@@ -1,0 +1,31 @@
+title: "[Request] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public requests only. For private models or environments, contact ukiuki@tugw.jp. We do not promise to take every request or a delivery date."
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: e.g. NVIDIA L4 (AWS g6.4xlarge)
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Hugging Face ID and precision, e.g. Qwen/Qwen3-8B, bf16
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Software versions
+      description: PyTorch, vLLM, CUDA
+  - type: textarea
+    id: workload
+    attributes:
+      label: Workload
+      description: Batch size, input and output lengths, what you want to improve (latency, throughput, memory).
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+{
+ "status": "draft, not an end-to-end measurement",
+ "workload": {
+  "batch": 16,
+  "input_tokens": 2048,
+  "output_tokens": 64
+ },
+ "fragment_time": {
+  "kind": "measured, sum of compiled fragments, one measurement",
+  "individual_us": 13197429.703,
+  "stock_us": 13339554.083,
+  "ratio_to_stock": 0.989346
+ },
+ "correctness": {
+  "check": "output comparison with stock",
+  "result": "pass",
+  "worst_relative_error": 0.004545
+ },
+ "fragment_time_repeated": {
+  "kind": "measured, sum of compiled fragments, ratio to stock in the same request",
+  "measurements": 9,
+  "machines": 5,
+  "median_percent": -0.968,
+  "lowest_percent": -1.052,
+  "highest_percent": -0.887
+ },
+ "gpu_memory": {
+  "kind": "measured, MiB, weights and KV cache excluded",
+  "measurements": 8,
+  "stock": {
+   "peak_working_8192_tokens": {
+    "first": 304,
+    "middle": 736,
+    "last": 736
+   },
+   "cuda_graph_estimate": 406
+  },
+  "individual": {
+   "peak_working_8192_tokens": {
+    "first": 306,
+    "middle": 738,
+    "last": 738
+   },
+   "cuda_graph_estimate": 408
+  },
+  "difference": {
+   "peak_working_8192_tokens": {
+    "first": 2,
+    "middle": 2,
+    "last": 2
+   },
+   "cuda_graph_estimate": 2
+  },
+  "kv_cache_in_vllm": "not measured"
+ }
+}

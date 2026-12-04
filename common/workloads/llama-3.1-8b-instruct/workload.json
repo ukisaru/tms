@@ -1,0 +1,11 @@
+{
+  "model": "Llama-3.1-8B-Instruct",
+  "dtype": "bfloat16",
+  "batch": 16,
+  "input_tokens": 2048,
+  "output_tokens": 64,
+  "max_model_len": 2176,
+  "kv_bytes_per_token": 131072,
+  "prompt_seed": 0,
+  "engine_seed": 0
+}
