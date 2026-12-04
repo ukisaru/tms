@@ -29,7 +29,13 @@
 | NVIDIA L40S (AWS g6e) | [gpus/g6e_l40s/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g6e_l40s/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | not yet | not yet |
 | NVIDIA RTX PRO 4500 Blackwell Server Edition (AWS g7) | [gpus/g7_rtxpro4500/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g7_rtxpro4500/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | not yet | not yet |
 
-## Every file
+## Individuals
+
+| Individual | GPU | Environment and model | Status |
+|---|---|---|---|
+| [001](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001) | NVIDIA L4 | vllm-0.31.0__llama-3.1-8b-instruct | draft, not an end-to-end measurement |
+
+## Every file (except the files inside each individual)
 
 | File | Content |
 |---|---|
@@ -44,18 +50,6 @@
 | [common/measurement/PRECALIBRATION.md](common/measurement/PRECALIBRATION.md) | Purpose and steps of the pre-calibration: clock, GPU memory, stock spread |
 | [common/measurement/precalibrate.py](common/measurement/precalibrate.py) | Runs the pre-calibration (clock / memory / spread) on one GPU and writes precalibration.json |
 | [common/workloads/llama-3.1-8b-instruct/workload.json](common/workloads/llama-3.1-8b-instruct/workload.json) | model, batch, token lengths, seeds |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/FACTORS.md](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/FACTORS.md) | why the individual is faster: factors, where, measured effect; GPU memory against stock |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/README.md](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/README.md) | summary |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/factors.json](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/factors.json) | IDs of the factors used, with their settings |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/knobs.json](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/knobs.json) | knob values (explanation) |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/manifest.json](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/manifest.json) | ID, GPU, environment, model, hash of every file |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/results.json](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/results.json) | measured values (speed and GPU memory), kind of measurement, conditions |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/first.diff](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/first.diff) | difference from stock, first fragment |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/last.diff](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/last.diff) | difference from stock, last fragment |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/middle.diff](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/diff/middle.diff) | difference from stock, middle fragment |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/first.py](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/first.py) | generated source, first fragment |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/last.py](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/last.py) | generated source, last fragment |
-| [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/middle.py](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001/source/middle.py) | generated source, middle fragment |
 | [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/first.py](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/first.py) | generated source, first fragment |
 | [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/hashes.json](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/hashes.json) | hash of every stock source |
 | [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/last.py](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/stock/last.py) | generated source, last fragment |
