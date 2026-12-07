@@ -1,0 +1,51 @@
+{
+ "note": "explanation only; the sources are the individual",
+ "knobs": {
+  "inplace_buffers": false,
+  "allow_buffer_reuse": false,
+  "kwarps_kxblock": [
+   2,
+   256
+  ],
+  "gateup_interleave_cols": 64,
+  "compile_autotune_example_shrink": "no_compile_time_autotune_first (first fragment only: triton.autotune_at_compile_time is False; autotune at run time with the real arguments)",
+  "act_big_load_evict_last_sel": "evict_last for the second half only",
+  "middle_norm1_block_ptr": "off",
+  "small_m_gemm_stream_cfg_by_shape": {
+   "T": 16,
+   "cfg": {
+    "4096x4096": [
+     32,
+     128,
+     4,
+     4,
+     2
+    ],
+    "14336x4096": [
+     32,
+     128,
+     4,
+     4,
+     4
+    ],
+    "4096x6144": [
+     32,
+     128,
+     4,
+     4,
+     1
+    ],
+    "4096x28672": [
+     64,
+     128,
+     4,
+     4,
+     1
+    ]
+   }
+  },
+  "decode_act_l2_retain": 16,
+  "rope_rotate_keep_whole": 1,
+  "order_max_applications": 1
+ }
+}

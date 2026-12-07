@@ -25,7 +25,7 @@
 | GPU | Folder | Conditions | Stock sources | Individuals |
 |---|---|---|---|---|
 | NVIDIA A10G (AWS g5) | [gpus/g5_a10g/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g5_a10g/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | not yet | not yet |
-| NVIDIA L4 (AWS g6) | [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | 4 | 1 |
+| NVIDIA L4 (AWS g6) | [gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | 4 | 3 |
 | NVIDIA L40S (AWS g6e) | [gpus/g6e_l40s/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g6e_l40s/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | not yet | not yet |
 | NVIDIA RTX PRO 4500 Blackwell Server Edition (AWS g7) | [gpus/g7_rtxpro4500/vllm-0.31.0__llama-3.1-8b-instruct](gpus/g7_rtxpro4500/vllm-0.31.0__llama-3.1-8b-instruct) | not yet | not yet | not yet |
 
@@ -34,6 +34,8 @@
 | Individual | GPU | Environment and model | Status |
 |---|---|---|---|
 | [001](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001) | NVIDIA L4 | vllm-0.31.0__llama-3.1-8b-instruct | draft, not an end-to-end measurement |
+| [002](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/002) | NVIDIA L4 | vllm-0.31.0__llama-3.1-8b-instruct | draft, not an end-to-end measurement |
+| [003](gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/003) | NVIDIA L4 | vllm-0.31.0__llama-3.1-8b-instruct | draft, not an end-to-end measurement |
 
 ## Every file (except the files inside each individual)
 

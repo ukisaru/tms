@@ -1,0 +1,58 @@
+{
+ "status": "draft, not an end-to-end measurement",
+ "selection": "fastest individual whose GPU memory is not above stock",
+ "workload": {
+  "batch": 16,
+  "input_tokens": 2048,
+  "output_tokens": 64
+ },
+ "fragment_time": {
+  "kind": "measured, sum of compiled fragments, one measurement",
+  "individual_us": 13194491.357,
+  "stock_us": 13342189.275,
+  "ratio_to_stock": 0.98893
+ },
+ "correctness": {
+  "check": "output comparison with stock",
+  "result": "pass",
+  "worst_relative_error": 0.006024
+ },
+ "gpu_memory": {
+  "kind": "measured, MiB, from the fragment measurement; weights and KV cache excluded",
+  "working_memory_used": {
+   "individual": 1774.0,
+   "stock": 1774.0,
+   "percent": 0.0
+  },
+  "peak_working_8192_tokens": {
+   "individual": {
+    "first": 304,
+    "middle": 736,
+    "last": 736
+   },
+   "stock": {
+    "first": 304,
+    "middle": 736,
+    "last": 736
+   }
+  },
+  "compile_time_peak": {
+   "individual": {
+    "first": 1130,
+    "middle": 800,
+    "last": 800
+   },
+   "stock": {
+    "first": 1130,
+    "middle": 800,
+    "last": 800
+   }
+  },
+  "cuda_graph_estimate": {
+   "individual": 406,
+   "stock": 406
+  },
+  "kv_cache_in_vllm": "not measured"
+ },
+ "repeated_measurements": "none yet (one measurement)"
+}

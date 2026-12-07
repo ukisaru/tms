@@ -1,0 +1,21 @@
+{
+ "id": "003",
+ "gpu": "NVIDIA L4",
+ "environment": "common/environment/vllm-0.31.0",
+ "model": "llama-3.1-8b-instruct",
+ "sources": "source/",
+ "stock": "../../stock/",
+ "sha256": {
+  "source": {
+   "first.py": "8456b51e3a31bd691eddabede5a6fb7952419a622f8dfbe6061e02dd6ed018a0",
+   "middle.py": "b167a4703f99e59a0c5a01144a7688019d8b9e74ea80e3f1e055b8efe3189a9b",
+   "last.py": "a70ee68da887140d88e863cb131e77545e6e70233ebf3209c503716afe6c924c"
+  },
+  "stock": {
+   "first.py": "78b3c8c0e4cb014a01d83cd1ec87613e91a1cc7f2ae167c09cf5b89ae5392997",
+   "middle.py": "34180db43a05d4f27304cb779acb23c2bef2c803e110f8c784ce7f5dd84698fc",
+   "last.py": "d6ff18a1ace86456576a321dff7c02df662435631e6f73ceab484bc7bf93f4af"
+  }
+ },
+ "launch_settings": "fixed, one per kernel"
+}

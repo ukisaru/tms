@@ -1,0 +1,41 @@
+{
+ "note": "explanation only; the sources are the individual",
+ "knobs": {
+  "constant_and_index_propagation": false,
+  "allow_buffer_reuse": false,
+  "layout_pad": [
+   0.3,
+   8,
+   1
+  ],
+  "last_norm_reduce_read_once": "read twice",
+  "small_variant_launch_config": [
+   "X256 w4",
+   "X1 R4096 w4",
+   64
+  ],
+  "compile_autotune_example_shrink": "embedding_table_rows_1 (example table of shape (1,4096), example indices filled with 0)",
+  "act_big_load_evict_last_sel": "evict_last for the second half only",
+  "norm_passes_by_stream_count": "one_pass_if_streams<=2_else_two_pass",
+  "decode_act_l2_retain": 64,
+  "small_m_gemm_stream_kernel": [
+   16,
+   "gate_up"
+  ],
+  "norm_reduction_config_by_rows": [
+   64,
+   [
+    1,
+    1024,
+    8
+   ],
+   [
+    1,
+    4096,
+    8
+   ]
+  ],
+  "reread_eviction_hint": "keep_reread",
+  "rope_table_gather_split": "split (the gather becomes its own kernel)"
+ }
+}
