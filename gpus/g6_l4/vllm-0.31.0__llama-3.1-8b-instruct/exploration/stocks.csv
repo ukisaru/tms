@@ -1,0 +1,7 @@
+stock,machine,full_s,time_reduction_percent,working_memory_mib,memory_change_percent
+default,,19.329,0.0,1774.0,0.0
+max-autotune,1,19.32145,0.039,1774.0,0.0
+max-autotune,2,19.32116,0.041,1774.0,0.0
+max-autotune,3,19.32126,0.04,1774.0,0.0
+max-autotune,4,19.31932,0.05,1774.0,0.0
+max-autotune,5,19.3199,0.047,1774.0,0.0
