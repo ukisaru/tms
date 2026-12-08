@@ -1,6 +1,9 @@
 # TMS — machine-discovered speedups over stock, per GPU × model × software version
 
 **We automatically discover new ways to optimize computational performance.**
+
+![TMS Optimization Discovery Map](docs/discovery_map.png)
+
 For every GPU, model and PyTorch / vLLM version, we find generated sources that beat that environment's own stock, publish them with the factors behind them, and keep adding environments.
 
 ## Results vs. stock
