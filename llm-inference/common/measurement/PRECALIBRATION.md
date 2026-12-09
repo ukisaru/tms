@@ -22,7 +22,7 @@ python precalibrate.py memory --model /path/to/Llama-3.1-8B-Instruct
 python precalibrate.py spread --model /path/to/Llama-3.1-8B-Instruct
 ```
 
-Linux, the Python of the environment in `common/environment`, and root or password-less `sudo` for `nvidia-smi`. `clock` replaces earlier results of all steps; each step refuses to start until the previous one is ready. The clock lock is released at the end, also after an error. If the process is killed with SIGKILL, release it with `sudo nvidia-smi -rgc`. A clock lock that was set before is not restored.
+Linux, the Python of the environment in `../environment`, and root or password-less `sudo` for `nvidia-smi`. `clock` replaces earlier results of all steps; each step refuses to start until the previous one is ready. The clock lock is released at the end, also after an error. If the process is killed with SIGKILL, release it with `sudo nvidia-smi -rgc`. A clock lock that was set before is not restored.
 
 | Command | What it does | Takes |
 |---|---|---|

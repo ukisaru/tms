@@ -1,0 +1,35 @@
+{
+ "note": "One entry per cell of the Optimization Discovery Map. README, the map image and tugw.jp are generated from this file.",
+ "hardware": [
+  {"id": "g5_a10g", "vendor": "NVIDIA", "label": "g5", "name": "NVIDIA A10G (AWS g5)"},
+  {"id": "g6_l4", "vendor": "NVIDIA", "label": "g6", "name": "NVIDIA L4 (AWS g6)"},
+  {"id": "g6e_l40s", "vendor": "NVIDIA", "label": "g6e", "name": "NVIDIA L40S (AWS g6e)"},
+  {"id": "g7_rtxpro4500", "vendor": "NVIDIA", "label": "g7", "name": "NVIDIA RTX PRO 4500 (AWS g7)"},
+  {"id": "amd_1", "vendor": "AMD", "label": ""},
+  {"id": "amd_2", "vendor": "AMD", "label": ""},
+  {"id": "apple_1", "vendor": "Apple", "label": ""},
+  {"id": "apple_2", "vendor": "Apple", "label": ""},
+  {"id": "aws_1", "vendor": "AWS", "label": ""}
+ ],
+ "workloads": [
+  {"id": "llm-inference", "name": "LLM Inference", "icon": "layers", "rows": [
+    {"id": "llama-3.1-8b-instruct__torch-2.13", "title": "Llama 8B", "sub": "PyTorch 2.13"},
+    {"id": "llama-3.1-8b-instruct__torch-2.10", "title": "Llama 8B", "sub": "PyTorch 2.10"},
+    {"id": "qwen__torch-2.13", "title": "Qwen", "sub": "PyTorch 2.13"}]},
+  {"id": "video-generation", "name": "Video Generation", "icon": "film", "rows": [{"id": "video", "title": "", "sub": ""}]},
+  {"id": "moe-inference", "name": "MoE Inference", "icon": "moe", "rows": [{"id": "moe", "title": "", "sub": ""}]},
+  {"id": "training", "name": "Training", "icon": "cap", "rows": [{"id": "training", "title": "", "sub": ""}]}
+ ],
+ "cells": [
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6_l4", "state": "results",
+   "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.13 · vLLM 0.31.0",
+   "faster_pct": 1.003, "less_memory_pct": 10.91, "configurations": 230985,
+   "factors": ["F001", "F002", "F003"], "date": "2026-12-08",
+   "path": "llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g5_a10g", "state": "in_progress"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6e_l40s", "state": "in_progress"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g7_rtxpro4500", "state": "in_progress"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.10", "hw": "g5_a10g", "state": "in_progress"},
+  {"workload": "video-generation", "row": "video", "hw": "g5_a10g", "state": "in_progress"}
+ ]
+}

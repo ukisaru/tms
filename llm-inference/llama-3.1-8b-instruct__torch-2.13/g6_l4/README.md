@@ -1,0 +1,29 @@
+# LLM Inference · Llama 3.1 8B Instruct · NVIDIA L4 (AWS g6)
+
+PyTorch 2.13 · vLLM 0.31.0 · exploration data of 2026-12-08 · chart: https://tugw.jp/r/g6_l4__vllm-0.31.0__llama-3.1-8b-instruct/
+
+## Result vs. stock
+
+**Same memory → 1.0% faster. Same speed → 10.9% less memory.**
+
+| | Time | Time reduction vs. stock | GPU working memory |
+|---|---|---|---|
+| Stock (vLLM as is) | 19.329 s | 0 | 1774 MiB |
+| Stock with Inductor max-autotune (5 machines) | 19.319 – 19.321 s | +0.04 – +0.05% | 1774 MiB |
+| [002](individuals/002) (speed) | 19.169 s | +0.83% | 1774 MiB (±0%) |
+| [003](individuals/003) (memory) | 19.191 s | +0.71% | 1580.5 MiB (−10.9%) |
+
+Time is the exploration-stage estimated inference time; memory is GPU working memory, not total GPU memory. Definitions: [exploration/README.md](exploration/README.md).
+
+## Factors
+
+[F001](../../../factors/F001_small_batch_streaming_gemm.md) small-M GEMM · [F002](../../../factors/F002_decode_activation_l2_retention.md) L2 retention of activations in decode · [F003](../../../factors/F003_rope_thread_load.md) rotary-embedding launch setting. Measured effects per individual: `individuals/<id>/FACTORS.md`.
+
+## Folders
+
+| Folder | Content |
+|---|---|
+| [stock/](stock) | stock generated sources of this cell |
+| [individuals/](individuals) | generated sources, diff against stock, measured values, factors |
+| [exploration/](exploration) | all explored configurations, the two stocks, individuals 002 and 003 |
+| [../../common/](../../common) | environment, workload, measurement procedure shared by LLM inference cells |

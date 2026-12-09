@@ -27,10 +27,10 @@ F001 and F002, alone and together, and the F003 setting leave all four unchanged
 
 | Factor | Alone | Where the time is saved |
 |---|---|---|
-| [F001](../../../../../common/factors/F001_small_batch_streaming_gemm.md) small-batch streaming GEMM | **-0.51%** | decode, MLP up-projection |
-| [F002](../../../../../common/factors/F002_decode_activation_l2_retention.md) L2 retention of activations in decode | **-0.33%** | decode, all middle and last kernels |
+| [F001](../../../../../factors/F001_small_batch_streaming_gemm.md) small-batch streaming GEMM | **-0.51%** | decode, MLP up-projection |
+| [F002](../../../../../factors/F002_decode_activation_l2_retention.md) L2 retention of activations in decode | **-0.33%** | decode, all middle and last kernels |
 | F001 + F002 (9 measurements, 2 machines) | **-0.89%** (-0.99 to -0.85%) | decode -117 ms, prefill -1 ms |
-| [F003](../../../../../common/factors/F003_rope_thread_load.md) rotary-embedding launch setting | -0.06%, not resolved | prefill |
+| [F003](../../../../../factors/F003_rope_thread_load.md) rotary-embedding launch setting | -0.06%, not resolved | prefill |
 
 F001 and F002 are close to additive (0.51 + 0.33 = 0.84 against 0.89 measured together) and make up about nine tenths of the total. The decode gain per middle fragment is 1.9% + 1.2%, 3.1% measured together, 3.3% in 001.
 

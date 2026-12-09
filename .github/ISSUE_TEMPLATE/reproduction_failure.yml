@@ -6,7 +6,7 @@ body:
     id: package
     attributes:
       label: Package
-      description: Path of the individual, e.g. gpus/g6_l4/vllm-0.31.0__llama-3.1-8b-instruct/individuals/001
+      description: Path of the individual, e.g. llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/individuals/002
     validations:
       required: true
   - type: dropdown
@@ -32,7 +32,7 @@ body:
     id: precalibration
     attributes:
       label: precalibration.json
-      description: Output of common/measurement/precalibrate.py, if you ran it.
+      description: Output of llm-inference/common/measurement/precalibrate.py, if you ran it.
       render: json
   - type: textarea
     id: details
