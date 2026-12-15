@@ -1,0 +1,12 @@
+--- generated_before.py (B)
++++ generated_after.py (D)
+@@ -120,7 +120,8 @@
+     stream0 = get_raw_stream(0)
+ stream0 = get_raw_stream(0)
+ arg2_1 = generate_example_value((8192,), (1,), 'cuda:0', torch.int64, 0, (8192,))
+-arg0_1 = generate_example_value((128256, 4096), (4096, 1), 'cuda:0', torch.bfloat16, 0, (128256, 4096))
++arg2_1.zero_()
++arg0_1 = generate_example_value((1, 4096), (4096, 1), 'cuda:0', torch.bfloat16, 0, (1, 4096))
+ arg3_1 = generate_example_value((4096,), (1,), 'cuda:0', torch.bfloat16, 0, (4096,))
+ buf1 = generate_example_value((8192, 4096), (4096, 1), 'cuda:0', torch.bfloat16, 0, (8192, 4096))
+ with torch.cuda._DeviceGuard(0):

@@ -1,0 +1,132 @@
+==== condition B: allocations >= 64 MiB during the first call (compile + run) ====
+
+
+alloc 1050673152 bytes (1002.0 MiB)
+    torch/_dynamo/testing.py:467 rand_strided
+    torch/_inductor/select_algorithm.py:6685 generate_example_value
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+  freed 0.042 s later, at:
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+    torch/_inductor/compile_fx.py:3020 compile_fx_forward
+    torch/_inductor/compile_fx.py:3455 fw_compiler_base
+
+alloc 67108864 bytes (64.0 MiB)
+    torch/_dynamo/testing.py:467 rand_strided
+    torch/_inductor/select_algorithm.py:6685 generate_example_value
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+  freed 0.040 s later, at:
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+    torch/_inductor/compile_fx.py:3020 compile_fx_forward
+    torch/_inductor/compile_fx.py:3455 fw_compiler_base
+
+alloc 67108864 bytes (64.0 MiB)
+    <inductor-cache>/tmp1unzd6_b/4j/c4jwyrlbwvlnmj7se4ikuejzana7yjyclh6yiry3ssbrzzoeeapl.py:135 call
+    <repro-dir>/repro.py:48 forward
+    torch/_inductor/output_code.py:891 __call__
+    torch/_functorch/_aot_autograd/runtime_wrappers.py:1206 runtime_wrapper
+    torch/_functorch/aot_autograd.py:1288 forward
+    torch/_dynamo/eval_frame.py:1653 _fn
+    <repro-dir>/repro.py:44 forward
+    torch/nn/modules/module.py:1799 _call_impl
+    torch/nn/modules/module.py:1788 _wrapped_call_impl
+    torch/_dynamo/eval_frame.py:1364 compile_wrapper
+    torch/nn/modules/module.py:1799 _call_impl
+    torch/nn/modules/module.py:1788 _wrapped_call_impl
+    torch/_dynamo/eval_frame.py:661 __call__
+    <repro-dir>/repro.py:112 run_one
+  not freed while recording
+
+==== condition D: allocations >= 64 MiB during the first call (compile + run) ====
+
+
+alloc 67108864 bytes (64.0 MiB)
+    torch/_dynamo/testing.py:467 rand_strided
+    torch/_inductor/select_algorithm.py:6685 generate_example_value
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+  freed 0.039 s later, at:
+    torch/_inductor/codegen/wrapper.py:3941 generate_and_run_autotune_block
+    <repro-dir>/repro.py:64 wrapped
+    torch/_inductor/codegen/wrapper.py:3842 _generate
+    torch/_inductor/codegen/wrapper.py:3757 generate
+    torch/_inductor/graph.py:3122 codegen
+    torch/_inductor/graph.py:3179 _compile_to_module
+    torch/_inductor/graph.py:3173 compile_to_module
+    torch/_inductor/compile_fx.py:1971 codegen_and_compile
+    torch/_inductor/compile_fx.py:2228 fx_codegen_and_compile
+    torch/_inductor/compile_fx.py:1343 _compile_fx_inner
+    torch/_dynamo/repro/after_aot.py:329 debug_wrapper
+    torch/_inductor/compile_fx.py:1116 compile_fx_inner
+    torch/_inductor/compile_fx.py:3020 compile_fx_forward
+    torch/_inductor/compile_fx.py:3455 fw_compiler_base
+
+alloc 67108864 bytes (64.0 MiB)
+    <inductor-cache>/tmpww4kxdm4/ro/crooduke5l2salrcgu7a565ox3aqc7hrczrvkpobuiepbqdqz54h.py:135 call
+    <repro-dir>/repro.py:48 forward
+    torch/_inductor/output_code.py:891 __call__
+    torch/_functorch/_aot_autograd/runtime_wrappers.py:1206 runtime_wrapper
+    torch/_functorch/aot_autograd.py:1288 forward
+    torch/_dynamo/eval_frame.py:1653 _fn
+    <repro-dir>/repro.py:44 forward
+    torch/nn/modules/module.py:1799 _call_impl
+    torch/nn/modules/module.py:1788 _wrapped_call_impl
+    torch/_dynamo/eval_frame.py:1364 compile_wrapper
+    torch/nn/modules/module.py:1799 _call_impl
+    torch/nn/modules/module.py:1788 _wrapped_call_impl
+    torch/_dynamo/eval_frame.py:661 __call__
+    <repro-dir>/repro.py:110 run_one
+  not freed while recording

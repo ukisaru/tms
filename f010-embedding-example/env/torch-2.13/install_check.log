@@ -1,0 +1,12 @@
+== vllm-0.31.0 install (extra: none) 09:20:54
+INSTALL_RC=0
+== vllm-0.31.0 check 09:27:18
+Python 3.12.3
+2.13.0+cu130 13.0 3.7.1 0.31.0
+IMPORT_RC=0
+packages: OK
+Expected from the fourth line: `2.13.0+cu130 13.0 3.7.1 0.31.0`
+== vllm-0.31.0 wheels 09:27:25
+DOWNLOAD_RC=0
+199
+ENVTEST_DONE vllm-0.31.0

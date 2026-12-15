@@ -1,0 +1,3 @@
+mode,ok,kv_cache_gib,max_concurrency,peak_activation_gib,startup_s,time_s_1,time_s_2,time_s_3,f010_graphs_shrunk,f010_graphs_compiled,gpu_before
+stock,True,12.03,43.76,1.06,259.1,99.135,99.149,99.118,0,33,"NVIDIA RTX PRO 4500 Blackwell Server Edition, 595.112.07, 180 MHz, 405 MHz, 17.52 W, 29, 0 MiB"
+f010,True,12.28,44.24,0.81,123.6,99.166,99.187,99.159,1,33,"NVIDIA RTX PRO 4500 Blackwell Server Edition, 595.112.07, 720 MHz, 12501 MHz, 33.82 W, 57, 0 MiB"

@@ -1,0 +1,2458 @@
+V1215 08:50:01.105000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d56e30c500c5399c6f23c7d40a7aef0b"}
+	{
+	"name": "dynamo",
+	"ts": 1797324601105659.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.106000 34766 torch/_logging/_internal.py:1397] {"artifact": {"name": "torch_version", "encoding": "json"}, "has_payload": "3af9a1b828e192681da46df02b3a105e"}
+	{
+	"pytorch_version": "2.16.0+cu132",
+	"commit": "45d493881136f4234be1b6e5420c23fb308055ea",
+	"oss": true
+	}
+V1215 08:50:01.107000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "f585c64208f2b99de5dc4971a6f4de4c"}
+	{
+	"name": "entire_frame_compile",
+	"ts": 1797324601107563.8,
+	"args": {
+	"fn_name": "_compile.compile_inner",
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.108000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/convert_frame.py", 0]}
+V1215 08:50:01.109000 34766 torch/_logging/structured.py:28] {"str": ["<repro-dir>/repro.py", 1]}
+V1215 08:50:01.109000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/eval_frame.py", 2]}
+V1215 08:50:01.109000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/nn/modules/module.py", 3]}
+V1215 08:50:01.109000 34766 torch/_dynamo/convert_frame.py:311] {"dynamo_start": {"stack": [{"line": 275, "name": "<module>", "filename": 1, "loc": "main()"}, {"line": 271, "name": "main", "filename": 1, "loc": "(run_one if a.cmd == 'one' else run_all)(a)"}, {"line": 112, "name": "run_one", "filename": 1, "loc": "y = fn(ids)"}, {"line": 661, "name": "__call__", "filename": 2, "loc": "return super().__call__(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 1364, "name": "compile_wrapper", "filename": 2, "loc": "result = fn(*args, **kwargs)"}, {"line": 44, "name": "forward", "filename": 1}]}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.110000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "58184cbd629f73f6986b04e09be1a096"}
+	{
+	"name": "compile_attempt_0",
+	"ts": 1797324601110365.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.115000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d7c95a124f5e3a4d4a12d847dc09b84d"}
+	{
+	"name": "bytecode_tracing",
+	"ts": 1797324601115086.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.156000 34766 torch/_subclasses/meta_utils.py:302] {"describe_storage": {"id": 0, "describer_id": 0, "size": 1050673152}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.157000 34766 torch/_subclasses/meta_utils.py:541] {"describe_tensor": {"id": 0, "ndim": 2, "dtype": "torch.bfloat16", "device": "device(type='cuda', index=0)", "size": [128256, 4096], "dynamo_hint_overrides": {}, "is_leaf": true, "requires_grad": true, "is_parameter": true, "stride": [4096, 1], "storage": 0, "view_func": "_CustomViewFunc(func=<built-in method _view_func_unsafe of Parameter object at 0x6fffc8dca760>)", "describer_id": 0}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.157000 34766 torch/_subclasses/meta_utils.py:2412] {"describe_source": {"describer_id": 0, "id": 0, "source": "L['self']._modules['embed']._parameters['weight']"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.173000 34766 torch/_subclasses/meta_utils.py:302] {"describe_storage": {"id": 1, "describer_id": 0, "size": 65536}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.173000 34766 torch/_subclasses/meta_utils.py:541] {"describe_tensor": {"id": 1, "ndim": 1, "dtype": "torch.int64", "device": "device(type='cuda', index=0)", "size": [8192], "dynamo_dynamic_indices": [0], "dynamo_hint_overrides": {}, "is_leaf": true, "stride": [1], "storage": 1, "view_func": "_CustomViewFunc(func=<built-in method _view_func_unsafe of Tensor object at 0x6ffedce54d20>)", "describer_id": 0}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.173000 34766 torch/_subclasses/meta_utils.py:2412] {"describe_source": {"describer_id": 0, "id": 1, "source": "L['ids']"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.203000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/nn/modules/sparse.py", 4]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_utils_internal.py", 5]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/bytecode_transformation.py", 6]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/symbolic_convert.py", 7]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/lazy.py", 8]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/nn_module.py", 9]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/functions.py", 10]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/torch.py", 11]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/torch_function.py", 12]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/utils.py", 13]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/base.py", 14]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/variables/builder.py", 15]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_subclasses/fake_tensor.py", 16]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_subclasses/meta_utils.py", 17]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/fx/experimental/recording.py", 18]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/fx/experimental/symbolic_shapes.py", 19]}
+V1215 08:50:01.208000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_logging/_internal.py", 20]}
+V1215 08:50:01.208000 34766 torch/fx/experimental/symbolic_shapes.py:6105] {"create_symbol": {"symbol": "s23", "val": "8192", "vr": "[2, int_oo]", "source": "L['ids'].size()[0]", "user_stack": [{"line": 45, "name": "forward", "filename": 1, "loc": "h = self.embed(ids)"}, {"line": 189, "name": "forward", "filename": 4, "loc": "return F.embedding("}], "stack": [{"line": 275, "name": "<module>", "filename": 1, "loc": "main()"}, {"line": 271, "name": "main", "filename": 1, "loc": "(run_one if a.cmd == 'one' else run_all)(a)"}, {"line": 112, "name": "run_one", "filename": 1, "loc": "y = fn(ids)"}, {"line": 661, "name": "__call__", "filename": 2, "loc": "return super().__call__(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 1364, "name": "compile_wrapper", "filename": 2, "loc": "result = fn(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 2782, "name": "__call__", "filename": 0, "loc": "result = self._torchdynamo_orig_backend("}, {"line": 800, "name": "__call__", "filename": 0, "loc": "result = _compile("}, {"line": 2211, "name": "_compile", "filename": 0, "loc": "guarded_code, tracer_output = compile_inner(code, one_graph, hooks)"}, {"line": 169, "name": "wrapper_function", "filename": 5, "loc": "return function(*args, **kwargs)"}, {"line": 1783, "name": "compile_inner", "filename": 0, "loc": "result = _compile_inner(code, one_graph, hooks)"}, {"line": 1843, "name": "_compile_inner", "filename": 0, "loc": "dynamo_output = compile_frame("}, {"line": 1674, "name": "compile_frame", "filename": 0, "loc": "bytecode, tracer_output = transform_code_object(code, transform)"}, {"line": 1703, "name": "transform_code_object", "filename": 6, "loc": "tracer_output = transformations(instructions, code_options)"}, {"line": 1645, "name": "transform", "filename": 0, "loc": "tracer_output = trace_frame("}, {"line": 379, "name": "_fn", "filename": 0, "loc": "return fn(*args, **kwargs)"}, {"line": 1003, "name": "trace_frame", "filename": 0, "loc": "run_tracer()"}, {"line": 984, "name": "run_tracer", "filename": 0, "loc": "tracer.run()"}, {"line": 2272, "name": "run", "filename": 7, "loc": "while self.step():"}, {"line": 1933, "name": "step", "filename": 7, "loc": "self.dispatch_table[inst.opcode](self, inst)"}, {"line": 1182, "name": "wrapper", "filename": 7, "loc": "return inner_fn(self, inst)"}, {"line": 4944, "name": "CALL", "filename": 7, "loc": "self._call(inst)"}, {"line": 4935, "name": "_call", "filename": 7, "loc": "self.call_function(fn, args, kwargs)"}, {"line": 1822, "name": "call_function", "filename": 7, "loc": "self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]"}, {"line": 741, "name": "realize_and_forward", "filename": 8, "loc": "return getattr(self.realize(), name)(*args, **kwargs)"}, {"line": 1514, "name": "call_function", "filename": 9, "loc": "return fn_vt.call_function(tx, [self] + list(args), kwargs)"}, {"line": 1103, "name": "call_function", "filename": 10, "loc": "return super().call_function(tx, args, kwargs)"}, {"line": 586, "name": "call_function", "filename": 10, "loc": "return tx.inline_user_function_return("}, {"line": 1850, "name": "inline_user_function_return", "filename": 7, "loc": "return InliningInstructionTranslator.inline_call("}, {"line": 6198, "name": "inline_call", "filename": 7, "loc": "return tracer.inline_call_()"}, {"line": 6440, "name": "inline_call_", "filename": 7, "loc": "self.run()"}, {"line": 2272, "name": "run", "filename": 7, "loc": "while self.step():"}, {"line": 1933, "name": "step", "filename": 7, "loc": "self.dispatch_table[inst.opcode](self, inst)"}, {"line": 1182, "name": "wrapper", "filename": 7, "loc": "return inner_fn(self, inst)"}, {"line": 4944, "name": "CALL", "filename": 7, "loc": "self._call(inst)"}, {"line": 4935, "name": "_call", "filename": 7, "loc": "self.call_function(fn, args, kwargs)"}, {"line": 1822, "name": "call_function", "filename": 7, "loc": "self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]"}, {"line": 741, "name": "realize_and_forward", "filename": 8, "loc": "return getattr(self.realize(), name)(*args, **kwargs)"}, {"line": 4039, "name": "call_function", "filename": 11, "loc": "if self.torch_function_override_enabled(tx, args, kwargs):"}, {"line": 5032, "name": "torch_function_override_enabled", "filename": 11, "loc": ") and can_dispatch_torch_function(tx, args, kwargs)"}, {"line": 535, "name": "can_dispatch_torch_function", "filename": 12, "loc": "has_overridden_args = any("}, {"line": 536, "name": "<genexpr>", "filename": 12, "loc": "has_torch_function(arg) for arg in _get_all_args(args, kwargs)"}, {"line": 5797, "name": "has_torch_function", "filename": 13, "loc": "if isinstance(vt, TensorWithTFOverrideVariable):"}, {"line": 1806, "name": "__instancecheck__", "filename": 14, "loc": "return instance.lazy_isinstance(self)  # pyrefly: ignore[missing-attribute]"}, {"line": 195, "name": "lazy_isinstance", "filename": 8, "loc": "return type.__instancecheck__(cls, self.realize())"}, {"line": 188, "name": "realize", "filename": 8, "loc": "self._cache.realize()"}, {"line": 52, "name": "realize", "filename": 8, "loc": "self.vt = builder.VariableBuilder("}, {"line": 1192, "name": "__call__", "filename": 15, "loc": "return self._call_impl(value)"}, {"line": 1213, "name": "_call_impl", "filename": 15, "loc": "vt = self._wrap(value)"}, {"line": 1526, "name": "_wrap", "filename": 15, "loc": "return type_dispatch(self, value)"}, {"line": 3610, "name": "wrap_tensor", "filename": 15, "loc": "example_value = wrap_to_fake_tensor_and_record("}, {"line": 5602, "name": "wrap_to_fake_tensor_and_record", "filename": 15, "loc": "return _wrap_to_fake_tensor_and_record_impl("}, {"line": 5707, "name": "_wrap_to_fake_tensor_and_record_impl", "filename": 15, "loc": "fake_e = wrap_fake_exception("}, {"line": 3701, "name": "wrap_fake_exception", "filename": 13, "loc": "return fn()"}, {"line": 5708, "name": "<lambda>", "filename": 15, "loc": "lambda: tx.fake_mode.from_tensor("}, {"line": 4309, "name": "from_tensor", "filename": 16, "loc": "return self.fake_tensor_converter.from_real_tensor("}, {"line": 1456, "name": "from_real_tensor", "filename": 16, "loc": "out = self.meta_converter("}, {"line": 2432, "name": "__call__", "filename": 17, "loc": "r = self.meta_tensor("}, {"line": 2073, "name": "meta_tensor", "filename": 17, "loc": ") = sym_sizes_strides_storage_offset(t, source, symbolic_context)"}, {"line": 1190, "name": "sym_sizes_strides_storage_offset", "filename": 17, "loc": "return shape_env._create_symbolic_sizes_strides_storage_offset("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 5384, "name": "_create_symbolic_sizes_strides_storage_offset", "filename": 19, "loc": "size: list[sympy.Expr] = self._produce_dyn_sizes_from_int_tuple("}, {"line": 4970, "name": "_produce_dyn_sizes_from_int_tuple", "filename": 19, "loc": "sym = self.create_symbol("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 6105, "name": "create_symbol", "filename": 19, "loc": "trace_structured("}, {"line": 1566, "name": "trace_structured", "filename": 20, "loc": "record[name] = metadata_fn()"}]}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.257000 34766 torch/_subclasses/meta_utils.py:302] {"describe_storage": {"id": 2, "describer_id": 0, "size": 8192}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.257000 34766 torch/_subclasses/meta_utils.py:541] {"describe_tensor": {"id": 8, "ndim": 1, "dtype": "torch.bfloat16", "device": "device(type='cuda', index=0)", "size": [4096], "dynamo_hint_overrides": {}, "is_leaf": true, "requires_grad": true, "is_parameter": true, "stride": [1], "storage": 2, "view_func": "_CustomViewFunc(func=<built-in method _view_func_unsafe of Parameter object at 0x6ffedce55720>)", "describer_id": 0}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.257000 34766 torch/_subclasses/meta_utils.py:2412] {"describe_source": {"describer_id": 0, "id": 8, "source": "L['self']._parameters['norm_w']"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:01.260000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6091dc56d5ee704e1bd2c0359ee3c970"}
+	{
+	"name": "bytecode_tracing",
+	"ts": 1797324601260184.5,
+	"args": {
+	"compile_id": "0/0",
+	"get_fake_value_time_s": 0.033217942,
+	"create_proxy_time_s": 0.016878304,
+	"wrap_to_fake_tensor_and_record_time_s": 0.041120802,
+	"variable_builder_call_time_s": 0.089488123
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.261000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "df57b4ceaef4bf9412d36dcf42e86555"}
+	{
+	"name": "insert_deferred_runtime_asserts",
+	"ts": 1797324601261156.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.263000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "3d0814a9c9d29f590833be79f32953cb"}
+	{
+	"name": "insert_deferred_runtime_asserts",
+	"ts": 1797324601263147.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.264000 34766 torch/_dynamo/output_graph.py:3285] {"dynamo_output_graph": {"sizes": {"l_self_modules_embed_parameters_weight_": [128256, 4096], "l_ids_": ["s23"], "l_self_parameters_norm_w_": [4096], "h": ["s23", 4096], "x": ["s23", 4096], "pow_1": ["s23", 4096], "mean": ["s23", 1], "add": ["s23", 1], "rsqrt": ["s23", 1], "x_1": ["s23", 4096], "to": ["s23", 4096], "to_1": [4096], "mul_1": ["s23", 4096]}}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "62a4e5ed1a37ea518a128d0e2bd20989"}
+	class GraphModule(torch.nn.Module):
+	    def forward(self, L_self_modules_embed_parameters_weight_: "bf16[128256, 4096][4096, 1]cuda:0", s23: "Sym(s23)", L_ids_: "i64[s23][1]cuda:0", L_self_parameters_norm_w_: "bf16[4096][1]cuda:0"):
+	        l_self_modules_embed_parameters_weight_ = L_self_modules_embed_parameters_weight_
+	        l_ids_ = L_ids_
+	        l_self_parameters_norm_w_ = L_self_parameters_norm_w_
+	
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        h: "bf16[s23, 4096][4096, 1]cuda:0" = torch.nn.functional.embedding(l_ids_, l_self_modules_embed_parameters_weight_, None, None, 2.0, False, False);  l_ids_ = l_self_modules_embed_parameters_weight_ = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        x: "f32[s23, 4096][4096, 1]cuda:0" = h.float();  h = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = x.pow(2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = pow_1.mean(-1, keepdim = True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = mean + 1e-05;  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.rsqrt(add);  add = None
+	        x_1: "f32[s23, 4096][4096, 1]cuda:0" = x * rsqrt;  x = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        to: "bf16[s23, 4096][4096, 1]cuda:0" = x_1.to(torch.bfloat16);  x_1 = None
+	        to_1: "bf16[4096][1]cuda:0" = l_self_parameters_norm_w_.to(torch.bfloat16);  l_self_parameters_norm_w_ = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = to * to_1;  to = to_1 = None
+	        return (mul_1,)
+	
+V1215 08:50:01.266000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "48a15c4501731016fd2e0e6b02fa969b"}
+	{
+	"name": "backend_compile",
+	"ts": 1797324601266046.0,
+	"args": {
+	"fn_name": "OutputGraph.call_user_compiler",
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:01.891000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "00f724c74fefd5ca9512019f30ff58dd"}
+	{
+	"name": "inductor_codecache_torch_key",
+	"ts": 1797324601891461.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.053000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "8e7f8651feda612aef5a215cb2cfb758"}
+	{
+	"name": "inductor_codecache_torch_key",
+	"ts": 1797324602053652.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.403000 34766 torch/_inductor/compile_fx.py:3124] {"artifact": {"name": "before_pre_grad_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "83b643f8eafe26761223658e9bb4733e"}
+	class GraphModule(torch.nn.Module):
+	    def forward(self, L_self_modules_embed_parameters_weight_: "bf16[128256, 4096][4096, 1]cuda:0", s23: "Sym(s23)", L_ids_: "i64[s23][1]cuda:0", L_self_parameters_norm_w_: "bf16[4096][1]cuda:0"):
+	        l_self_modules_embed_parameters_weight_ = L_self_modules_embed_parameters_weight_
+	        l_ids_ = L_ids_
+	        l_self_parameters_norm_w_ = L_self_parameters_norm_w_
+	
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        h: "bf16[s23, 4096][4096, 1]cuda:0" = torch.nn.functional.embedding(l_ids_, l_self_modules_embed_parameters_weight_, None, None, 2.0, False, False);  l_ids_ = l_self_modules_embed_parameters_weight_ = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        x: "f32[s23, 4096][4096, 1]cuda:0" = h.float();  h = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = x.pow(2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = pow_1.mean(-1, keepdim = True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = mean + 1e-05;  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.rsqrt(add);  add = None
+	        x_1: "f32[s23, 4096][4096, 1]cuda:0" = x * rsqrt;  x = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        to: "bf16[s23, 4096][4096, 1]cuda:0" = x_1.to(torch.bfloat16);  x_1 = None
+	        to_1: "bf16[4096][1]cuda:0" = l_self_parameters_norm_w_.to(torch.bfloat16);  l_self_parameters_norm_w_ = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = to * to_1;  to = to_1 = None
+	        return (mul_1,)
+	
+	
+	 # graph id: 123139082032704
+V1215 08:50:02.404000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "eee9220366737f4150a2adc1e917d43c"}
+	{
+	"name": "_recursive_pre_grad_passes",
+	"ts": 1797324602404146.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.407000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "248e9b292508af4cf9a74ad866d4557f"}
+	{
+	"name": "pass.pre_grad_passes.group_batch_fusion_passes",
+	"ts": 1797324602407426.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.407000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2cd5a8e4329831b38588e2099b99be7b"}
+	{
+	"name": "pass.pre_grad_passes.group_batch_fusion_passes",
+	"ts": 1797324602407570.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.407000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "88446e9319eb45e6c7d4270b6d2d885b"}
+	{
+	"name": "pass.pre_grad_passes.efficient_conv_bn_eval_pass",
+	"ts": 1797324602407701.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.407000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "36cb4ac3aa7ca264ee804bb028583eb8"}
+	{
+	"name": "pass.pre_grad_passes.efficient_conv_bn_eval_pass",
+	"ts": 1797324602407872.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.408000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "7ecd8f1399bd208a50fd5a3dccf2be11"}
+	{
+	"name": "pass.pre_grad_passes.apply_gumbel_max_trick_pass",
+	"ts": 1797324602408004.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.408000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "1aa4e9258583a7b121ebd8860fbb421e"}
+	{
+	"name": "pass.pre_grad_passes.apply_gumbel_max_trick_pass",
+	"ts": 1797324602408151.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.409000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "62a696ebc86d87b3b7cb61be2ea541dc"}
+	{
+	"name": "_recursive_pre_grad_passes",
+	"ts": 1797324602409347.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.410000 34766 torch/_inductor/compile_fx.py:3155] {"artifact": {"name": "after_pre_grad_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "83b643f8eafe26761223658e9bb4733e"}
+	class GraphModule(torch.nn.Module):
+	    def forward(self, L_self_modules_embed_parameters_weight_: "bf16[128256, 4096][4096, 1]cuda:0", s23: "Sym(s23)", L_ids_: "i64[s23][1]cuda:0", L_self_parameters_norm_w_: "bf16[4096][1]cuda:0"):
+	        l_self_modules_embed_parameters_weight_ = L_self_modules_embed_parameters_weight_
+	        l_ids_ = L_ids_
+	        l_self_parameters_norm_w_ = L_self_parameters_norm_w_
+	
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        h: "bf16[s23, 4096][4096, 1]cuda:0" = torch.nn.functional.embedding(l_ids_, l_self_modules_embed_parameters_weight_, None, None, 2.0, False, False);  l_ids_ = l_self_modules_embed_parameters_weight_ = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        x: "f32[s23, 4096][4096, 1]cuda:0" = h.float();  h = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = x.pow(2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = pow_1.mean(-1, keepdim = True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = mean + 1e-05;  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.rsqrt(add);  add = None
+	        x_1: "f32[s23, 4096][4096, 1]cuda:0" = x * rsqrt;  x = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        to: "bf16[s23, 4096][4096, 1]cuda:0" = x_1.to(torch.bfloat16);  x_1 = None
+	        to_1: "bf16[4096][1]cuda:0" = l_self_parameters_norm_w_.to(torch.bfloat16);  l_self_parameters_norm_w_ = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = to * to_1;  to = to_1 = None
+	        return (mul_1,)
+	
+	
+	 # graph id: 123139082032704
+V1215 08:50:02.410000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "739d356b262a15bd8ea8ce8b9e4c30f6"}
+	{
+	"name": "create_aot_dispatcher_function",
+	"ts": 1797324602410482.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.413000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "05fbaf3e9c62cee30d51c99c5fc5c7da"}
+	{
+	"name": "aot_collect_metadata",
+	"ts": 1797324602413935.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.424000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6e2fe7a4e7453801f4b449383111b1fb"}
+	{
+	"name": "aot_collect_metadata",
+	"ts": 1797324602424649.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.441000 34766 torch/_functorch/_aot_autograd/graph_capture.py:436] {"artifact": {"name": "aot_forward_graph_fw_metadata", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "8763be64057b9199d973ceea67b0ef22"}
+	ViewAndMutationMeta(input_info=[InputAliasInfo(is_leaf=True,
+	                                              mutates_data=False,
+	                                              mutates_metadata=False,
+	                                              mutations_hidden_from_autograd=True,
+	                                              mutations_under_no_grad_or_inference_mode=False,
+	                                              mutation_inductor_storage_resize=False,
+	                                              mutates_storage_metadata=False,
+	                                              mutation_is_shallow_copy_data=False,
+	                                              requires_grad=True,
+	                                              keep_input_mutations=True),
+	                               InputAliasInfo(is_leaf=False,
+	                                              mutates_data=False,
+	                                              mutates_metadata=False,
+	                                              mutations_hidden_from_autograd=False,
+	                                              mutations_under_no_grad_or_inference_mode=False,
+	                                              mutation_inductor_storage_resize=False,
+	                                              mutates_storage_metadata=False,
+	                                              mutation_is_shallow_copy_data=False,
+	                                              requires_grad=False,
+	                                              keep_input_mutations=True),
+	                               InputAliasInfo(is_leaf=True,
+	                                              mutates_data=False,
+	                                              mutates_metadata=False,
+	                                              mutations_hidden_from_autograd=True,
+	                                              mutations_under_no_grad_or_inference_mode=False,
+	                                              mutation_inductor_storage_resize=False,
+	                                              mutates_storage_metadata=False,
+	                                              mutation_is_shallow_copy_data=False,
+	                                              requires_grad=False,
+	                                              keep_input_mutations=True),
+	                               InputAliasInfo(is_leaf=True,
+	                                              mutates_data=False,
+	                                              mutates_metadata=False,
+	                                              mutations_hidden_from_autograd=True,
+	                                              mutations_under_no_grad_or_inference_mode=False,
+	                                              mutation_inductor_storage_resize=False,
+	                                              mutates_storage_metadata=False,
+	                                              mutation_is_shallow_copy_data=False,
+	                                              requires_grad=True,
+	                                              keep_input_mutations=True)],
+	                    output_info=[OutputAliasInfo(output_type=<OutputType.non_alias: 1>,
+	                                                raw_type=<class 'torch._subclasses.functional_tensor.FunctionalTensor'>,
+	                                                base_idx=None,
+	                                                dynamic_dims={0},
+	                                                requires_grad=False,
+	                                                requires_grad_for_backward=False,
+	                                                view_meta_sequence=None)],
+	                    num_intermediate_bases=0,
+	                    keep_input_mutations=True,
+	                    traced_tangents=[],
+	                    traced_tangents_descs=[],
+	                    subclass_inp_meta=[PlainTensorMeta(unwrapped_idx=0,
+	                                                      memory_format=None,
+	                                                      size_symbol_placeholders=(),
+	                                                      stride_symbol_placeholders=()),
+	                                      PlainTensorMeta(unwrapped_idx=1,
+	                                                      memory_format=None,
+	                                                      size_symbol_placeholders=(),
+	                                                      stride_symbol_placeholders=()),
+	                                      PlainTensorMeta(unwrapped_idx=2,
+	                                                      memory_format=None,
+	                                                      size_symbol_placeholders=(),
+	                                                      stride_symbol_placeholders=()),
+	                                      PlainTensorMeta(unwrapped_idx=3,
+	                                                      memory_format=None,
+	                                                      size_symbol_placeholders=(),
+	                                                      stride_symbol_placeholders=())],
+	                    subclass_fw_graph_out_meta=[PlainTensorMeta(unwrapped_idx=0,
+	                                                               memory_format=None,
+	                                                               size_symbol_placeholders=(),
+	                                                               stride_symbol_placeholders=())],
+	                    subclass_tangent_meta=[],
+	                    traced_tangent_metas=None,
+	                    num_symints_saved_for_bw=None,
+	                    num_tensors_saved_with_no_vc_check=None,
+	                    num_opaque_objects_saved_for_bw=None,
+	                    saved_tensor_is_graph_input=[],
+	                    grad_enabled_mutation=None,
+	                    deterministic=False,
+	                    static_input_indices=[0, 3],
+	                    act_input_paths=[],
+	                    tokens={},
+	                    indices_of_inputs_that_requires_grad_with_mutations_in_bw=[],
+	                    bw_donated_idxs=None,
+	                    num_backward_tokens=0,
+	                    num_graphsafe_rng_states=0,
+	                    graphsafe_rng_state_index=None,
+	                    graphsafe_rng_device=None,
+	                    mutated_inp_stream_indices=[],
+	                    compile_id_str=None,
+	                    tangent_source_stack_traces=None,
+	                    disable_saved_tensors_hooks=None)
+V1215 08:50:02.443000 34766 torch/_functorch/_aot_autograd/graph_capture.py:454] {"aot_inference_graph": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "eb0bf3692c8d0ed03c9e3dac7ecc8eaf"}
+	class <lambda>(torch.nn.Module):
+	    def forward(
+	        self,
+	        arg0_1: "bf16[128256, 4096][4096, 1]cuda:0",  # PlainAOTInput(idx=0)
+	        arg1_1: "Sym(s23)",  # PlainAOTInput(idx=1)
+	        arg2_1: "i64[s23][1]cuda:0",  # PlainAOTInput(idx=2)
+	        arg3_1: "bf16[4096][1]cuda:0",  # PlainAOTInput(idx=3)
+	    ):
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        embedding: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        convert_element_type: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        convert_element_type_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (
+	            mul_1,  # PlainAOTOutput(idx=0)
+	        )
+	
+V1215 08:50:02.444000 34766 torch/_functorch/_aot_autograd/graph_compile.py:381] {"artifact": {"name": "torch._functorch.config", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6be1ac32c4d755753ab0bd93176e5ca8"}
+	{
+	"TYPE_CHECKING": false,
+	"_save_config_ignore": [
+	"joint_custom_pass",
+	"activation_memory_budget_runtime_estimator",
+	"activation_memory_budget_solver"
+	],
+	"functionalize_rng_ops": false,
+	"fake_tensor_allow_meta": true,
+	"debug_assert": false,
+	"debug_partitioner": false,
+	"decompose_custom_triton_ops": true,
+	"static_weight_shapes": true,
+	"treat_parameters_as_free_to_save": true,
+	"cse": true,
+	"unsafe_treat_script_objects_as_zero_size": false,
+	"enable_autograd_cache": true,
+	"autograd_cache_allow_custom_autograd_functions": false,
+	"bundled_autograd_cache": false,
+	"bypass_autograd_cache_key": false,
+	"autograd_cache_normalize_inputs": true,
+	"check_custom_op_aliasing": true,
+	"error_on_custom_op_aliasing": false,
+	"enable_remote_autograd_cache": null,
+	"view_replay_for_aliased_outputs": true,
+	"max_dist_from_bw": 1000,
+	"ban_recompute_used_far_apart": true,
+	"ban_recompute_long_fusible_chains": true,
+	"ban_recompute_materialized_backward": true,
+	"ban_recompute_not_in_allowlist": true,
+	"ban_recompute_reductions": true,
+	"recompute_views": false,
+	"is_non_builtin_to_include": false,
+	"remat_using_tags_for_fwd_loss_bwd_graph": true,
+	"activation_memory_budget": 1.0,
+	"activation_memory_budget_require_full_coverage": true,
+	"visualize_memory_budget_pareto": false,
+	"memory_budget_pareto_dir": null,
+	"aggressive_recomputation": false,
+	"enable_activation_offloading": false,
+	"activation_offload_separate_stream": false,
+	"activation_offload_sink_wait": false,
+	"activation_reload_prefetch": false,
+	"activation_offload_cpu_gpu_bw": 50.0,
+	"fake_tensor_allow_unsafe_data_ptr_access": true,
+	"unlift_effect_tokens": true,
+	"custom_op_default_layout_constraint": "needs_exact_strides",
+	"fake_tensor_crossref": false,
+	"fake_tensor_propagate_real_tensors": false,
+	"backward_pass_autocast": "same_as_forward",
+	"donated_buffer": true,
+	"torch_compile_graph_format": "svg",
+	"generate_fake_kernels_from_real_mismatches": false,
+	"fake_tensor_prefer_device_type": null,
+	"graphsafe_rng_functionalization": true,
+	"force_non_lazy_backward_lowering": false,
+	"_test_disable_functionalization": true,
+	"strict_autograd_cache": false,
+	"unsafe_allow_optimization_of_collectives": false,
+	"disable_guess_zero_tangent_for_mutated_input_subclass": false,
+	"guess_tangent_strides_as_outputs": true,
+	"_sync_decision_cross_ranks": false,
+	"_sync_cache_decision_cross_ranks": false,
+	"saved_tensors_hooks_filtering_mode": "donated",
+	"force_autograd_cache": false,
+	"selective_decompose": false,
+	"enable_complex_wrapper": false
+	}
+V1215 08:50:02.445000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "22bb46cec66898a362f849e8c6c6921b"}
+	{
+	"name": "compile_fx.<locals>.fw_compiler_base",
+	"ts": 1797324602445633.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.446000 34766 torch/_inductor/compile_fx.py:2913] {"artifact": {"name": "before_joint_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "b1f0f6d30a53bb6b5252dab883c85c05"}
+	class <lambda>(torch.nn.Module):
+	    def forward(self, arg0_1: "bf16[128256, 4096][4096, 1]cuda:0", arg1_1: "Sym(s23)", arg2_1: "i64[s23][1]cuda:0", arg3_1: "bf16[4096][1]cuda:0"):
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        embedding: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        convert_element_type: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        convert_element_type_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (mul_1,)
+	
+V1215 08:50:02.447000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "955b4b70f9208fba944cb92943cce461"}
+	{
+	"name": "_recursive_joint_graph_passes",
+	"ts": 1797324602447068.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.731000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d9a7bd2d105294ce6c6d8b3b0accf1f8"}
+	{
+	"name": "pass.joint_graph_passes.remove_noop_ops",
+	"ts": 1797324602731333.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.732000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c95a247494d5cd2b09bb8963f85de7b5"}
+	{
+	"name": "pass.joint_graph_passes.remove_noop_ops",
+	"ts": 1797324602731983.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.732000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "dc20ec0cfc1e9a53649a846f21c01c90"}
+	{
+	"name": "pass.joint_graph_passes.constant_fold_uniform_value",
+	"ts": 1797324602732165.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.732000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "33424c955d7f3364418e80c5850f3ee9"}
+	{
+	"name": "pass.joint_graph_passes.constant_fold_uniform_value",
+	"ts": 1797324602732925.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.733000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2dee078ff284f4a6299ab6ea6bb2ab23"}
+	{
+	"name": "pass.joint_graph_passes.pass_pattern_0",
+	"ts": 1797324602733171.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.733000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "dc59e70894c4922383d50efdde720797"}
+	{
+	"name": "pass.joint_graph_passes.pass_pattern_0",
+	"ts": 1797324602733565.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.733000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "7f6fac1c0cf97f06adaf9249d0ad8d0d"}
+	{
+	"name": "pass.joint_graph_passes.pass_pattern_1",
+	"ts": 1797324602733711.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.733000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "dc8014d19d66f40d60a3a3902c57e142"}
+	{
+	"name": "pass.joint_graph_passes.pass_pattern_1",
+	"ts": 1797324602733841.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.734000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "dcf8418eb79b2eee1818cd252bd5e7a9"}
+	{
+	"name": "_recursive_joint_graph_passes",
+	"ts": 1797324602734088.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.735000 34766 torch/_inductor/compile_fx.py:2944] {"artifact": {"name": "after_joint_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "b1f0f6d30a53bb6b5252dab883c85c05"}
+	class <lambda>(torch.nn.Module):
+	    def forward(self, arg0_1: "bf16[128256, 4096][4096, 1]cuda:0", arg1_1: "Sym(s23)", arg2_1: "i64[s23][1]cuda:0", arg3_1: "bf16[4096][1]cuda:0"):
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        embedding: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        convert_element_type: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        convert_element_type_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (mul_1,)
+	
+V1215 08:50:02.735000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d6936b14fc588c9eb61d999badf90def"}
+	{
+	"name": "inductor_compile",
+	"ts": 1797324602735743.2,
+	"args": {
+	"fn_name": "compile_fx_inner",
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.737000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "04ab4146a3c6a79c935d40e77082e8c6"}
+	{
+	"name": "fx_codegen_and_compile",
+	"ts": 1797324602737419.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.743000 34766 torch/_inductor/compile_fx.py:1655] {"artifact": {"name": "fx_graph_runnable", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "0ac108cf3cb4448bb8fc1b60b959ee13"}
+	s23 = 8192
+	
+	
+	import os
+	os.environ['TORCH_TRACE'] = 'results_t216_a10g/torch_trace'
+	os.environ['TORCHINDUCTOR_CACHE_DIR'] = '<inductor-cache>/tmpwunxcdkb'
+	os.environ['TRITON_CACHE_DIR'] = '<inductor-cache>/tmpwunxcdkb/triton'
+	os.environ.pop('TORCHDYNAMO_REPRO_AFTER', None)
+	os.environ.pop('TORCHDYNAMO_REPRO_LEVEL', None)
+	
+	import torch
+	from torch import tensor, device
+	import torch.fx as fx
+	from torch._dynamo.testing import rand_strided
+	import math
+	from math import inf
+	import torch._inductor.inductor_prims
+	
+	
+	
+	import torch._dynamo.config
+	import torch._inductor.config
+	import torch._functorch.config
+	import torch.fx.experimental._config
+	
+	torch._inductor.config.fx_graph_cache = False
+	torch._inductor.config.triton.autotune_at_compile_time = True
+	torch._functorch.config.unlift_effect_tokens = True
+	torch._functorch.config.selective_decompose = False
+	
+	
+	
+	
+	isolate_fails_code_str = None
+	
+	
+	
+	
+	
+	if "__compile_source__" in globals():
+	    import inspect as __after_aot_inspect
+	    import linecache as __after_aot_linecache
+	    __after_aot_filename = __after_aot_inspect.currentframe().f_code.co_filename
+	    __after_aot_linecache.cache[__after_aot_filename] = (
+	        len(__compile_source__),
+	        None,
+	        __compile_source__.splitlines(True),
+	        __after_aot_filename,
+	    )
+	# torch version: 2.16.0+cu132
+	# torch cuda version: 13.2
+	# torch git version: 45d493881136f4234be1b6e5420c23fb308055ea
+	
+	
+	# CUDA Info: 
+	# nvcc: NVIDIA (R) Cuda compiler driver 
+	# Copyright (c) 2005-2025 NVIDIA Corporation 
+	# Built on Wed_Aug_20_01:58:59_PM_PDT_2025 
+	# Cuda compilation tools, release 13.0, V13.0.88 
+	# Build cuda_13.0.r13.0/compiler.36424714_0 
+	
+	# GPU Hardware Info: 
+	# NVIDIA A10G : 1 
+	
+	torch._higher_order_ops.triton_kernel_wrap.kernel_side_table.reset_table()
+	
+	from torch.nn import *
+	class Repro(torch.nn.Module):
+	    def __init__(self) -> None:
+	        super().__init__()
+	
+	
+	
+	    def forward(self, arg0_1, arg1_1, arg2_1, arg3_1):
+	        embedding = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	        convert_element_type = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	        pow_1 = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	        convert_element_type_1 = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1 = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (mul_1,)
+	
+	def load_args(reader):
+	    buf0 = reader.storage(None, 1050673152, device=device(type='cuda', index=0), dtype_hint=torch.bfloat16)
+	    reader.tensor(buf0, (128256, 4096), dtype=torch.bfloat16, is_leaf=True)  # arg0_1
+	    reader.symint(8192, expr='s23')  # arg1_1
+	    buf1 = reader.storage(None, 8*s23, device=device(type='cuda', index=0), dtype_hint=torch.int64)
+	    reader.tensor(buf1, (s23,), dtype=torch.int64, is_leaf=True)  # arg2_1
+	    buf2 = reader.storage(None, 8192, device=device(type='cuda', index=0), dtype_hint=torch.bfloat16)
+	    reader.tensor(buf2, (4096,), dtype=torch.bfloat16, is_leaf=True)  # arg3_1
+	load_args._version = 0
+	mod = Repro()
+	if __name__ == '__main__':
+	    from torch._dynamo.repro.after_aot import run_repro
+	    with torch.no_grad():
+	        run_repro(mod, load_args, accuracy=False, command='run', save_dir=None, tracing_mode='symbolic', check_str=None, is_inference=True)
+	        # To run it separately, do 
+	        # mod, args = run_repro(mod, load_args, accuracy=False, command='get_args', save_dir=None, tracing_mode='symbolic', check_str=None, is_inference=True)
+	        # mod(*args)
+V1215 08:50:02.743000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "e61a95ab097c13dc5e0c9155b10ea82d"}
+	{
+	"name": "additional_fake_tensor_prop",
+	"ts": 1797324602743857.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.750000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "aa69893283deb38c0874a07e563780c3"}
+	{
+	"name": "additional_fake_tensor_prop",
+	"ts": 1797324602750557.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.751000 34766 torch/_inductor/compile_fx.py:1707] {"artifact": {"name": "before_post_grad_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "b1f0f6d30a53bb6b5252dab883c85c05"}
+	class <lambda>(torch.nn.Module):
+	    def forward(self, arg0_1: "bf16[128256, 4096][4096, 1]cuda:0", arg1_1: "Sym(s23)", arg2_1: "i64[s23][1]cuda:0", arg3_1: "bf16[4096][1]cuda:0"):
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        embedding: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        convert_element_type: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        convert_element_type_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (mul_1,)
+	
+V1215 08:50:02.751000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d7fc5ca669aa5218d7fa68acbde59b27"}
+	{
+	"name": "_recursive_post_grad_passes",
+	"ts": 1797324602751835.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.752000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "a0eef4aafc328c9bb8eac3ad2bb7b17f"}
+	{
+	"name": "pass.post_grad_passes.reorder_for_locality",
+	"ts": 1797324602752085.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.752000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6b0d327ec060ddf70b25a2449b73b156"}
+	{
+	"name": "pass.post_grad_passes.reorder_for_locality",
+	"ts": 1797324602752398.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.752000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "86517d8b8bdfe56aea83476f14d16107"}
+	{
+	"name": "pass.post_grad_passes.remove_profiler_ops",
+	"ts": 1797324602752701.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.752000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "e2b4851612ac4ead6eb1bee6c3c0777f"}
+	{
+	"name": "pass.post_grad_passes.remove_profiler_ops",
+	"ts": 1797324602752913.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.753000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "452903012f8d59cef6e6912b667296bf"}
+	{
+	"name": "pass.post_grad_passes.respecialize_current_device",
+	"ts": 1797324602753100.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.753000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "cc9527811200fd9b823e6530abd0c171"}
+	{
+	"name": "pass.post_grad_passes.respecialize_current_device",
+	"ts": 1797324602753413.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.782000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "390347e585fa1eed55e2472fdc4ec5a6"}
+	{
+	"name": "pass.post_grad_passes.post_grad_custom_pre_pass",
+	"ts": 1797324602782700.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.783000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "5bc27be228bceab24aeabc8ee97ffde5"}
+	{
+	"name": "pass.post_grad_passes.post_grad_custom_pre_pass",
+	"ts": 1797324602783000.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.783000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "41dba2e8663f0daf730b4886ff0f797a"}
+	{
+	"name": "pass.post_grad_passes.remove_noop_ops",
+	"ts": 1797324602783211.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.784000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c7ab4eae12185c1b24587cd4fd498d39"}
+	{
+	"name": "pass.post_grad_passes.remove_noop_ops",
+	"ts": 1797324602784229.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.784000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ac35d3254737fe870db5b94ea8a124a2"}
+	{
+	"name": "pass.post_grad_passes.remove_assert_ops",
+	"ts": 1797324602784440.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.784000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "918ff4579e177175f74edfac9da8d9a7"}
+	{
+	"name": "pass.post_grad_passes.remove_assert_ops",
+	"ts": 1797324602784635.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.785000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2ee01f0e72869439151c099ce3a1ab77"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_0",
+	"ts": 1797324602784825.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.785000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c69bbdf25616905fcfaf6550a5ca0054"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_0",
+	"ts": 1797324602785215.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.785000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "7a1c17fca511d4ba461ededb6066ee1b"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_1",
+	"ts": 1797324602785398.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.788000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "5683260e3c8a7407774017c3d413107f"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_1",
+	"ts": 1797324602788744.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.789000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d7426483fb03b2e1f7561bab359fe079"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_2",
+	"ts": 1797324602788942.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.789000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "7b750b77f1b01769bf16d4fc99faaf59"}
+	{
+	"name": "pass.post_grad_passes.pass_pattern_2",
+	"ts": 1797324602789433.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.789000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c4f73aecc142ef90a326eb5f4d73a068"}
+	{
+	"name": "pass.post_grad_passes.stable_sort",
+	"ts": 1797324602789660.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.789000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2c56040e6c1ebcfd0e562aa2120b4ea0"}
+	{
+	"name": "pass.post_grad_passes.stable_sort",
+	"ts": 1797324602789887.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.790000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "06d865c5f191060e4e8e3785a46f1c53"}
+	{
+	"name": "pass.post_grad_passes.reuse_dtype_conversions",
+	"ts": 1797324602790066.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.790000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "9128c41f1f0bff0fcb4b1f0648cbc0cc"}
+	{
+	"name": "pass.post_grad_passes.reuse_dtype_conversions",
+	"ts": 1797324602790326.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.790000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "b3cb43619dea9de75f964388161a8001"}
+	{
+	"name": "pass.post_grad_passes.move_constructors_to_cuda",
+	"ts": 1797324602790507.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.790000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "f6e2c4dfe054e27c98a9746fba2a2d91"}
+	{
+	"name": "pass.post_grad_passes.move_constructors_to_cuda",
+	"ts": 1797324602790828.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.792000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ec9d9a0e64645c1e4e2f03a619ad1c6f"}
+	{
+	"name": "pass.post_grad_passes.slice_scatter_chunking",
+	"ts": 1797324602792810.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.793000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "0ab509e31e134de341e64f33ab2d844e"}
+	{
+	"name": "pass.post_grad_passes.slice_scatter_chunking",
+	"ts": 1797324602793032.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.793000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "99a7c00a9f68d61127be2070d638e369"}
+	{
+	"name": "pass.post_grad_passes.reinplace_inplaceable_ops",
+	"ts": 1797324602793254.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.796000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "89e401debe7f93c774c191433fed0b2b"}
+	{
+	"name": "pass.post_grad_passes.reinplace_inplaceable_ops",
+	"ts": 1797324602796012.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.796000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2d685d0953c0912d34025507987f5831"}
+	{
+	"name": "pass.post_grad_passes.fix_auto_functionalized_dtype_views",
+	"ts": 1797324602796226.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.796000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "5fcd01721e7321557c81df8ce57faef4"}
+	{
+	"name": "pass.post_grad_passes.fix_auto_functionalized_dtype_views",
+	"ts": 1797324602796432.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.796000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "fe25fb7634fb1f300382532c08eee742"}
+	{
+	"name": "pass.post_grad_passes.decompose_triton_kernel_wrapper_functional",
+	"ts": 1797324602796603.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.796000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "f8d6a3e9d1d94745c051388baca9586e"}
+	{
+	"name": "pass.post_grad_passes.decompose_triton_kernel_wrapper_functional",
+	"ts": 1797324602796883.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.797000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "28ed2b4cd87cb5049fc5653512e0c760"}
+	{
+	"name": "pass.decompose_auto_functionalized",
+	"ts": 1797324602797055.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.797000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2bc8b9f8f554345d9b766cc05e28102f"}
+	{
+	"name": "pass.decompose_auto_functionalized",
+	"ts": 1797324602797383.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.797000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "93c6fd3df8446885c8e68512e7adb557"}
+	{
+	"name": "pass.post_grad_passes.decompose_scan_to_while_loop",
+	"ts": 1797324602797568.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.797000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "49cb5d02c9137672becb16af8b9728bd"}
+	{
+	"name": "pass.post_grad_passes.decompose_scan_to_while_loop",
+	"ts": 1797324602797834.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.798000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "d0d5b1d35c70a0059e6b7dd2357fe5ce"}
+	{
+	"name": "pass.post_grad_passes.decompose_map_to_while_loop",
+	"ts": 1797324602798005.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.798000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "16c446cf1fd29bf50e955d520159867c"}
+	{
+	"name": "pass.post_grad_passes.decompose_map_to_while_loop",
+	"ts": 1797324602798304.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.798000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "649529748b70df0648aa29d6e12d0128"}
+	{
+	"name": "_recursive_post_grad_passes",
+	"ts": 1797324602798482.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.800000 34766 torch/_inductor/compile_fx.py:1745] {"artifact": {"name": "inductor_post_grad_graph", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "b1f0f6d30a53bb6b5252dab883c85c05"}
+	class <lambda>(torch.nn.Module):
+	    def forward(self, arg0_1: "bf16[128256, 4096][4096, 1]cuda:0", arg1_1: "Sym(s23)", arg2_1: "i64[s23][1]cuda:0", arg3_1: "bf16[4096][1]cuda:0"):
+	        # File: <repro-dir>/repro.py:45 in forward, code: h = self.embed(ids)
+	        embedding: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.embedding.default(arg0_1, arg2_1);  arg0_1 = arg2_1 = None
+	
+	        # File: <repro-dir>/repro.py:46 in forward, code: x = h.float()
+	        convert_element_type: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(embedding, torch.float32);  embedding = None
+	
+	        # File: <repro-dir>/repro.py:47 in forward, code: x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)
+	        pow_1: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.pow.Tensor_Scalar(convert_element_type, 2)
+	        mean: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.mean.dim(pow_1, [-1], True);  pow_1 = None
+	        add: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.add.Tensor(mean, 1e-05);  mean = None
+	        rsqrt: "f32[s23, 1][1, 1]cuda:0" = torch.ops.aten.rsqrt.default(add);  add = None
+	        mul: "f32[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type, rsqrt);  convert_element_type = rsqrt = None
+	
+	        # File: <repro-dir>/repro.py:48 in forward, code: return x.to(h.dtype) * self.norm_w.to(h.dtype)
+	        convert_element_type_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.prims.convert_element_type.default(mul, torch.bfloat16);  mul = None
+	        mul_1: "bf16[s23, 4096][4096, 1]cuda:0" = torch.ops.aten.mul.Tensor(convert_element_type_1, arg3_1);  convert_element_type_1 = arg3_1 = None
+	        return (mul_1,)
+	
+V1215 08:50:02.801000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c5827355e65f7e4e0c78fe26eaa49e6b"}
+	{
+	"name": "GraphLowering.run",
+	"ts": 1797324602801208.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.820000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "31564929ef0e6477649f258af8429127"}
+	{
+	"name": "GraphLowering.run",
+	"ts": 1797324602820675.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.821000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ca3ba65102426ad60fc0452be6846fa7"}
+	{
+	"name": "GraphLowering.compile_to_fn",
+	"ts": 1797324602820989.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.821000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "8cd1be6fecae5c7ccd5e2c353ca10217"}
+	{
+	"name": "code_gen",
+	"ts": 1797324602821193.8,
+	"args": {
+	"fn_name": "GraphLowering.compile_to_module",
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.821000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "9e65ce34a3a0d0108019fb66b8501627"}
+	{
+	"name": "GraphLowering.codegen",
+	"ts": 1797324602821337.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.826000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "dd1923afc39278105cce6a5c6669f090"}
+	{
+	"name": "Scheduler.__init__",
+	"ts": 1797324602825977.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.837000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "84e4f2652a36fb706970462732be13dc"}
+	{
+	"name": "Scheduler.fused_nodes",
+	"ts": 1797324602837466.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.844000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "5e1a50bd093afda1da9fdcfc5a264f93"}
+	{
+	"name": "Scheduler.fused_nodes",
+	"ts": 1797324602844904.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.850000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "a5b1956365b7c9ccbf4d2904e8ccacec"}
+	{
+	"name": "Scheduler.simple_overlap",
+	"ts": 1797324602850520.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.850000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "5cc5e27f103e8d5a25c298f4b78c369c"}
+	{
+	"name": "Scheduler.simple_overlap",
+	"ts": 1797324602850730.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.851000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "09dfbcf3532e82150d1c5de4bccc655b"}
+	{
+	"name": "Scheduler.__init__",
+	"ts": 1797324602851188.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.851000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ec1a600577fab4abbbe6f366d4da0cce"}
+	{
+	"name": "Scheduler.codegen",
+	"ts": 1797324602851416.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:02.876000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/output_graph.py", 21]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/repro/after_dynamo.py", 22]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/__init__.py", 23]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/compile_fx.py", 24]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/backends/common.py", 25]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_functorch/aot_autograd.py", 26]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_functorch/_aot_autograd/graph_compile.py", 27]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_functorch/_aot_autograd/schemas.py", 28]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_dynamo/repro/after_aot.py", 29]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/graph.py", 30]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/scheduler.py", 31]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/codegen/cuda_combined_scheduling.py", 32]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/codegen/simd.py", 33]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/codegen/triton.py", 34]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<string>", 35]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/codegen/simd_kernel_features.py", 36]}
+V1215 08:50:02.877000 34766 torch/_logging/structured.py:28] {"str": ["<site-packages>/torch/_inductor/sizevars.py", 37]}
+V1215 08:50:02.877000 34766 torch/fx/experimental/symbolic_shapes.py:8611] {"guard_added_fast": {"expr": "4096*s23 <= 2147483647", "user_stack": [], "stack": [{"line": 275, "name": "<module>", "filename": 1, "loc": "main()"}, {"line": 271, "name": "main", "filename": 1, "loc": "(run_one if a.cmd == 'one' else run_all)(a)"}, {"line": 112, "name": "run_one", "filename": 1, "loc": "y = fn(ids)"}, {"line": 661, "name": "__call__", "filename": 2, "loc": "return super().__call__(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 1364, "name": "compile_wrapper", "filename": 2, "loc": "result = fn(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 2782, "name": "__call__", "filename": 0, "loc": "result = self._torchdynamo_orig_backend("}, {"line": 800, "name": "__call__", "filename": 0, "loc": "result = _compile("}, {"line": 2211, "name": "_compile", "filename": 0, "loc": "guarded_code, tracer_output = compile_inner(code, one_graph, hooks)"}, {"line": 169, "name": "wrapper_function", "filename": 5, "loc": "return function(*args, **kwargs)"}, {"line": 1783, "name": "compile_inner", "filename": 0, "loc": "result = _compile_inner(code, one_graph, hooks)"}, {"line": 1843, "name": "_compile_inner", "filename": 0, "loc": "dynamo_output = compile_frame("}, {"line": 1674, "name": "compile_frame", "filename": 0, "loc": "bytecode, tracer_output = transform_code_object(code, transform)"}, {"line": 1703, "name": "transform_code_object", "filename": 6, "loc": "tracer_output = transformations(instructions, code_options)"}, {"line": 1645, "name": "transform", "filename": 0, "loc": "tracer_output = trace_frame("}, {"line": 379, "name": "_fn", "filename": 0, "loc": "return fn(*args, **kwargs)"}, {"line": 1003, "name": "trace_frame", "filename": 0, "loc": "run_tracer()"}, {"line": 984, "name": "run_tracer", "filename": 0, "loc": "tracer.run()"}, {"line": 2272, "name": "run", "filename": 7, "loc": "while self.step():"}, {"line": 1933, "name": "step", "filename": 7, "loc": "self.dispatch_table[inst.opcode](self, inst)"}, {"line": 6101, "name": "RETURN_VALUE", "filename": 7, "loc": "self._return(inst)"}, {"line": 6074, "name": "_return", "filename": 7, "loc": "all_stack_locals_metadata = self.output.compile_subgraph("}, {"line": 2647, "name": "compile_subgraph", "filename": 21, "loc": "instructions, subgraph_pycode = self.compile_and_call_fx_graph("}, {"line": 3348, "name": "compile_and_call_fx_graph", "filename": 21, "loc": "compiled_fn = self.call_user_compiler(gm, example_inputs)"}, {"line": 3534, "name": "call_user_compiler", "filename": 21, "loc": "return self._call_user_compiler(gm, example_inputs)"}, {"line": 3596, "name": "_call_user_compiler", "filename": 21, "loc": "compiled_fn = compiler_fn(gm, example_inputs)"}, {"line": 163, "name": "__call__", "filename": 22, "loc": "compiled_gm = compiler_fn(gm, example_inputs)"}, {"line": 2978, "name": "__call__", "filename": 23, "loc": "return compile_fx("}, {"line": 3303, "name": "compile_fx", "filename": 24, "loc": "return _maybe_wrap_and_compile_fx_main("}, {"line": 3387, "name": "_maybe_wrap_and_compile_fx_main", "filename": 24, "loc": "return _compile_fx_main("}, {"line": 3596, "name": "_compile_fx_main", "filename": 24, "loc": "return dynamo_common.aot_autograd("}, {"line": 156, "name": "__call__", "filename": 25, "loc": "cg = aot_module_simplified("}, {"line": 1253, "name": "aot_module_simplified", "filename": 26, "loc": "compiled_fn, _ = aot_stage2_compile("}, {"line": 364, "name": "aot_stage2_compile", "filename": 27, "loc": "return aot_stage2_inference("}, {"line": 488, "name": "aot_stage2_inference", "filename": 27, "loc": "compiled_fw = _aot_stage2b_inference_compile("}, {"line": 415, "name": "_aot_stage2b_inference_compile", "filename": 27, "loc": "return _aot_stage2b_compile_forward_or_inference("}, {"line": 2898, "name": "_aot_stage2b_compile_forward_or_inference", "filename": 27, "loc": "compiled_fw_func = compiler(fw_module, adjusted_flat_args)"}, {"line": 1530, "name": "__call__", "filename": 28, "loc": "output_code = self.compiler_fn(gm, example_inputs)"}, {"line": 3455, "name": "fw_compiler_base", "filename": 24, "loc": "return compile_fx_forward("}, {"line": 3020, "name": "compile_fx_forward", "filename": 24, "loc": "result = inner_compile("}, {"line": 1116, "name": "compile_fx_inner", "filename": 24, "loc": "compiled_graph = wrap_compiler_debug("}, {"line": 329, "name": "debug_wrapper", "filename": 29, "loc": "inner_compiled_fn = compiler_fn(gm, example_inputs)"}, {"line": 1343, "name": "_compile_fx_inner", "filename": 24, "loc": "mb_compiled_graph = fx_codegen_and_compile("}, {"line": 2228, "name": "fx_codegen_and_compile", "filename": 24, "loc": "return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)"}, {"line": 1971, "name": "codegen_and_compile", "filename": 24, "loc": "compiled_module = graph.compile_to_module()"}, {"line": 3173, "name": "compile_to_module", "filename": 30, "loc": "return self._compile_to_module()"}, {"line": 3179, "name": "_compile_to_module", "filename": 30, "loc": "self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()"}, {"line": 3115, "name": "codegen", "filename": 30, "loc": "self.scheduler.codegen()"}, {"line": 13006, "name": "codegen", "filename": 31, "loc": "self._codegen_partitions()"}, {"line": 13165, "name": "_codegen_partitions", "filename": 31, "loc": "self._codegen(partition)"}, {"line": 13367, "name": "_codegen", "filename": 31, "loc": "kernel = self.get_backend(device).codegen_node(node)"}, {"line": 265, "name": "codegen_node", "filename": 32, "loc": "return self._triton_scheduling.codegen_node(node)"}, {"line": 4587, "name": "codegen_node", "filename": 33, "loc": "return self._codegen_nodes(nodes, coalesce_analysis)  # type: ignore[arg-type]"}, {"line": 4448, "name": "_codegen_nodes", "filename": 33, "loc": "return self.codegen_node_schedule("}, {"line": 4785, "name": "codegen_node_schedule", "filename": 33, "loc": "kernels = self._create_node_schedule_kernel(kernel_features)"}, {"line": 4849, "name": "_create_node_schedule_kernel", "filename": 33, "loc": "kernels = self.create_kernel_choices("}, {"line": 9625, "name": "create_kernel_choices", "filename": 34, "loc": "kernel = kernel_type(*kernel_args, **kernel_kwargs)"}, {"line": 3637, "name": "__init__", "filename": 34, "loc": "super().__init__(tiling, **kwargs)"}, {"line": 615, "name": "__init__", "filename": 33, "loc": "self._index_dtype = self.features.select_index_dtype()"}, {"line": 6, "name": "select_index_dtype_cache_on_self", "filename": 35, "loc": ""}, {"line": 244, "name": "select_index_dtype", "filename": 36, "loc": "if SIMDScheduling.can_use_32bit_indexing(total_numel, buffers):"}, {"line": 4730, "name": "can_use_32bit_indexing", "filename": 33, "loc": "V.graph.sizevars.check_leq(size, int_max)  # type: ignore[arg-type]"}, {"line": 927, "name": "check_leq", "filename": 37, "loc": "self.check(sympy.Le(left, right))"}, {"line": 907, "name": "check", "filename": 37, "loc": "if not self.expect_true(expr):"}, {"line": 894, "name": "expect_true", "filename": 37, "loc": "return self.shape_env.guard_or_defer_runtime_assert("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 9236, "name": "guard_or_defer_runtime_assert", "filename": 19, "loc": "return self.evaluate_expr(new_expr, fx_node=fx_node)"}, {"line": 8749, "name": "evaluate_expr", "filename": 19, "loc": "return self._cached_evaluate_expr("}, {"line": 8821, "name": "_cached_evaluate_expr", "filename": 19, "loc": "result = self._inner_evaluate_expr("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 8844, "name": "_inner_evaluate_expr", "filename": 19, "loc": "return self._evaluate_expr("}, {"line": 9100, "name": "_evaluate_expr", "filename": 19, "loc": "self._log_guard(\"eval\", g, forcing_spec=forcing_spec)"}, {"line": 8611, "name": "_log_guard", "filename": 19, "loc": "trace_structured("}, {"line": 1566, "name": "trace_structured", "filename": 20, "loc": "record[name] = metadata_fn()"}]}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:02.882000 34766 torch/fx/experimental/symbolic_shapes.py:8611] {"guard_added_fast": {"expr": "s23 <= 2147483647", "user_stack": [], "stack": [{"line": 275, "name": "<module>", "filename": 1, "loc": "main()"}, {"line": 271, "name": "main", "filename": 1, "loc": "(run_one if a.cmd == 'one' else run_all)(a)"}, {"line": 112, "name": "run_one", "filename": 1, "loc": "y = fn(ids)"}, {"line": 661, "name": "__call__", "filename": 2, "loc": "return super().__call__(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 1364, "name": "compile_wrapper", "filename": 2, "loc": "result = fn(*args, **kwargs)"}, {"line": 1788, "name": "_wrapped_call_impl", "filename": 3, "loc": "return self._call_impl(*args, **kwargs)"}, {"line": 1799, "name": "_call_impl", "filename": 3, "loc": "return forward_call(*args, **kwargs)"}, {"line": 2782, "name": "__call__", "filename": 0, "loc": "result = self._torchdynamo_orig_backend("}, {"line": 800, "name": "__call__", "filename": 0, "loc": "result = _compile("}, {"line": 2211, "name": "_compile", "filename": 0, "loc": "guarded_code, tracer_output = compile_inner(code, one_graph, hooks)"}, {"line": 169, "name": "wrapper_function", "filename": 5, "loc": "return function(*args, **kwargs)"}, {"line": 1783, "name": "compile_inner", "filename": 0, "loc": "result = _compile_inner(code, one_graph, hooks)"}, {"line": 1843, "name": "_compile_inner", "filename": 0, "loc": "dynamo_output = compile_frame("}, {"line": 1674, "name": "compile_frame", "filename": 0, "loc": "bytecode, tracer_output = transform_code_object(code, transform)"}, {"line": 1703, "name": "transform_code_object", "filename": 6, "loc": "tracer_output = transformations(instructions, code_options)"}, {"line": 1645, "name": "transform", "filename": 0, "loc": "tracer_output = trace_frame("}, {"line": 379, "name": "_fn", "filename": 0, "loc": "return fn(*args, **kwargs)"}, {"line": 1003, "name": "trace_frame", "filename": 0, "loc": "run_tracer()"}, {"line": 984, "name": "run_tracer", "filename": 0, "loc": "tracer.run()"}, {"line": 2272, "name": "run", "filename": 7, "loc": "while self.step():"}, {"line": 1933, "name": "step", "filename": 7, "loc": "self.dispatch_table[inst.opcode](self, inst)"}, {"line": 6101, "name": "RETURN_VALUE", "filename": 7, "loc": "self._return(inst)"}, {"line": 6074, "name": "_return", "filename": 7, "loc": "all_stack_locals_metadata = self.output.compile_subgraph("}, {"line": 2647, "name": "compile_subgraph", "filename": 21, "loc": "instructions, subgraph_pycode = self.compile_and_call_fx_graph("}, {"line": 3348, "name": "compile_and_call_fx_graph", "filename": 21, "loc": "compiled_fn = self.call_user_compiler(gm, example_inputs)"}, {"line": 3534, "name": "call_user_compiler", "filename": 21, "loc": "return self._call_user_compiler(gm, example_inputs)"}, {"line": 3596, "name": "_call_user_compiler", "filename": 21, "loc": "compiled_fn = compiler_fn(gm, example_inputs)"}, {"line": 163, "name": "__call__", "filename": 22, "loc": "compiled_gm = compiler_fn(gm, example_inputs)"}, {"line": 2978, "name": "__call__", "filename": 23, "loc": "return compile_fx("}, {"line": 3303, "name": "compile_fx", "filename": 24, "loc": "return _maybe_wrap_and_compile_fx_main("}, {"line": 3387, "name": "_maybe_wrap_and_compile_fx_main", "filename": 24, "loc": "return _compile_fx_main("}, {"line": 3596, "name": "_compile_fx_main", "filename": 24, "loc": "return dynamo_common.aot_autograd("}, {"line": 156, "name": "__call__", "filename": 25, "loc": "cg = aot_module_simplified("}, {"line": 1253, "name": "aot_module_simplified", "filename": 26, "loc": "compiled_fn, _ = aot_stage2_compile("}, {"line": 364, "name": "aot_stage2_compile", "filename": 27, "loc": "return aot_stage2_inference("}, {"line": 488, "name": "aot_stage2_inference", "filename": 27, "loc": "compiled_fw = _aot_stage2b_inference_compile("}, {"line": 415, "name": "_aot_stage2b_inference_compile", "filename": 27, "loc": "return _aot_stage2b_compile_forward_or_inference("}, {"line": 2898, "name": "_aot_stage2b_compile_forward_or_inference", "filename": 27, "loc": "compiled_fw_func = compiler(fw_module, adjusted_flat_args)"}, {"line": 1530, "name": "__call__", "filename": 28, "loc": "output_code = self.compiler_fn(gm, example_inputs)"}, {"line": 3455, "name": "fw_compiler_base", "filename": 24, "loc": "return compile_fx_forward("}, {"line": 3020, "name": "compile_fx_forward", "filename": 24, "loc": "result = inner_compile("}, {"line": 1116, "name": "compile_fx_inner", "filename": 24, "loc": "compiled_graph = wrap_compiler_debug("}, {"line": 329, "name": "debug_wrapper", "filename": 29, "loc": "inner_compiled_fn = compiler_fn(gm, example_inputs)"}, {"line": 1343, "name": "_compile_fx_inner", "filename": 24, "loc": "mb_compiled_graph = fx_codegen_and_compile("}, {"line": 2228, "name": "fx_codegen_and_compile", "filename": 24, "loc": "return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)"}, {"line": 1971, "name": "codegen_and_compile", "filename": 24, "loc": "compiled_module = graph.compile_to_module()"}, {"line": 3173, "name": "compile_to_module", "filename": 30, "loc": "return self._compile_to_module()"}, {"line": 3179, "name": "_compile_to_module", "filename": 30, "loc": "self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()"}, {"line": 3115, "name": "codegen", "filename": 30, "loc": "self.scheduler.codegen()"}, {"line": 13006, "name": "codegen", "filename": 31, "loc": "self._codegen_partitions()"}, {"line": 13165, "name": "_codegen_partitions", "filename": 31, "loc": "self._codegen(partition)"}, {"line": 13367, "name": "_codegen", "filename": 31, "loc": "kernel = self.get_backend(device).codegen_node(node)"}, {"line": 265, "name": "codegen_node", "filename": 32, "loc": "return self._triton_scheduling.codegen_node(node)"}, {"line": 4587, "name": "codegen_node", "filename": 33, "loc": "return self._codegen_nodes(nodes, coalesce_analysis)  # type: ignore[arg-type]"}, {"line": 4448, "name": "_codegen_nodes", "filename": 33, "loc": "return self.codegen_node_schedule("}, {"line": 4785, "name": "codegen_node_schedule", "filename": 33, "loc": "kernels = self._create_node_schedule_kernel(kernel_features)"}, {"line": 4849, "name": "_create_node_schedule_kernel", "filename": 33, "loc": "kernels = self.create_kernel_choices("}, {"line": 9625, "name": "create_kernel_choices", "filename": 34, "loc": "kernel = kernel_type(*kernel_args, **kernel_kwargs)"}, {"line": 3637, "name": "__init__", "filename": 34, "loc": "super().__init__(tiling, **kwargs)"}, {"line": 615, "name": "__init__", "filename": 33, "loc": "self._index_dtype = self.features.select_index_dtype()"}, {"line": 6, "name": "select_index_dtype_cache_on_self", "filename": 35, "loc": ""}, {"line": 244, "name": "select_index_dtype", "filename": 36, "loc": "if SIMDScheduling.can_use_32bit_indexing(total_numel, buffers):"}, {"line": 4730, "name": "can_use_32bit_indexing", "filename": 33, "loc": "V.graph.sizevars.check_leq(size, int_max)  # type: ignore[arg-type]"}, {"line": 927, "name": "check_leq", "filename": 37, "loc": "self.check(sympy.Le(left, right))"}, {"line": 907, "name": "check", "filename": 37, "loc": "if not self.expect_true(expr):"}, {"line": 894, "name": "expect_true", "filename": 37, "loc": "return self.shape_env.guard_or_defer_runtime_assert("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 9236, "name": "guard_or_defer_runtime_assert", "filename": 19, "loc": "return self.evaluate_expr(new_expr, fx_node=fx_node)"}, {"line": 8749, "name": "evaluate_expr", "filename": 19, "loc": "return self._cached_evaluate_expr("}, {"line": 8821, "name": "_cached_evaluate_expr", "filename": 19, "loc": "result = self._inner_evaluate_expr("}, {"line": 284, "name": "wrapper", "filename": 18, "loc": "return fn(*args, **kwargs)"}, {"line": 8844, "name": "_inner_evaluate_expr", "filename": 19, "loc": "return self._evaluate_expr("}, {"line": 9100, "name": "_evaluate_expr", "filename": 19, "loc": "self._log_guard(\"eval\", g, forcing_spec=forcing_spec)"}, {"line": 8611, "name": "_log_guard", "filename": 19, "loc": "trace_structured("}, {"line": 1566, "name": "trace_structured", "filename": 20, "loc": "record[name] = metadata_fn()"}]}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:03.848000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "bbd5274df7a21a4a256e311c5df96fe2"}
+	{
+	"name": "Scheduler.codegen",
+	"ts": 1797324603847870.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:03.848000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2ecbb976dcafbb5ef1d13e5b7e89b7b1"}
+	{
+	"name": "PythonWrapperCodegen.generate",
+	"ts": 1797324603848209.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:03.852000 34766 torch/_inductor/codegen/wrapper.py:3930] {"artifact": {"name": "inductor_autotune_at_compile_time_code", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "54410a7731de5c807df61b1c6e03e6b6"}
+	
+	import torch
+	from math import inf, nan
+	from torch._dynamo.testing import rand_strided
+	from torch._dynamo.utils import preserve_rng_state
+	from torch._inductor.select_algorithm import AlgorithmSelectorCache
+	from torch._inductor.async_compile import AsyncCompile
+	
+	async_compile = AsyncCompile()
+	generate_example_value = AlgorithmSelectorCache.generate_example_value
+	empty_strided_cuda = torch._C._dynamo.guards._empty_strided_cuda
+	empty_strided_xpu = torch._C._dynamo.guards._empty_strided_xpu
+	get_raw_stream = torch._C._cuda_getCurrentRawStream
+	
+	
+	# kernel path: <inductor-cache>/tmpwunxcdkb/go/cgopkfjzposlqvjwnaqohtw5tnmdxq4oz5l7p75ypyv5djubmcqg.py
+	# Topologically Sorted Source Nodes: [h, x, pow_1, mean, add, rsqrt, x_1, to, mul_1], Original ATen: [aten.embedding, aten._to_copy, aten.pow, aten.mean, aten.add, aten.rsqrt, aten.mul]
+	# Source node to ATen node mapping:
+	#   add => add
+	#   h => embedding
+	#   mean => mean
+	#   mul_1 => mul_1
+	#   pow_1 => pow_1
+	#   rsqrt => rsqrt
+	#   to => convert_element_type_1
+	#   x => convert_element_type
+	#   x_1 => mul
+	# Graph fragment:
+	#   %arg2_1 : Tensor "i64[s23][1]cuda:0" = PlaceHolder[target=arg2_1]
+	#   %arg0_1 : Tensor "bf16[128256, 4096][4096, 1]cuda:0" = PlaceHolder[target=arg0_1]
+	#   %buf0 : Tensor "f32[s23, 1][1, s23]cuda:0" = PlaceHolder[target=buf0]
+	#   %arg3_1 : Tensor "bf16[4096][1]cuda:0" = PlaceHolder[target=arg3_1]
+	#   %embedding : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.embedding.default](args = (%arg0_1, %arg2_1), kwargs = {})
+	#   %convert_element_type : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.prims.convert_element_type.default](args = (%embedding, torch.float32), kwargs = {})
+	#   %pow_1 : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.pow.Tensor_Scalar](args = (%convert_element_type, 2), kwargs = {})
+	#   %mean : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mean.dim](args = (%pow_1, [-1], True), kwargs = {})
+	#   %add : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%mean, 1e-05), kwargs = {})
+	#   %rsqrt : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.rsqrt.default](args = (%add,), kwargs = {})
+	#   %mul : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%convert_element_type, %rsqrt), kwargs = {})
+	#   %convert_element_type_1 : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.prims.convert_element_type.default](args = (%mul, torch.bfloat16), kwargs = {})
+	#   %mul_1 : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%convert_element_type_1, %arg3_1), kwargs = {})
+	#   return %buf0,%mul_1
+	triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0 = async_compile.triton('triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0', '''
+	import triton
+	import triton.language as tl
+	
+	from torch._inductor.runtime import triton_helpers, triton_heuristics
+	from torch._inductor.runtime.triton_helpers import libdevice, math as tl_math
+	from torch._inductor.runtime.hints import AutotuneHint, ReductionHint, TileHint, DeviceProperties
+	triton_helpers.set_driver_to_gpu()
+	
+	@triton_heuristics.reduction(
+	    size_hints={'x': 8192, 'r0_': 4096},
+	    reduction_hint=ReductionHint.INNER,
+	    filename=__file__,
+	    triton_meta={'signature': {'in_ptr0': '*i64', 'in_ptr1': '*bf16', 'in_ptr2': '*bf16', 'out_ptr1': '*bf16', 'xnumel': 'i32', 'r0_numel': 'i32', 'XBLOCK': 'constexpr', 'R0_BLOCK': 'constexpr'}, 'device': DeviceProperties(type='cuda', index=0, multi_processor_count=80, cc=86, major=8, regs_per_multiprocessor=65536, max_threads_per_multi_processor=1536, max_threads_per_block=1024, warp_size=32, xcc_count=None), 'constants': {}, 'native_matmul': False, 'enable_fp_fusion': True, 'launch_pdl': False, 'disable_ftz': False, 'configs': [{(0,): [['tt.divisibility', 16]], (1,): [['tt.divisibility', 16]], (2,): [['tt.divisibility', 16]], (3,): [['tt.divisibility', 16]], (5,): [['tt.divisibility', 16]]}]},
+	    inductor_meta={'grid_type': 'Grid1D', 'rank': 1, 'kernel_name': 'triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0', 'mutated_arg_names': [], 'optimize_mem': True, 'no_x_dim': False, 'atomic_add_found': False, 'num_load': 2, 'num_store': 1, 'num_reduction': 1, 'autotune_hints': (), 'tiling_scores': {'x': 65536, 'r0_': 134225920}, 'add_persistent_rblock': True, 'backend_hash': 'DA8100DE22E305C74404C871C8CA8ECFA5E89406DDB4A82DCED06828669CEE59', 'assert_indirect_indexing': True, 'autotune_local_cache': True, 'autotune_pointwise': True, 'autotune_remote_cache': None, 'force_disable_caches': True, 'dynamic_scale_rblock': True, 'incremental_autotune': False, 'max_autotune': False, 'max_autotune_pointwise': False, 'max_autotune_reduction': False, 'min_split_scan_rblock': 256, 'spill_threshold': 16, 'store_cubin': False, 'deterministic': False, 'batch_invariant': False, 'force_filter_reduction_configs': False, 'mix_order_reduction_allow_multi_stages': True, 'dynamic_disable_pipelining': True, 'are_deterministic_algorithms_enabled': False}
+	)
+	@triton.jit
+	def triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0(in_ptr0, in_ptr1, in_ptr2, out_ptr1, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+	    r0_numel = 4096
+	    rnumel = r0_numel
+	    RBLOCK: tl.constexpr = R0_BLOCK
+	    xoffset = tl.program_id(0) * XBLOCK
+	    xindex = xoffset + tl.arange(0, XBLOCK)[:, None]
+	    xmask = xindex < xnumel
+	    r0_base = tl.arange(0, R0_BLOCK)[None, :]
+	    rbase = r0_base
+	    x0 = xindex
+	    tmp0 = tl.load(in_ptr0 + (x0), xmask, eviction_policy='evict_last')
+	    _tmp6 = tl.full([XBLOCK, R0_BLOCK], 0, tl.float32)
+	    for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+	        r0_index = r0_offset + r0_base
+	        r0_mask = r0_index < r0_numel
+	        roffset = r0_offset
+	        rindex = r0_index
+	        r0_1 = r0_index
+	        tl.device_assert(((0 <= tmp0) & (tmp0 < 128256)) | ~(xmask), "index out of bounds: 0 <= tmp0 < 128256")
+	        tmp2 = tl.load(in_ptr1 + (r0_1 + 4096*tmp0), r0_mask & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+	        tmp3 = tmp2.to(tl.float32)
+	        tmp4 = tmp3 * tmp3
+	        tmp5 = tl.broadcast_to(tmp4, [XBLOCK, R0_BLOCK])
+	        tmp7 = _tmp6 + tmp5
+	        _tmp6 = tl.where(r0_mask & xmask, tmp7, _tmp6)
+	    tmp6 = tl.sum(_tmp6, 1)[:, None]
+	    for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+	        r0_index = r0_offset + r0_base
+	        r0_mask = r0_index < r0_numel
+	        roffset = r0_offset
+	        rindex = r0_index
+	        r0_1 = r0_index
+	        tmp18 = tl.load(in_ptr2 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+	        tl.device_assert(((0 <= tmp0) & (tmp0 < 128256)) | ~(xmask), "index out of bounds: 0 <= tmp0 < 128256")
+	        tmp9 = tl.load(in_ptr1 + (r0_1 + 4096*tmp0), r0_mask & xmask, eviction_policy='evict_first', other=0.0).to(tl.float32)
+	        tmp10 = tmp9.to(tl.float32)
+	        tmp11 = tl.full([1, 1], 4096.0, tl.float32)
+	        tmp12 = (tmp6 / tmp11)
+	        tmp13 = tl.full([1, 1], 1e-05, tl.float32)
+	        tmp14 = tmp12 + tmp13
+	        tmp15 = libdevice.rsqrt(tmp14)
+	        tmp16 = tmp10 * tmp15
+	        tmp17 = tmp16.to(tl.float32)
+	        tmp19 = tmp17 * tmp18
+	        tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp19, r0_mask & xmask)
+	''', device_str='cuda')
+	
+	async_compile.wait(globals())
+	del async_compile
+	
+	
+	import triton
+	import triton.language as tl
+	from torch._inductor.runtime.triton_heuristics import start_graph, end_graph
+	from torch._C import _cuda_getCurrentRawStream as get_raw_stream
+	with torch.cuda._DeviceGuard(0):
+	    raw_stream0 = get_raw_stream(0)
+	raw_stream0 = get_raw_stream(0)
+	_autotune_storage_0 = generate_example_value((8192,), (1,), 'cuda:0', torch.int64, 0, (8192,))
+	arg2_1 = torch.as_strided(_autotune_storage_0, (8192,), (1,), 0)
+	_autotune_storage_1 = generate_example_value((525336576,), (1,), 'cuda:0', torch.bfloat16, 0, (525336576,))
+	arg0_1 = torch.as_strided(_autotune_storage_1, (128256, 4096), (4096, 1), 0)
+	_autotune_storage_2 = generate_example_value((4096,), (1,), 'cuda:0', torch.bfloat16, 0, (4096,))
+	arg3_1 = torch.as_strided(_autotune_storage_2, (4096,), (1,), 0)
+	_autotune_storage_3 = generate_example_value((33554432,), (1,), 'cuda:0', torch.bfloat16, 0, (33554432,))
+	buf1 = torch.as_strided(_autotune_storage_3, (8192, 4096), (4096, 1), 0)
+	with torch.cuda._DeviceGuard(0):
+	    triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0.run(arg2_1, arg0_1, arg3_1, buf1, 8192, 4096, stream=raw_stream0)
+	del arg2_1, arg0_1, arg3_1, buf1, _autotune_storage_0, _autotune_storage_1, _autotune_storage_2, _autotune_storage_3
+	
+	
+V1215 08:50:03.854000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6f658f5a92419b95b1d8b3827cbc7870"}
+	{
+	"name": "async_compile.precompile",
+	"ts": 1797324603854532.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.223000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "05399eb52d778d73ca1478d96953b8e6"}
+	{
+	"name": "async_compile.precompile",
+	"ts": 1797324604223005.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.223000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "04b02b1b1b7a042d82c76778bd53447b"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604223352.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.223000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "92622c1400c7bab3d0389d847dcf038a"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604223778.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.224000 34766 torch/_inductor/async_compile.py:144] {"artifact": {"name": "triton_kernel_info", "encoding": "json"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "89d30dcd27dd1cd4445a901f04e50705"}
+	{"triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0": {"autotune_cache_state": "force_disabled", "compile_time_us": 368152}}
+V1215 08:50:04.227000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "525c02ad9bc994bf2812f6313028632a"}
+	{
+	"name": "CachingAutotuner.benchmark_all_configs",
+	"ts": 1797324604227875.5,
+	"args": {
+	"kernel_name": "triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0",
+	"is_backward": false,
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.267000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "3c3d2a91892cc430f7c28eac1c0b1ba9"}
+	{
+	"name": "CachingAutotuner.benchmark_all_configs",
+	"ts": 1797324604267299.0,
+	"args": {
+	"kernel_name": "triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0",
+	"is_backward": false,
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.269000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "e704f503f0e743a6d223a5202d955b37"}
+	{
+	"name": "PythonWrapperCodegen.generate",
+	"ts": 1797324604269099.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.269000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ab4c6c20125441884631a3206de0baa9"}
+	{
+	"name": "GraphLowering.codegen",
+	"ts": 1797324604269334.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.270000 34766 torch/_inductor/graph.py:3262] {"inductor_output_code": {"filename": "<inductor-cache>/tmpwunxcdkb/q6/cq6ub6vbppfvyuks6ruw6x2fb5eqcigybjkclhxu3t5rpeudh2ol.py", "file_path": "<inductor-cache>/tmpwunxcdkb/q6/cq6ub6vbppfvyuks6ruw6x2fb5eqcigybjkclhxu3t5rpeudh2ol.py"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "63b2f6f91bd3b85b417750d7c7ce7d78"}
+	# AOT ID: ['0_inference']
+	import torch
+	from torch import device, empty_strided
+	from torch._inductor.async_compile import AsyncCompile
+	from torch._C._dynamo.guards import copy_if_misaligned
+	from torch._C import _cuda_getCurrentRawStream as get_raw_stream
+	
+	assert_size_stride_grouped = torch._C._dynamo.guards.assert_size_stride_grouped
+	empty_strided_cuda = torch._C._dynamo.guards._empty_strided_cuda
+	async_compile = AsyncCompile()
+	# The config each kernel below launches with when this file is run on its own,
+	# chosen at compile time: by autotuning, or the first config of a kernel with a
+	# device assert that autotuning inputs could trip. A kernel missing here
+	# autotunes on its first launch, as does one whose config does not fit the GPU
+	# (after a retry with pipelining off).
+	KERNEL_CONFIGS = {
+	    'triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0': {'XBLOCK': 1, 'R0_BLOCK': 4096, 'num_warps': 16, 'num_stages': 1},
+	}
+	
+	
+	# kernel path: <inductor-cache>/tmpwunxcdkb/go/cgopkfjzposlqvjwnaqohtw5tnmdxq4oz5l7p75ypyv5djubmcqg.py
+	# Topologically Sorted Source Nodes: [h, x, pow_1, mean, add, rsqrt, x_1, to, mul_1], Original ATen: [aten.embedding, aten._to_copy, aten.pow, aten.mean, aten.add, aten.rsqrt, aten.mul]
+	# Source node to ATen node mapping:
+	#   add => add
+	#   h => embedding
+	#   mean => mean
+	#   mul_1 => mul_1
+	#   pow_1 => pow_1
+	#   rsqrt => rsqrt
+	#   to => convert_element_type_1
+	#   x => convert_element_type
+	#   x_1 => mul
+	# Graph fragment:
+	#   %arg2_1 : Tensor "i64[s23][1]cuda:0" = PlaceHolder[target=arg2_1]
+	#   %arg0_1 : Tensor "bf16[128256, 4096][4096, 1]cuda:0" = PlaceHolder[target=arg0_1]
+	#   %buf0 : Tensor "f32[s23, 1][1, s23]cuda:0" = PlaceHolder[target=buf0]
+	#   %arg3_1 : Tensor "bf16[4096][1]cuda:0" = PlaceHolder[target=arg3_1]
+	#   %embedding : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.embedding.default](args = (%arg0_1, %arg2_1), kwargs = {})
+	#   %convert_element_type : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.prims.convert_element_type.default](args = (%embedding, torch.float32), kwargs = {})
+	#   %pow_1 : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.pow.Tensor_Scalar](args = (%convert_element_type, 2), kwargs = {})
+	#   %mean : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mean.dim](args = (%pow_1, [-1], True), kwargs = {})
+	#   %add : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%mean, 1e-05), kwargs = {})
+	#   %rsqrt : Tensor "f32[s23, 1][1, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.rsqrt.default](args = (%add,), kwargs = {})
+	#   %mul : Tensor "f32[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%convert_element_type, %rsqrt), kwargs = {})
+	#   %convert_element_type_1 : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.prims.convert_element_type.default](args = (%mul, torch.bfloat16), kwargs = {})
+	#   %mul_1 : Tensor "bf16[s23, 4096][4096, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%convert_element_type_1, %arg3_1), kwargs = {})
+	#   return %buf0,%mul_1
+	import os
+	from torch._inductor.runtime.runtime_utils import cache_dir
+	
+	import triton
+	import triton.language as tl
+	
+	from torch._inductor.runtime import triton_helpers, triton_heuristics
+	from torch._inductor.runtime.triton_helpers import libdevice, math as tl_math
+	from torch._inductor.runtime.hints import AutotuneHint, ReductionHint, TileHint, DeviceProperties
+	triton_helpers.set_driver_to_gpu()
+	
+	@triton_heuristics.reduction(
+	    size_hints={'x': 8192, 'r0_': 4096},
+	    reduction_hint=ReductionHint.INNER,
+	    filename=os.path.join(cache_dir(), 'go', 'cgopkfjzposlqvjwnaqohtw5tnmdxq4oz5l7p75ypyv5djubmcqg.py'),
+	    triton_meta={'signature': {'in_ptr0': '*i64', 'in_ptr1': '*bf16', 'in_ptr2': '*bf16', 'out_ptr1': '*bf16', 'xnumel': 'i32', 'r0_numel': 'i32', 'XBLOCK': 'constexpr', 'R0_BLOCK': 'constexpr'}, 'device': DeviceProperties(type='cuda', index=0, multi_processor_count=80, cc=86, major=8, regs_per_multiprocessor=65536, max_threads_per_multi_processor=1536, max_threads_per_block=1024, warp_size=32, xcc_count=None), 'constants': {}, 'native_matmul': False, 'enable_fp_fusion': True, 'launch_pdl': False, 'disable_ftz': False, 'configs': [{(0,): [['tt.divisibility', 16]], (1,): [['tt.divisibility', 16]], (2,): [['tt.divisibility', 16]], (3,): [['tt.divisibility', 16]], (5,): [['tt.divisibility', 16]]}]},
+	    inductor_meta={'grid_type': 'Grid1D', 'rank': 1, 'kernel_name': 'triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0', 'mutated_arg_names': [], 'optimize_mem': True, 'no_x_dim': False, 'atomic_add_found': False, 'num_load': 2, 'num_store': 1, 'num_reduction': 1, 'autotune_hints': (), 'tiling_scores': {'x': 65536, 'r0_': 134225920}, 'add_persistent_rblock': True, 'backend_hash': 'DA8100DE22E305C74404C871C8CA8ECFA5E89406DDB4A82DCED06828669CEE59', 'assert_indirect_indexing': True, 'autotune_local_cache': True, 'autotune_pointwise': True, 'autotune_remote_cache': None, 'force_disable_caches': True, 'dynamic_scale_rblock': True, 'incremental_autotune': False, 'max_autotune': False, 'max_autotune_pointwise': False, 'max_autotune_reduction': False, 'min_split_scan_rblock': 256, 'spill_threshold': 16, 'store_cubin': False, 'deterministic': False, 'batch_invariant': False, 'force_filter_reduction_configs': False, 'mix_order_reduction_allow_multi_stages': True, 'dynamic_disable_pipelining': True, 'are_deterministic_algorithms_enabled': False}
+	)
+	@triton.jit
+	def triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0(in_ptr0, in_ptr1, in_ptr2, out_ptr1, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+	    r0_numel = 4096
+	    rnumel = r0_numel
+	    RBLOCK: tl.constexpr = R0_BLOCK
+	    xoffset = tl.program_id(0) * XBLOCK
+	    xindex = xoffset + tl.arange(0, XBLOCK)[:, None]
+	    xmask = xindex < xnumel
+	    r0_base = tl.arange(0, R0_BLOCK)[None, :]
+	    rbase = r0_base
+	    x0 = xindex
+	    tmp0 = tl.load(in_ptr0 + (x0), xmask, eviction_policy='evict_last')
+	    _tmp6 = tl.full([XBLOCK, R0_BLOCK], 0, tl.float32)
+	    for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+	        r0_index = r0_offset + r0_base
+	        r0_mask = r0_index < r0_numel
+	        roffset = r0_offset
+	        rindex = r0_index
+	        r0_1 = r0_index
+	        tl.device_assert(((0 <= tmp0) & (tmp0 < 128256)) | ~(xmask), "index out of bounds: 0 <= tmp0 < 128256")
+	        tmp2 = tl.load(in_ptr1 + (r0_1 + 4096*tmp0), r0_mask & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+	        tmp3 = tmp2.to(tl.float32)
+	        tmp4 = tmp3 * tmp3
+	        tmp5 = tl.broadcast_to(tmp4, [XBLOCK, R0_BLOCK])
+	        tmp7 = _tmp6 + tmp5
+	        _tmp6 = tl.where(r0_mask & xmask, tmp7, _tmp6)
+	    tmp6 = tl.sum(_tmp6, 1)[:, None]
+	    for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+	        r0_index = r0_offset + r0_base
+	        r0_mask = r0_index < r0_numel
+	        roffset = r0_offset
+	        rindex = r0_index
+	        r0_1 = r0_index
+	        tmp18 = tl.load(in_ptr2 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+	        tl.device_assert(((0 <= tmp0) & (tmp0 < 128256)) | ~(xmask), "index out of bounds: 0 <= tmp0 < 128256")
+	        tmp9 = tl.load(in_ptr1 + (r0_1 + 4096*tmp0), r0_mask & xmask, eviction_policy='evict_first', other=0.0).to(tl.float32)
+	        tmp10 = tmp9.to(tl.float32)
+	        tmp11 = tl.full([1, 1], 4096.0, tl.float32)
+	        tmp12 = (tmp6 / tmp11)
+	        tmp13 = tl.full([1, 1], 1e-05, tl.float32)
+	        tmp14 = tmp12 + tmp13
+	        tmp15 = libdevice.rsqrt(tmp14)
+	        tmp16 = tmp10 * tmp15
+	        tmp17 = tmp16.to(tl.float32)
+	        tmp19 = tmp17 * tmp18
+	        tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp19, r0_mask & xmask)
+	
+	
+	async_compile.wait(globals())
+	del async_compile
+	
+	class Runner:
+	    def __init__(self, partitions):
+	        self.partitions = partitions
+	
+	    def recursively_apply_fns(self, fns):
+	        new_callables = []
+	        for fn, c in zip(fns, self.partitions):
+	            new_callables.append(fn(c))
+	        self.partitions = new_callables
+	
+	    def call(self, args):
+	        arg0_1, arg1_1, arg2_1, arg3_1 = args
+	        args.clear()
+	        s23 = arg1_1
+	        assert_size_stride_grouped((arg2_1, arg0_1, arg3_1), ((s23, ), (128256, 4096), (4096, )), ((1, ), (4096, 1), (1, )), 'input')
+	        with torch.cuda._DeviceGuard(0):
+	            torch.cuda.set_device(0)
+	            arg2_1 = copy_if_misaligned(arg2_1)
+	            buf1 = empty_strided_cuda((s23, 4096), (4096, 1), torch.bfloat16)
+	            # Topologically Sorted Source Nodes: [h, x, pow_1, mean, add, rsqrt, x_1, to, mul_1], Original ATen: [aten.embedding, aten._to_copy, aten.pow, aten.mean, aten.add, aten.rsqrt, aten.mul]
+	            raw_stream0 = get_raw_stream(0)
+	            triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0.run(arg2_1, arg0_1, arg3_1, buf1, s23, 4096, stream=raw_stream0)
+	            del arg0_1
+	            del arg2_1
+	            del arg3_1
+	        return (buf1, )
+	
+	runner = Runner(partitions=[])
+	call = runner.call
+	recursively_apply_fns = runner.recursively_apply_fns
+	
+	
+	def get_args():
+	    from torch._dynamo.testing import rand_strided
+	    arg0_1 = rand_strided((128256, 4096), (4096, 1), device='cuda:0', dtype=torch.bfloat16)
+	    arg1_1 = 8192
+	    arg2_1 = rand_strided((8192, ), (1, ), device='cuda:0', dtype=torch.int64)
+	    arg3_1 = rand_strided((4096, ), (1, ), device='cuda:0', dtype=torch.bfloat16)
+	    return [arg0_1, arg1_1, arg2_1, arg3_1]
+	
+	
+	def benchmark_compiled_module(args, times=10, repeat=10):
+	    from torch._inductor.utils import print_performance
+	    fn = lambda: call(list(args))
+	    return print_performance(fn, times=times, repeat=repeat, device='cuda')
+	
+	
+	if __name__ == "__main__":
+	    from torch._inductor.wrapper_benchmark import compiled_module_main
+	    args = get_args()
+	    compiled_module_main('None', lambda times, repeat: benchmark_compiled_module(args, times=times, repeat=repeat))
+	
+V1215 08:50:04.271000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ae6b5f03bedb8908dce23a7825a089b5"}
+	{
+	"name": "PyCodeCache.load_by_key_path",
+	"ts": 1797324604271011.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.273000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "0fc0ca77f02d9ce6b541d4b745dd8a32"}
+	{
+	"name": "async_compile.precompile",
+	"ts": 1797324604273530.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.274000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "21ca68b65ae72a73e778581e0ad37749"}
+	{
+	"name": "async_compile.precompile",
+	"ts": 1797324604273839.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.275000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "1bd4ac2f130c8839aaa37324263d0673"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604275834.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.276000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "a14650dc5bc59c232e3fa34e3ebf2f97"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604276255.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.276000 34766 torch/_inductor/async_compile.py:144] {"artifact": {"name": "triton_kernel_info", "encoding": "json"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "8820f655509a9befe82aaf7298e53946"}
+	{"triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0": {"autotune_cache_state": "force_disabled", "compile_time_us": 156}}
+V1215 08:50:04.276000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "0b4aa97dad736213b16910dc5d2595f8"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604276574.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.277000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "8be602ca7fb0af8d546aae2ff6b1354d"}
+	{
+	"name": "async_compile.wait",
+	"ts": 1797324604276955.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.277000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "30aacdad3553eff0592d1236d881271f"}
+	{
+	"name": "PyCodeCache.load_by_key_path",
+	"ts": 1797324604277094.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.277000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "3535a104a993108be33c78f77c132ab5"}
+	{
+	"name": "code_gen",
+	"ts": 1797324604277337.0,
+	"args": {
+	"fn_name": "GraphLowering.compile_to_module",
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.277000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "555d0f3865d3408ad12fb38924812378"}
+	{
+	"name": "GraphLowering.compile_to_fn",
+	"ts": 1797324604277533.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.278000 34766 torch/_dynamo/utils.py:2513] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "23702a188c572c4502bc3c2d9e799e65"}
+	{
+	"name": "fx_graph_cache_disabled",
+	"ts": 1797324602737607.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "i",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0,
+	"s": "p"
+	}
+V1215 08:50:04.278000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ed1a21be8f05810d7c3f4981e8ff7a9d"}
+	{
+	"name": "fx_codegen_and_compile",
+	"ts": 1797324604278214.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.278000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "0b71fc16476e049376fcfa224268e675"}
+	{
+	"name": "inductor_compile",
+	"ts": 1797324604278488.2,
+	"args": {
+	"fn_name": "compile_fx_inner",
+	"compile_id": "0/0",
+	"is_backward": false,
+	"cache_state": "disabled",
+	"cache_event_time": 1797324602737607427,
+	"key": null,
+	"components": null,
+	"cache_bypass_reason": "cache not enabled",
+	"remote_cache_enabled": false,
+	"local_cache_enabled": false
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.278000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "15770bbb528789b2a097ce8ab0159abb"}
+	{
+	"name": "compile_fx.<locals>.fw_compiler_base",
+	"ts": 1797324604278630.8,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.279000 34766 torch/_functorch/_aot_autograd/codegen.py:131] {"artifact": {"name": "aot_autograd_runtime_wrappers", "encoding": "string"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "300181ee751d14aa46962c62eeda3c63"}
+	# runtime_wrapper_orchestration
+	def _runtime_wrapper(_compiled_fn_, _first_ctx_, _on_before_call_, args):
+	    orig_inputs = {}
+	    with _first_ctx_():
+	        grad_enabled = torch.is_grad_enabled()
+	        try:
+	            if grad_enabled: torch._C._set_grad_enabled(False)
+	            _on_before_call_()
+	            all_outs = _compiled_fn_(args)
+	            if isinstance(all_outs, tuple):
+	                all_outs = list(all_outs)
+	            elif not isinstance(all_outs, list):
+	                all_outs = [all_outs]
+	        finally:
+	            if grad_enabled: torch._C._set_grad_enabled(True)
+	    del args
+	    if len(all_outs) != 1:
+	        raise AssertionError(f"expected 1 outputs, got {len(all_outs)}")
+	    fw_outs = all_outs
+	    ret_outs = fw_outs
+	    _mark_dynamic_(ret_outs[0], _dyn_dims_0)
+	    return ret_outs
+V1215 08:50:04.282000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "1bb8dad118b7401235532c51fc908bd6"}
+	{
+	"name": "create_aot_dispatcher_function",
+	"ts": 1797324604282229.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.282000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "f2b0008c4daaef7aa22d6d034f759609"}
+	{
+	"name": "backend_compile",
+	"ts": 1797324604282544.8,
+	"args": {
+	"fn_name": "OutputGraph.call_user_compiler",
+	"compile_id": "0/0",
+	"requires_subclass_dispatch": false,
+	"dispatch_mode": "inference"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.285000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "6ecf73fd1ae7240805ff74c4b953e5f2"}
+	{
+	"name": "compile_attempt_0",
+	"ts": 1797324604285428.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.285000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "ab1b05e6ea7fe4df641937e6cc68270c"}
+	{
+	"name": "build_guards",
+	"ts": 1797324604285607.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.315000 34766 torch/_dynamo/guards.py:6317] {"dynamo_cpp_guards_str": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2ff47ccbad8cc9fb82db19a8c6f673e8"}
+	
+	TREE_GUARD_MANAGER:
+	+- RootGuardManager
+	| +- AUTOGRAD_SAVED_TENSORS_HOOKS: torch._functorch.aot_autograd.utils.top_saved_tensors_hooks ids == None  # _dynamo/output_graph.py:1299 in init_ambient_guards
+	| +- GLOBAL_STATE: ___check_global_state() against {"allow_bf16_reduce":0,"allow_fp16_reduce":0,"allow_tf32":false,"autocast_state":{"cached_enabled":true,"dtype":[15,5,5,15,5,5,15,15,5,5],"enabled":[false,false,false,false,false,false,false,false,false,false]},"cuda_matmul_precision":0,"default_dtype":6,"deterministic_algorithms":false,"deterministic_algorithms_warn_only":false,"grad_mode":false,"num_threads":8,"torch_function":true,"torch_function_all_disabled":false}
+	| +- TORCH_FUNCTION_MODE_STACK: ___check_torch_function_mode_stack()
+	| +- LAMBDA_GUARD: torch.fx.traceback._get_current_annotation() == None          # _dynamo/output_graph.py:1286 in init_ambient_guards
+	| +- DEFAULT_DEVICE: utils_device.CURRENT_DEVICE == None                           # _dynamo/output_graph.py:1284 in init_ambient_guards
+	| +- GuardManager: source=L['ids'], accessed_by=FrameLocalsGuardAccessor(key='ids', framelocals_idx=1), type=<class 'torch.Tensor'>, tag_safe=(False, False)
+	| | +- TENSOR_MATCH: check_tensor(L['ids'], Tensor, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView), torch.int64, device=0, requires_grad=False, size=[None], stride=[1])  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: ((getattr(L['ids'], '_dynamo_dynamic_indices', set()).issubset({0})) if hasattr(L['ids'], '_dynamo_dynamic_indices') else True)  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['ids'], '_dynamo_weak_dynamic_indices') == False    # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['ids'], '_dynamo_unbacked_indices') == False        # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['ids'], '_dynamo_strict_unbacked_indices') == False  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['ids'], '_dynamo_static_indices') == False          # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | +- DIMENSION_DYNAMIC_MARKING_GUARD: ((getattr(L['ids'], '_dynamo_dynamic_range', None) == None) if hasattr(L['ids'], '_has_dynamo_dim_marking') else True)  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| +- GuardManager: source=L['torch'], accessed_by=FrameLocalsGuardAccessor(key='torch', framelocals_idx=4), type=<class 'module'>, tag_safe=(False, False)
+	| | +- ID_MATCH: ___check_obj_id(L['torch'], 123144377246768), type=<class 'module'>  # x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)  # issue/pytorch_embedding_autotune_memory/repro.py:47 in forward
+	| | +- GuardManager: source=L['torch'].rsqrt, accessed_by=GetAttrGuardAccessor(rsqrt), type=<class 'builtin_function_or_method'>, tag_safe=(False, False)
+	| | | +- ID_MATCH: ___check_obj_id(L['torch'].rsqrt, 123144373483408), type=<class 'builtin_function_or_method'>  # x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)  # issue/pytorch_embedding_autotune_memory/repro.py:47 in forward
+	| +- GuardManager: source=G, accessed_by=GlobalsGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | +- GuardManager: source=G['EPS'], accessed_by=DictGetItemGuardAccessor('EPS'), type=<class 'float'>, tag_safe=(False, False)
+	| | | +- EQUALS_MATCH: G['EPS'] == 1e-05                                             # x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + EPS)  # issue/pytorch_embedding_autotune_memory/repro.py:47 in forward
+	| | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_module'], accessed_by=DictGetItemGuardAccessor('__import_torch_dot_nn_dot_modules_dot_module'), type=<class 'module'>, tag_safe=(False, False)
+	| | | +- ID_MATCH: ___check_obj_id(G['__import_torch_dot_nn_dot_modules_dot_module'], 123140480907952), type=<class 'module'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward
+	| | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_module']._global_forward_hooks, accessed_by=GetAttrGuardAccessor(_global_forward_hooks), type=<class 'collections.OrderedDict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(G['__import_torch_dot_nn_dot_modules_dot_module']._global_forward_hooks, 10741888), type=<class 'collections.OrderedDict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type OrderedDict)
+	| | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_module']._global_backward_hooks, accessed_by=GetAttrGuardAccessor(_global_backward_hooks), type=<class 'collections.OrderedDict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(G['__import_torch_dot_nn_dot_modules_dot_module']._global_backward_hooks, 10741888), type=<class 'collections.OrderedDict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type OrderedDict)
+	| | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_module']._global_forward_pre_hooks, accessed_by=GetAttrGuardAccessor(_global_forward_pre_hooks), type=<class 'collections.OrderedDict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(G['__import_torch_dot_nn_dot_modules_dot_module']._global_forward_pre_hooks, 10741888), type=<class 'collections.OrderedDict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type OrderedDict)
+	| | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_module']._global_backward_pre_hooks, accessed_by=GetAttrGuardAccessor(_global_backward_pre_hooks), type=<class 'collections.OrderedDict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(G['__import_torch_dot_nn_dot_modules_dot_module']._global_backward_pre_hooks, 10741888), type=<class 'collections.OrderedDict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type OrderedDict)
+	| | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_sparse'], accessed_by=DictGetItemGuardAccessor('__import_torch_dot_nn_dot_modules_dot_sparse'), type=<class 'module'>, tag_safe=(False, False)
+	| | | +- ID_MATCH: ___check_obj_id(G['__import_torch_dot_nn_dot_modules_dot_sparse'], 123140464504768), type=<class 'module'>  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_sparse'].F, accessed_by=GetAttrGuardAccessor(F), type=<class 'module'>, tag_safe=(False, False)
+	| | | | +- ID_MATCH: ___check_obj_id(G['__import_torch_dot_nn_dot_modules_dot_sparse'].F, 123140470048784), type=<class 'module'>  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_sparse'].F.embedding, accessed_by=GetAttrGuardAccessor(embedding), type=<class 'function'>, tag_safe=(False, False)
+	| | | | | +- GuardManager: source=G['__import_torch_dot_nn_dot_modules_dot_sparse'].F.embedding.__code__, accessed_by=CodeGuardAccessor, type=<class 'code'>, tag_safe=(False, False)
+	| | | | | | +- ID_MATCH: ___check_obj_id(G['__import_torch_dot_nn_dot_modules_dot_sparse'].F.embedding.__code__, 328553840), type=<class 'code'>  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| +- GuardManager: source=L['self'], accessed_by=FrameLocalsGuardAccessor(key='self', framelocals_idx=0), type=<class '__main__.build.<locals>.M'>, tag_safe=(False, False)
+	| | +- TYPE_MATCH: ___check_type_id(L['self'], 354469360), type=<class '__main__.build.<locals>.M'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type build.<locals>.M)
+	| | +- GuardManager: source=L['self'].__dict__, accessed_by=GetGenericDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | +- DICT_CONTAINS: not ___dict_contains('embed', L['self'].__dict__)             # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward
+	| | | +- DICT_CONTAINS: not ___dict_contains('norm_w', L['self'].__dict__)            # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | +- GuardManager: source=L['self']._modules, accessed_by=DictGetItemGuardAccessor('_modules'), type=<class 'dict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(L['self']._modules, 10737728), type=<class 'dict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type dict)
+	| | | | +- GuardManager: source=L['self']._modules['embed'], accessed_by=DictGetItemGuardAccessor('embed'), type=<class 'torch.nn.modules.sparse.Embedding'>, tag_safe=(False, False)
+	| | | | | +- TYPE_MATCH: ___check_type_id(L['self']._modules['embed'], 332121952), type=<class 'torch.nn.modules.sparse.Embedding'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type Embedding)
+	| | | | | +- GuardManager: source=L['self']._modules['embed'].__dict__, accessed_by=GetGenericDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('forward', L['self']._modules['embed'].__dict__)  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('weight', L['self']._modules['embed'].__dict__)  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed'].sparse, accessed_by=DictGetItemGuardAccessor('sparse'), type=<class 'bool'>, tag_safe=(False, False)
+	| | | | | | | +- FALSE_MATCH: L['self']._modules['embed'].sparse == False                   # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed'].max_norm, accessed_by=DictGetItemGuardAccessor('max_norm'), type=<class 'NoneType'>, tag_safe=(False, False)
+	| | | | | | | +- NONE_MATCH: L['self']._modules['embed'].max_norm is None                  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed'].norm_type, accessed_by=DictGetItemGuardAccessor('norm_type'), type=<class 'float'>, tag_safe=(False, False)
+	| | | | | | | +- EQUALS_MATCH: L['self']._modules['embed'].norm_type == 2.0                  # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed']._parameters, accessed_by=DictGetItemGuardAccessor('_parameters'), type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | | +- TYPE_MATCH: ___check_type_id(L['self']._modules['embed']._parameters, 10737728), type=<class 'dict'>  # self.weight,  # nn/modules/sparse.py:191 in forward (HINT: type dict)
+	| | | | | | | +- GuardManager: source=L['self']._modules['embed']._parameters['weight'], accessed_by=DictGetItemGuardAccessor('weight'), type=<class 'torch.nn.parameter.Parameter'>, tag_safe=(False, False)
+	| | | | | | | | +- TENSOR_MATCH: check_tensor(L['self']._modules['embed']._parameters['weight'], Parameter, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView), torch.bfloat16, device=0, requires_grad=True, size=[128256, 4096], stride=[4096, 1])  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._modules['embed']._parameters['weight'], '_dynamo_dynamic_indices') == False  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._modules['embed']._parameters['weight'], '_dynamo_weak_dynamic_indices') == False  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._modules['embed']._parameters['weight'], '_dynamo_unbacked_indices') == False  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._modules['embed']._parameters['weight'], '_dynamo_strict_unbacked_indices') == False  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._modules['embed']._parameters['weight'], '_dynamo_static_indices') == False  # self.weight,  # nn/modules/sparse.py:191 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed'].padding_idx, accessed_by=DictGetItemGuardAccessor('padding_idx'), type=<class 'NoneType'>, tag_safe=(False, False)
+	| | | | | | | +- NONE_MATCH: L['self']._modules['embed'].padding_idx is None               # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | | | +- GuardManager: source=L['self']._modules['embed'].scale_grad_by_freq, accessed_by=DictGetItemGuardAccessor('scale_grad_by_freq'), type=<class 'bool'>, tag_safe=(False, False)
+	| | | | | | | +- FALSE_MATCH: L['self']._modules['embed'].scale_grad_by_freq == False       # return F.embedding(  # nn/modules/sparse.py:189 in forward
+	| | | | | +- GuardManager: source=type(L['self']._modules['embed']), accessed_by=TypeGuardAccessor, type=<class 'type'>, tag_safe=(False, False)
+	| | | | | | +- GuardManager: source=dict(type(L['self']._modules['embed']).__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | | +- DICT_CONTAINS: not ___dict_contains('weight', dict(type(L['self']._modules['embed']).__dict__))  # self.weight,  # nn/modules/sparse.py:191 in forward (HINT: Dictionary dict(type(L['self']._modules['embed']).__dict__) must not contain key 'weight'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | | | | +- GuardManager: source=dict(type(L['self']._modules['embed']).__dict__)['forward'], accessed_by=DictGetItemGuardAccessor('forward'), type=<class 'function'>, tag_safe=(False, False)
+	| | | | | | | | +- GuardManager: source=dict(type(L['self']._modules['embed']).__dict__)['forward'].__code__, accessed_by=CodeGuardAccessor, type=<class 'code'>, tag_safe=(False, False)
+	| | | | | | | | | +- ID_MATCH: ___check_obj_id(dict(type(L['self']._modules['embed']).__dict__)['forward'].__code__, 123140466453328), type=<class 'code'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward
+	| | | | | | +- GuardManager: source=type(L['self']._modules['embed']).__mro__, accessed_by=TypeMROGuardAccessor, type=<class 'tuple'>, tag_safe=(False, False)
+	| | | | | | | +- GuardManager: source=type(L['self']._modules['embed']).__mro__[1], accessed_by=TupleGetItemGuardAccessor(1), type=<class 'type'>, tag_safe=(False, False)
+	| | | | | | | | +- GuardManager: source=dict(type(L['self']._modules['embed']).__mro__[1].__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | | | | +- DICT_CONTAINS: not ___dict_contains('weight', dict(type(L['self']._modules['embed']).__mro__[1].__dict__))  # self.weight,  # nn/modules/sparse.py:191 in forward (HINT: Dictionary dict(type(L['self']._modules['embed']).__mro__[1].__dict__) must not contain key 'weight'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | | | | +- GuardManager: source=type(L['self']._modules['embed']).__mro__[2], accessed_by=TupleGetItemGuardAccessor(2), type=<class 'type'>, tag_safe=(False, False)
+	| | | | | | | | +- GuardManager: source=dict(type(L['self']._modules['embed']).__mro__[2].__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | | | | +- DICT_CONTAINS: not ___dict_contains('weight', dict(type(L['self']._modules['embed']).__mro__[2].__dict__))  # self.weight,  # nn/modules/sparse.py:191 in forward (HINT: Dictionary dict(type(L['self']._modules['embed']).__mro__[2].__dict__) must not contain key 'weight'; Dynamo specialized the compiled code on this key being absent.)
+	| | | +- GuardManager: source=L['self']._parameters, accessed_by=DictGetItemGuardAccessor('_parameters'), type=<class 'dict'>, tag_safe=(False, False)
+	| | | | +- TYPE_MATCH: ___check_type_id(L['self']._parameters, 10737728), type=<class 'dict'>  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: type dict)
+	| | | | +- GuardManager: source=L['self']._parameters['norm_w'], accessed_by=DictGetItemGuardAccessor('norm_w'), type=<class 'torch.nn.parameter.Parameter'>, tag_safe=(False, False)
+	| | | | | +- TENSOR_MATCH: check_tensor(L['self']._parameters['norm_w'], Parameter, DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView), torch.bfloat16, device=0, requires_grad=True, size=[4096], stride=[1])  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._parameters['norm_w'], '_dynamo_dynamic_indices') == False  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._parameters['norm_w'], '_dynamo_weak_dynamic_indices') == False  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._parameters['norm_w'], '_dynamo_unbacked_indices') == False  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._parameters['norm_w'], '_dynamo_strict_unbacked_indices') == False  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | | | | +- DIMENSION_DYNAMIC_MARKING_GUARD: hasattr(L['self']._parameters['norm_w'], '_dynamo_static_indices') == False  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward
+	| | +- GuardManager: source=type(L['self']), accessed_by=TypeGuardAccessor, type=<class 'type'>, tag_safe=(False, False)
+	| | | +- GuardManager: source=dict(type(L['self']).__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | +- DICT_CONTAINS: not ___dict_contains('embed', dict(type(L['self']).__dict__))  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: Dictionary dict(type(L['self']).__dict__) must not contain key 'embed'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | +- DICT_CONTAINS: not ___dict_contains('norm_w', dict(type(L['self']).__dict__))  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward (HINT: Dictionary dict(type(L['self']).__dict__) must not contain key 'norm_w'; Dynamo specialized the compiled code on this key being absent.)
+	| | | +- GuardManager: source=type(L['self']).__mro__, accessed_by=TypeMROGuardAccessor, type=<class 'tuple'>, tag_safe=(False, False)
+	| | | | +- GuardManager: source=type(L['self']).__mro__[1], accessed_by=TupleGetItemGuardAccessor(1), type=<class 'type'>, tag_safe=(False, False)
+	| | | | | +- GuardManager: source=dict(type(L['self']).__mro__[1].__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('embed', dict(type(L['self']).__mro__[1].__dict__))  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: Dictionary dict(type(L['self']).__mro__[1].__dict__) must not contain key 'embed'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('norm_w', dict(type(L['self']).__mro__[1].__dict__))  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward (HINT: Dictionary dict(type(L['self']).__mro__[1].__dict__) must not contain key 'norm_w'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | +- GuardManager: source=type(L['self']).__mro__[2], accessed_by=TupleGetItemGuardAccessor(2), type=<class 'type'>, tag_safe=(False, False)
+	| | | | | +- GuardManager: source=dict(type(L['self']).__mro__[2].__dict__), accessed_by=TypeDictGuardAccessor, type=<class 'dict'>, tag_safe=(False, False)
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('embed', dict(type(L['self']).__mro__[2].__dict__))  # h = self.embed(ids)  # issue/pytorch_embedding_autotune_memory/repro.py:45 in forward (HINT: Dictionary dict(type(L['self']).__mro__[2].__dict__) must not contain key 'embed'; Dynamo specialized the compiled code on this key being absent.)
+	| | | | | | +- DICT_CONTAINS: not ___dict_contains('norm_w', dict(type(L['self']).__mro__[2].__dict__))  # return x.to(h.dtype) * self.norm_w.to(h.dtype)  # issue/pytorch_embedding_autotune_memory/repro.py:48 in forward (HINT: Dictionary dict(type(L['self']).__mro__[2].__dict__) must not contain key 'norm_w'; Dynamo specialized the compiled code on this key being absent.)
+	+- LAMBDA_GUARD: 4096*L['ids'].size()[0] <= 2147483647  # (_inductor/codegen/simd.py:4730 in can_use_32bit_indexing)
+	+- LAMBDA_GUARD: 2 <= L['ids'].size()[0] <= 2147483647  # return F.embedding(  # nn/modules/sparse.py:189 in forward (user code shown is first use of this value--the guard itself is not due user code but due to 0/1 specialization in the framework; to avoid specialization try torch._dynamo.decorators.mark_unbacked(tensor, dim)) and (_inductor/codegen/simd.py:4730 in can_use_32bit_indexing)
+	
+	Guard latency = 73.49 us
+V1215 08:50:04.316000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "74b74a64313b0fad24e1abd1ee3648f3"}
+	{
+	"name": "build_guards",
+	"ts": 1797324604316091.5,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.519000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "2ea575c1ff11b7fc238b9bf3e91bdfa9"}
+	{
+	"name": "gc",
+	"ts": 1797324604519238.0,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "B",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.519000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "71f3a29e967107bcfcb7500d4df12d20"}
+	{
+	"name": "gc",
+	"ts": 1797324604519483.2,
+	"args": {
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.519000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "e945d22c53e6d414dbfef4db9ae48eeb"}
+	{
+	"name": "entire_frame_compile",
+	"ts": 1797324604519608.5,
+	"args": {
+	"fn_name": "_compile.compile_inner",
+	"compile_id": "0/0"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}
+V1215 08:50:04.521000 34766 torch/_dynamo/utils.py:2133] {"compilation_metrics": {"compile_id": "0/0", "frame_key": "1", "co_name": "forward", "co_filename": "<repro-dir>/repro.py", "co_firstlineno": 44, "cache_size": 0, "accumulated_cache_size": 0, "guard_count": 53, "shape_env_guard_count": 2, "graph_op_count": 10, "graph_node_count": 15, "graph_input_count": 4, "start_time": 1797324601.107557, "entire_frame_compile_time_s": 3.412044, "backend_compile_time_s": 3.016498, "inductor_compile_time_s": 1.542744, "code_gen_time_s": 1.456143, "fail_type": null, "fail_reason": null, "fail_user_frame_filename": null, "fail_user_frame_lineno": null, "non_compliant_ops": [], "compliant_custom_ops": [], "restart_reasons": [], "dynamo_time_before_restart_s": 0.0, "stack_trace": ["Line: 275, Name: <module>, Filename: <repro-dir>/repro.py", "Line: 271, Name: main, Filename: <repro-dir>/repro.py", "Line: 112, Name: run_one, Filename: <repro-dir>/repro.py", "Line: 661, Name: __call__, Filename: <site-packages>/torch/_dynamo/eval_frame.py", "Line: 1788, Name: _wrapped_call_impl, Filename: <site-packages>/torch/nn/modules/module.py", "Line: 1799, Name: _call_impl, Filename: <site-packages>/torch/nn/modules/module.py", "Line: 1364, Name: compile_wrapper, Filename: <site-packages>/torch/_dynamo/eval_frame.py", "Line: 44, Name: forward, Filename: <repro-dir>/repro.py"], "exception_stack_trace": null, "graph_node_shapes": "{'l_self_modules_embed_parameters_weight_': [128256, 4096], 'l_ids_': ['s23'], 'l_self_parameters_norm_w_': [4096], 'h': ['s23', 4096], 'x': ['s23', 4096], 'pow_1': ['s23', 4096], 'mean': ['s23', 1], 'add': ['s23', 1], 'rsqrt': ['s23', 1], 'x_1': ['s23', 4096], 'to': ['s23', 4096], 'to_1': [4096], 'mul_1': ['s23', 4096]}", "has_guarded_code": true, "remote_cache_time_saved_s": null, "structured_logging_overhead_s": 0.063217, "config_suppress_errors": false, "config_inline_inbuilt_nn_modules": true, "specialize_float": false, "dynamo_config": "{\"_autograd_backward_strict_mode_conditional_banned_ops\": [\"stride\", \"storage_offset\", \"is_contiguous\"], \"_dynamic_shapes_spec\": null, \"_unsafe_skip_fsdp_module_guards\": false, \"accumulated_recompile_limit\": 256, \"allow_empty_graphs\": false, \"allow_ignore_mark_dynamic\": false, \"allow_rnn\": false, \"allow_unspec_int_on_nn_module\": false, \"allowed_functions_module_string_ignorelist\": [\"torch._decomp\", \"torch._prims\", \"torch._refs\", \"torch.distributions\", \"torch.testing\"], \"assume_dunder_attributes_remain_unchanged\": true, \"assume_static_by_default\": true, \"automatic_dynamic_exclusion_guard\": false, \"automatic_dynamic_local_pgo\": true, \"automatic_dynamic_remote_pgo\": null, \"automatic_dynamic_shapes\": true, \"automatic_dynamic_shapes_mark_as\": \"dynamic\", \"caching_precompile\": false, \"canonicalize_output_graph_node_order\": false, \"capture_autograd_function\": true, \"capture_dynamic_output_shape_ops\": false, \"capture_func_transforms\": true, \"capture_profiler_record_function\": false, \"capture_scalar_outputs\": false, \"capture_sparse_compute\": true, \"compiled_autograd\": false, \"compiled_autograd_kwargs_override\": {}, \"computed_lazy_constant_max_nodes\": 64, \"constant_fold_autograd_profiler_enabled\": false, \"cprofile\": false, \"cudagraph_backend_keep_input_mutation\": false, \"cudagraph_backend_support_input_mutation\": false, \"dead_code_elimination\": null, \"debug_backend_override\": \"\", \"debug_disable_compile_counter\": false, \"debug_dynamo_config_override\": \"\", \"debug_force_graph_break_on_leaf_return\": false, \"debug_force_nested_calls\": false, \"debug_inductor_config_override\": \"\", \"disable\": false, \"do_not_emit_runtime_asserts\": false, \"dont_skip_tracing\": false, \"dynamic_shapes\": true, \"dynamo_profiler\": false, \"enable_aot_compile\": true, \"enable_compiler_collectives\": false, \"enable_cpp_framelocals_guard_eval\": true, \"enable_cpp_guard_manager\": true, \"enable_cpp_symbolic_shape_guards\": false, \"enable_dynamo_decompositions\": true, \"enable_faithful_generator_behavior\": true, \"enable_invoke_subgraph_regional_compile\": false, \"enable_p2p_compilation\": false, \"enable_trace_contextlib\": true, \"enable_trace_load_build_class\": false, \"enable_trace_unittest\": false, \"error_on_dynamo_callback_in_fullgraph_compiled_code\": false, \"error_on_nested_fx_trace\": true, \"error_on_nested_jit_trace\": true, \"error_on_recompile\": false, \"fail_on_recompile_limit_hit\": false, \"fake_tensor_cache_crosscheck_enabled\": false, \"fake_tensor_cache_enabled\": true, \"fake_tensor_disable_inference_mode\": true, \"force_compile_during_fx_trace\": false, \"force_nn_module_property_static_shapes\": true, \"force_parameter_static_shapes\": true, \"force_unspec_int_unbacked_size_like_on_torchrec_kjt\": false, \"gc_gen2_threshold_during_compile\": 1000, \"generate_pycode\": false, \"graph_break_on_nn_param_ctor\": true, \"graph_deduplication_lint\": false, \"guard_nn_modules\": true, \"guard_nn_modules_using_dict_tags\": true, \"inline_inbuilt_nn_modules\": true, \"inline_invoke_subgraph\": false, \"inline_single_use_invoke_subgraph\": true, \"inline_torch_dispatch_torch_compile\": true, \"install_free_tensors\": false, \"install_free_tensors_for_export\": true, \"invalidate_compile_context_weakrefs\": null, \"issue_3_13_0_warning\": true, \"leaf_function_check_escaped_gradients\": false, \"leaf_function_validate_outputs\": false, \"log_graph_in_out_metadata\": false, \"max_saved_pointers_for_recursive_dict_tags_check\": 256, \"minimum_call_count\": 1, \"nested_graph_breaks\": false, \"numpy_default_complex\": \"complex128\", \"numpy_default_float\": \"float64\", \"numpy_default_int\": \"int64\", \"only_allow_pt2_compliant_ops\": false, \"optimize_ddp\": true, \"optimize_ddp_lazy_compile\": false, \"prefer_deferred_runtime_asserts_over_guards\": false, \"prepare_freezing\": false, \"pt2_compile_id_prefix\": null, \"raise_on_ctx_manager_usage\": true, \"raise_on_unsafe_aot_autograd\": false, \"recompile_limit\": 8, \"record_compile_time_instruction_count\": false, \"record_runtime_overhead\": true, \"replay_record_enabled\": false, \"replay_side_effects\": true, \"report_guard_failures\": true, \"rewrite_assert_with_torch_assert\": true, \"run_gc_after_compile\": true, \"side_effect_replay_policy\": \"info\", \"skip_code_recursive_on_recompile_limit_hit\": true, \"skip_fsdp_guards\": true, \"skip_fwd_side_effects_in_bwd_under_checkpoint\": false, \"skip_guards_on_constant_func_defaults\": false, \"skip_nnmodule_hook_guards\": true, \"skip_no_tensor_aliasing_guards_on_parameters\": true, \"skip_tensor_guards_with_matching_dict_tags\": true, \"skip_torchrec\": true, \"skipfiles_inline_module_allowlist\": {}, \"specialize_float\": false, \"specialize_int\": false, \"strict_precompile\": false, \"suppress_errors\": false, \"trace_autograd_ops\": false, \"trace_numpy\": true, \"track_nodes_for_deduplication\": false, \"use_cpp_fake_tensor\": false, \"use_graph_deduplication\": false, \"use_lamba_guard_for_object_aliasing\": false, \"use_lazy_graph_module\": true, \"use_numpy_random_stream\": false, \"use_recursive_dict_tags_for_guards\": false, \"verify_correctness\": false, \"wrap_top_frame\": false}", "compiler_config": "{\"cache_key_tag\": \"\", \"compile_on_one_rank\": false, \"dynamic_sources\": \"\", \"dynamic_values\": \"\", \"force_cudagraph_gc\": false, \"force_disable_caches\": true, \"job_id\": null, \"pgo_extra_read_key\": null, \"pgo_extra_write_key\": null, \"static_sources\": \"\", \"unbacked_sources\": \"\"}", "is_forward": true, "num_triton_bundles": null, "remote_fx_graph_cache_get_time_ms": null, "remote_fx_graph_cache_put_time_ms": null, "start_time_us": 1797324601107557, "duration_us": 3412044, "dynamo_cumulative_compile_time_us": 3412044, "aot_autograd_cumulative_compile_time_us": 3016498, "inductor_cumulative_compile_time_us": 1542744, "inductor_code_gen_cumulative_compile_time_us": 1456143, "triton_compile_time_us": 370010, "runtime_cudagraphify_time_us": null, "runtime_triton_autotune_time_us": 39423, "dynamo_compile_time_before_restart_us": 0, "distributed_ephemeral_timeout_us": null, "structured_logging_overhead_us": 63217, "remote_fx_graph_cache_get_time_us": null, "remote_fx_graph_cache_put_time_us": null, "backward_cumulative_compile_time_us": null, "end_time_us": 1797324604519720, "pre_grad_pass_time_us": 5200, "post_grad_pass_time_us": 46647, "joint_graph_pass_time_us": 287020, "log_format_version": 3, "inductor_config": "{\"TYPE_CHECKING\": false, \"_cache_config_ignore_prefix\": [\"trace\", \"cutlass.cutlass_dir\", \"worker_start_method\", \"compile_threads\", \"compile_worker_watchdog_interval_seconds\", \"compile_worker_mode\", \"post_grad_custom_post_pass\", \"post_grad_custom_pre_pass\", \"joint_custom_pre_pass\", \"joint_custom_post_pass\", \"pre_grad_custom_pass\", \"_fuse_ddp_communication_passes\", \"_pre_fusion_custom_pass\", \"cudagraph_policy\", \"force_disable_cudagraph_TESTING_ONLY\", \"pre_grad_pass_timing\", \"fx_graph_cache\", \"fx_graph_remote_cache\", \"autotune_local_cache\", \"autotune_remote_cache\", \"bundled_autotune_remote_cache\"], \"_collective.auto_select\": false, \"_collective.one_shot_all_reduce_threshold_bytes\": 131072, \"_conv_default_backends\": \"ATEN\", \"_fuse_ddp_bucket_size\": 25, \"_fuse_ddp_communication\": false, \"_micro_pipeline_tp\": false, \"_partitioned_scatter_default\": \"0\", \"_post_fusion_custom_pass\": null, \"_profile_var\": \"\", \"_raise_error_for_testing\": false, \"_realize_acc_reads_threshold_default\": 8, \"_realize_opcount_threshold_default\": 30, \"_save_config_ignore\": [\"trace.upload_tar\", \"joint_custom_pre_pass\", \"joint_custom_post_pass\", \"pre_grad_custom_pass\", \"aot_inductor.repro_level\", \"aot_inductor.dump_aoti_minifier\", \"post_grad_custom_pre_pass\", \"post_grad_custom_post_pass\", \"_fuse_ddp_communication_passes\", \"_pre_fusion_custom_pass\", \"cudagraph_policy\"], \"_use_fp64_for_unbacked_floats\": true, \"add_pre_grad_passes\": null, \"aggressive_fusion\": false, \"align_random_eager\": false, \"alignment_asserts\": true, \"alignment_asserts_inputs\": false, \"allow_buffer_reuse\": true, \"always_keep_tensor_constants\": false, \"annotate_training\": false, \"aot_inductor.allow_stack_allocation\": false, \"aot_inductor.aoti_shim_library\": null, \"aot_inductor.aoti_shim_library_path\": null, \"aot_inductor.autotune_offload_constants_min_device_fraction\": 1.0, \"aot_inductor.autotune_per_kernel_alloc\": false, \"aot_inductor.check_lowerbound\": true, \"aot_inductor.check_upperbound\": true, \"aot_inductor.compile_wrapper_opt_level\": \"O1\", \"aot_inductor.cross_target_platform\": null, \"aot_inductor.cudagraphs\": false, \"aot_inductor.custom_op_libs\": null, \"aot_inductor.custom_ops_to_c_shims\": {}, \"aot_inductor.debug_compile\": false, \"aot_inductor.debug_intermediate_value_printer\": \"0\", \"aot_inductor.debug_symbols\": false, \"aot_inductor.dynamic_linkage\": true, \"aot_inductor.embed_kernel_binary\": null, \"aot_inductor.emit_multi_arch_kernel\": null, \"aot_inductor.enable_frame_pointer\": true, \"aot_inductor.enable_line_tables\": true, \"aot_inductor.enable_lto\": false, \"aot_inductor.filtered_kernel_names\": null, \"aot_inductor.force_mmap_weights\": false, \"aot_inductor.link_libtorch\": true, \"aot_inductor.metadata\": {}, \"aot_inductor.model_name_for_generated_files\": null, \"aot_inductor.output_path\": \"\", \"aot_inductor.package\": false, \"aot_inductor.package_constants_in_so\": true, \"aot_inductor.package_constants_on_disk_format\": null, \"aot_inductor.package_cpp_only\": null, \"aot_inductor.precompile_headers\": true, \"aot_inductor.presets\": {}, \"aot_inductor.raise_error_on_ignored_optimization\": true, \"aot_inductor.serialized_in_spec\": \"\", \"aot_inductor.serialized_out_spec\": \"\", \"aot_inductor.use_consts_asm_build\": true, \"aot_inductor.use_minimal_arrayref_interface\": false, \"aot_inductor.use_runtime_constant_folding\": false, \"aot_inductor.weight_use_caching_allocator\": false, \"aot_inductor_mode.compile_standalone\": false, \"apply_gumbel_max_trick\": true, \"assert_indirect_indexing\": true, \"assume_32bit_indexing\": false, \"assume_aligned_inputs\": false, \"assume_unaligned_fallback_output\": false, \"aten_distributed_optimizations.allow_comms_decompositions\": false, \"aten_distributed_optimizations.bucket_exposed_first\": null, \"aten_distributed_optimizations.bucket_mode\": null, \"aten_distributed_optimizations.bucket_only_internode_comms\": false, \"aten_distributed_optimizations.collective_bucketing\": null, \"aten_distributed_optimizations.collective_estimator\": \"analytical\", \"aten_distributed_optimizations.compute_estimator\": \"benchmark\", \"aten_distributed_optimizations.compute_overlap_multipler\": null, \"aten_distributed_optimizations.custom_runtime_estimation\": null, \"aten_distributed_optimizations.enable_fusion_regions\": true, \"aten_distributed_optimizations.enable_low_contention_collectives\": false, \"aten_distributed_optimizations.enable_overlap_scheduling\": false, \"aten_distributed_optimizations.enable_simple_overlap\": true, \"aten_distributed_optimizations.insert_overlap_deps\": null, \"aten_distributed_optimizations.log_final_collectives_estimations\": false, \"aten_distributed_optimizations.low_contention_all_gather_ce_multicast\": false, \"aten_distributed_optimizations.low_contention_min_bytes_per_rank\": 16777216, \"aten_distributed_optimizations.low_contention_skip_overlap_check\": false, \"aten_distributed_optimizations.max_coll_distance\": null, \"aten_distributed_optimizations.max_compute_pre_fetch\": null, \"aten_distributed_optimizations.max_in_flight_gb\": null, \"aten_distributed_optimizations.max_memory_increase_gb\": null, \"aten_distributed_optimizations.max_memory_increase_ratio\": null, \"aten_distributed_optimizations.overlap_scheduling_autofix_cycles\": false, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives\": true, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives_bucket_cap_mb\": null, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives_max_bucket_cap_mb\": 500.0, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives_min_bucket_cap_mb\": 10.0, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives_saturation_calibration_multiplier\": 1.0, \"aten_distributed_optimizations.pre_bucketing_fsdp_collectives_verbose\": false, \"aten_distributed_optimizations.prioritize_bucketing_during_scheduling\": true, \"aten_distributed_optimizations.profile_guided_estimations_profile_path\": null, \"aten_distributed_optimizations.spmd_check\": false, \"aten_distributed_optimizations.spmd_mismatch\": \"warn\", \"auto_chunker.amplify_ratio_threshold\": 8, \"auto_chunker.enable\": false, \"auto_chunker.num_chunk\": null, \"auto_chunker.output_size_threshold\": 1048576, \"autoheuristic_collect.pad_mm\": false, \"autoheuristic_log_path\": \"DEFAULT\", \"autoheuristic_use.pad_mm\": null, \"autotune_cudagraph_benchmarking\": false, \"autotune_cudagraph_benchmarking_iters\": 1, \"autotune_fallback_to_aten\": false, \"autotune_in_subproc\": false, \"autotune_local_cache\": true, \"autotune_lookup_table\": {}, \"autotune_multi_device\": false, \"autotune_num_choices_displayed\": 10, \"autotune_remote_cache\": null, \"avoid_32bit_indexing_guards\": false, \"avoid_modular_indexing\": false, \"b2b_gemm_pass\": false, \"batch_fusion\": true, \"batch_invariant\": false, \"benchmark_combo_kernel\": false, \"benchmark_fusion\": false, \"benchmark_harness\": true, \"benchmark_kernel\": false, \"benchmark_template_fusion\": true, \"bmm_shared_a\": false, \"bucket_all_gathers_bucket_mode\": \"default\", \"bucket_all_gathers_fx\": \"none\", \"bucket_all_gathers_fx_bucket_size_determinator\": null, \"bucket_all_reduces_fx\": \"none\", \"bucket_all_reduces_fx_bucket_size_determinator\": null, \"bucket_reduce_scatters_bucket_mode\": \"default\", \"bucket_reduce_scatters_fx\": \"none\", \"bucket_reduce_scatters_fx_bucket_size_determinator\": null, \"bundle_triton_into_fx_graph_cache\": true, \"bundled_autotune_remote_cache\": null, \"bw_outputs_user_visible\": true, \"cache_sdpa_constraint\": false, \"can_inplace_pad_graph_input\": false, \"cat_fuse_computed_input_copies\": false, \"check_stack_no_cycles_TESTING_ONLY\": false, \"collective_benchmark_nruns\": 50, \"collective_benchmark_timeout\": 30.0, \"combo_kernel_allow_mixed_sizes\": 1, \"combo_kernel_autotune_grouping\": true, \"combo_kernel_compile_time_autotune\": false, \"combo_kernel_foreach_dynamic_shapes\": true, \"combo_kernel_max_distance\": 64, \"combo_kernel_max_num_args\": 250, \"combo_kernel_max_num_nodes\": 8, \"combo_kernel_peak_memory_increase_gb\": null, \"combo_kernel_peak_memory_pct_threshold\": 0.05, \"combo_kernel_per_subkernel_blocks\": false, \"combo_kernels\": false, \"combo_kernels_autotune\": 1, \"combo_kernels_pointwise_only\": false, \"comment_origin\": false, \"compile_threads\": 16, \"compile_worker_mode\": \"process\", \"compile_worker_wait_timeout\": 0, \"compile_worker_watchdog_interval_seconds\": 60, \"comprehensive_padding\": true, \"compute_all_bounds\": false, \"constant_and_index_propagation\": true, \"conv_1x1_as_mm\": false, \"coordinate_descent_check_all_directions\": false, \"coordinate_descent_search_radius\": 1, \"coordinate_descent_tuning\": false, \"cpp.cxx\": [null, \"g++\"], \"cpp.descriptive_names\": \"original_aten\", \"cpp.dynamic_threads\": false, \"cpp.enable_concat_linear\": false, \"cpp.enable_cpu_flash_attention_decomposition\": false, \"cpp.enable_floating_point_contract_flag\": \"off\", \"cpp.enable_grouped_gemm_template\": false, \"cpp.enable_kernel_context_guard\": false, \"cpp.enable_kernel_profile\": false, \"cpp.enable_loop_tail_vec\": true, \"cpp.enable_tiling_heuristics\": true, \"cpp.enable_unsafe_math_opt_flag\": false, \"cpp.extra_cflags\": [], \"cpp.extra_ldflags\": [], \"cpp.fallback_scatter_reduce_sum\": true, \"cpp.force_inline_kernel\": false, \"cpp.force_inline_welford\": false, \"cpp.gemm_cache_blocking\": null, \"cpp.gemm_max_k_slices\": 1, \"cpp.gemm_thread_factors\": null, \"cpp.inject_log1p_bug_TESTING_ONLY\": null, \"cpp.inject_relu_bug_TESTING_ONLY\": null, \"cpp.march\": null, \"cpp.max_horizontal_fusion_size\": 16, \"cpp.min_chunk_size\": 512, \"cpp.no_redundant_loops\": true, \"cpp.simd_horizontal_reduction\": false, \"cpp.simdlen\": null, \"cpp.sqrt_without_errno\": false, \"cpp.threads\": -1, \"cpp.use_constexpr_for_int_array\": true, \"cpp.use_decompose_tanh\": false, \"cpp.use_small_dequant_buffer\": false, \"cpp.use_two_step_variance_threshold\": 1024, \"cpp.vec_exp_u20\": false, \"cpp.vec_isa_ok\": null, \"cpp.weight_prepack\": true, \"cpp_cache_precompile_headers\": true, \"cpp_wrapper\": false, \"cpp_wrapper_build_separate\": false, \"cpu_backend\": \"cpp\", \"cpu_gpu_bw\": 50.0, \"cuda.arch\": null, \"cuda.autotune_tunableop_dynamic_dims_wildcard\": false, \"cuda.cuda_cxx\": null, \"cuda.enable_cuda_lto\": false, \"cuda.enable_ptxas_info\": false, \"cuda.version\": null, \"cuda_backend\": \"triton\", \"cudagraph_unsafe_unbacked_ops\": [], \"custom_partitioner_fn\": null, \"custom_should_partition_ops\": [], \"cutedsl_enable_autotuning\": false, \"cutlass.binary_remote_cache_force_write\": false, \"cutlass.compile_opt_level\": \"-O1\", \"cutlass.cutlass_backend_min_gemm_size\": 1, \"cutlass.cutlass_dir\": \"<site-packages>/third_party/cutlass\", \"cutlass.cutlass_dynamic_cluster_fallback\": [2, 1, 1], \"cutlass.cutlass_dynamic_cluster_shape\": [2, 1, 1], \"cutlass.cutlass_enabled_ops\": \"all\", \"cutlass.cutlass_epilogue_fusion_enabled\": false, \"cutlass.cutlass_hash_with_compile_cmd\": false, \"cutlass.cutlass_instantiation_level\": \"0\", \"cutlass.cutlass_max_profiling_configs\": null, \"cutlass.cutlass_max_profiling_swizzle_options\": [1, 2, 4, 8], \"cutlass.cutlass_op_allowlist_regex\": null, \"cutlass.cutlass_op_denylist_regex\": null, \"cutlass.cutlass_prescreening\": true, \"cutlass.cutlass_tma_only\": false, \"cutlass.enable_caching_codegen\": true, \"cutlass.enable_debug_info\": false, \"cutlass.generate_test_runner\": false, \"cutlass.upload_to_binary_remote_cache\": false, \"cutlass.use_binary_remote_cache\": true, \"cutlass.use_fast_math\": false, \"dce\": false, \"debug\": false, \"debug_fusion\": false, \"debug_index_asserts\": false, \"debug_ir_traceback\": false, \"decompose_mem_bound_mm\": false, \"decompose_shard_dim_alltoall\": false, \"dedup_reduce_scatters\": false, \"delay_realize_cheap_outputs\": true, \"deterministic\": false, \"developer_warnings\": false, \"disable_cpp_codegen\": false, \"disable_padding_cpu\": true, \"disable_progress\": true, \"disabled_passes\": \"\", \"distributed_max_autotune_gemm\": false, \"do_not_emit_runtime_assertions\": false, \"dynamic_scale_rblock\": true, \"eager_numerics.disable_ftz\": false, \"eager_numerics.division_rounding\": false, \"eager_numerics.use_pytorch_libdevice\": false, \"efficient_conv_bn_eval_fx_passes\": false, \"emulate_precision_casts\": false, \"emulate_precision_casts_on_saved_tensors\": true, \"enable_auto_functionalized_v2\": true, \"enable_autograd_for_aot\": false, \"enable_caching_generated_triton_templates\": true, \"enable_linear_binary_folding\": false, \"enabled_metric_tables\": \"\", \"epilogue_fusion\": true, \"epilogue_fusion_first\": false, \"epilogue_fusion_user_defined_triton_kernel\": false, \"epilogue_fusion_with_atomic_add\": false, \"estimate_op_runtime\": \"default\", \"expand_dimension_for_pointwise_nodes\": false, \"external_matmul\": [], \"fallback_by_default\": false, \"fallback_embedding_bag_byte_unpack\": false, \"fallback_random\": false, \"file_lock_timeout\": 600, \"flydsl_enable_autotuning\": false, \"force_disable_cudagraph_TESTING_ONLY\": false, \"force_fuse_int_mm_with_mul\": false, \"force_layout_optimization\": false, \"force_pointwise_cat\": false, \"force_shape_pad\": false, \"freezing\": false, \"freezing_discard_parameters\": false, \"fusion_memory_timeline_peak_memory_increase_gb\": null, \"fusion_memory_timeline_peak_memory_pct_threshold\": null, \"fx_graph_cache\": false, \"fx_graph_remote_cache\": null, \"fx_passes_numeric_check\": {\"num_iterations\": 1, \"pre_grad\": false, \"precision\": 0.0001, \"requires_optimizer\": true}, \"fx_wrapper\": false, \"generate_intermediate_hooks\": false, \"global_cache_dir\": null, \"graph_partition\": true, \"group_fusion\": false, \"halide.asserts\": false, \"halide.cpu_target\": \"host\", \"halide.debug\": false, \"halide.gpu_target\": \"host-cuda\", \"halide.scan_kernels\": false, \"halide.scheduler_cpu\": \"Adams2019\", \"halide.scheduler_cuda\": \"Anderson2021\", \"implicit_fallbacks\": true, \"incremental_autotune\": false, \"incremental_autotune_max_dispatches\": 200, \"incremental_autotune_reduction\": false, \"inductor_choices_class\": null, \"inductor_default_autotune_rep\": 100, \"inductor_default_autotune_warmup\": 25, \"inplace_buffers\": true, \"inplace_padding\": true, \"inter_node_bw\": null, \"intra_node_bw\": null, \"is_nightly_or_source\": false, \"is_predispatch\": false, \"joint_graph_constant_folding\": true, \"keep_addmm_fused_for_half_dtypes\": true, \"keep_output_stride\": true, \"keep_static_cubin_raw\": false, \"kernel_name_max_ops\": 10, \"layout_opt_default\": \"1\", \"layout_optimization\": true, \"log_tlparse\": false, \"lookup_table.check_src_hash\": true, \"lookup_table.table\": null, \"loop_index_inversion_in_fusion\": true, \"loop_ordering_after_fusion\": true, \"loop_reindexing_after_fusion\": true, \"max_autotune\": false, \"max_autotune_allow_flexible_layouts\": false, \"max_autotune_conv_backends\": \"ATEN,TRITON\", \"max_autotune_conv_bwd_input_backends\": \"ATEN\", \"max_autotune_conv_bwd_weight_backends\": \"ATEN\", \"max_autotune_flex_search_space\": \"DEFAULT\", \"max_autotune_gemm\": false, \"max_autotune_gemm_backends\": \"ATEN,TRITON,CPP\", \"max_autotune_gemm_min_sms\": null, \"max_autotune_gemm_search_space\": \"DEFAULT\", \"max_autotune_pointwise\": false, \"max_autotune_prune_choices_based_on_shared_mem\": false, \"max_autotune_reduction\": null, \"max_autotune_report_choices_stats\": true, \"max_autotune_subproc_graceful_timeout_seconds\": 0.0, \"max_autotune_subproc_result_timeout_seconds\": 60.0, \"max_autotune_subproc_terminate_timeout_seconds\": 0.0, \"max_complex_pointwise_cat_inputs\": 8, \"max_fusion_buffer_group_pairwise_attempts\": 64, \"max_fusion_size\": 64, \"max_fusion_unique_io_buffers\": null, \"max_pointwise_cat_inputs\": 8, \"max_template_fusion_benchmarked_choices\": 1, \"memory_planning\": false, \"memory_pool\": \"intermediates\", \"min_num_split\": 0, \"min_overlap_ratio\": 1.1, \"mixed_mm_choice\": \"heuristic\", \"mtia.disable_welford_reduction\": false, \"multi_kernel_hints\": [], \"nan_asserts\": false, \"non_blocking_remote_cache_write\": true, \"numerics\": \"default\", \"nvgemm_max_profiling_configs\": 10, \"nvgemm_pdl\": \"auto\", \"nvgemm_supplement_configs\": false, \"nvgemm_swap_ab\": false, \"online_softmax\": true, \"optimize_scatter_upon_const_tensor\": true, \"pad_channels_last\": false, \"pad_dynamic_shapes\": false, \"pad_outputs\": false, \"padding_alignment_bytes\": 128, \"padding_stride_threshold\": 1024, \"partitioned_scatter_enabled\": false, \"partitioned_scatter_force\": false, \"partitioned_scatter_fp32_accumulation\": true, \"partitioned_scatter_max_partitions\": 64, \"partitioned_scatter_min_contention_ratio\": 4.0, \"partitioned_scatter_min_index_size\": 4096, \"partitioned_scatter_min_partitions\": 2, \"partitioned_scatter_non_model_floor_bytes\": 1500000000, \"pattern_matcher\": true, \"permute_fusion\": false, \"pick_loop_orders\": true, \"pipeline_max_autotune_gemm\": false, \"post_grad_fusion_options\": {}, \"pre_grad_fusion_options\": {}, \"pre_grad_pass_timing\": \"default\", \"precompilation_timeout_seconds\": 300, \"profile_bandwidth\": false, \"profile_bandwidth_output\": null, \"profile_bandwidth_regex\": \"\", \"profile_bandwidth_with_do_bench_using_profiling\": false, \"profiler_mark_wrapper_call\": false, \"prologue_fusion\": true, \"quiesce_async_compile_pool\": true, \"quiesce_async_compile_time\": 60, \"realize_acc_reads_size_threshold\": null, \"realize_acc_reads_threshold\": null, \"realize_broadcast_reuse_threshold\": 64, \"realize_cpu_acc_reads_threshold\": 12, \"realize_cpu_opcount_threshold\": 50, \"realize_opcount_threshold\": null, \"realize_opusers_threshold\": 5, \"realize_reads_threshold\": 4, \"reinplace_scatter_chain_threshold\": -1, \"reinplace_whenever_possible\": false, \"remote_gemm_autotune_cache\": false, \"remove_pre_grad_passes\": null, \"reorder_for_compute_comm_overlap\": false, \"reorder_for_compute_comm_overlap_passes\": [], \"reorder_for_locality\": true, \"reorder_for_locality_in_training\": false, \"reorder_for_peak_memory\": true, \"reorder_for_peak_memory_debug\": false, \"reorder_for_peak_memory_preserve_collective_order\": false, \"reorder_prefetch_limit\": null, \"rocm.arch\": [], \"rocm.ck_dir\": null, \"rocm.ck_max_profiling_configs\": null, \"rocm.ck_supported_arch\": [\"gfx90a\", \"gfx942\", \"gfx950\"], \"rocm.ck_tile_max_profiling_configs\": null, \"rocm.compile_opt_level\": \"-O2\", \"rocm.contiguous_threshold\": 16, \"rocm.flush_denormals\": true, \"rocm.generate_test_runner\": false, \"rocm.is_debug\": false, \"rocm.kBatch_sweep\": null, \"rocm.n_max_profiling_configs\": null, \"rocm.origami\": true, \"rocm.origami_topk\": 6, \"rocm.print_kernel_resource_usage\": false, \"rocm.rocm_home\": null, \"rocm.save_temps\": false, \"rocm.split_k_threshold\": 16, \"rocm.use_fast_math\": true, \"rocm.use_preselected_instances\": false, \"run_jit_post_compile_hook\": false, \"runtime_estimations_mms_benchmark\": false, \"runtime_triton_nan_asserts\": false, \"save_args\": false, \"scalar_asserts\": true, \"score_fusion_memory_threshold\": 10, \"search_autotune_cache\": false, \"selective_decompose\": false, \"shape_padding\": true, \"size_asserts\": true, \"size_threshold_for_succ_based_strategy\": 0, \"sleep_sec_TESTING_ONLY\": null, \"small_memory_access_threshold\": 16777216, \"split_cat_fx_passes\": true, \"split_reductions\": true, \"static_launch_user_defined_triton_kernels\": false, \"static_weight_shapes\": true, \"strict_output_strides\": false, \"strict_pointwise\": false, \"strict_reduction\": false, \"strict_signed_zero\": false, \"strict_static_cuda_launcher\": false, \"test_configs.assume_bucketing_reduces_latency\": true, \"test_configs.autotune_choice_desc_regex\": null, \"test_configs.autotune_choice_name_regex\": null, \"test_configs.bisect_keep_custom_backend_for_inductor\": false, \"test_configs.bisect_pre_grad_graph\": false, \"test_configs.distort_benchmarking_result\": \"\", \"test_configs.force_custom_op_decomposition\": null, \"test_configs.force_extern_kernel_in_multi_template\": false, \"test_configs.force_filter_reduction_configs\": false, \"test_configs.force_no_impl_grouping\": false, \"test_configs.graphsafe_rng_func_ignores_fallback_random\": false, \"test_configs.max_flex_configs\": null, \"test_configs.max_mm_configs\": null, \"test_configs.raise_on_modular_indexing\": false, \"test_configs.runtime_triton_dtype_assert\": false, \"test_configs.runtime_triton_shape_assert\": false, \"test_configs.static_cpp_dtype_assert\": false, \"test_configs.track_memory_lifecycle\": null, \"test_configs.use_libtorch\": false, \"torchinductor_worker_logpath\": \"\", \"tpu_backend\": \"pallas\", \"trace.compile_profile\": false, \"trace.debug_dir\": null, \"trace.debug_log\": false, \"trace.dot_graph_shape\": null, \"trace.draw_orig_fx_graph\": false, \"trace.enabled\": false, \"trace.fx_graph\": true, \"trace.fx_graph_transformed\": true, \"trace.graph_diagram\": false, \"trace.graph_diagram_format\": \"svg\", \"trace.info_log\": false, \"trace.ir_post_fusion\": true, \"trace.ir_pre_fusion\": true, \"trace.log_autotuning_results\": false, \"trace.log_url_for_graph_xform\": null, \"trace.orig_fx_graph_diagram_format\": \"svg\", \"trace.output_code\": true, \"trace.provenance_profiler_markers\": false, \"trace.provenance_tracking_level\": 0, \"trace.provenance_tracking_max_events\": 500000, \"trace.provenance_tracking_to_timeline\": false, \"trace.save_real_tensors\": false, \"triton.autotune_at_compile_time\": true, \"triton.autotune_cublasLt\": true, \"triton.autotune_pointwise\": true, \"triton.autotune_with_sample_inputs\": false, \"triton.coalesce_tiling_analysis\": true, \"triton.codegen_upcast_to_fp32\": true, \"triton.cooperative_reductions\": false, \"triton.cudagraph_capture_sizes\": null, \"triton.cudagraph_dynamic_shape_rerecord_limit\": null, \"triton.cudagraph_dynamic_shape_warn_limit\": 8, \"triton.cudagraph_initial_mempool_allocation_gb\": null, \"triton.cudagraph_managed_input_rerecord_action\": \"copy\", \"triton.cudagraph_managed_input_rerecord_limit\": 5, \"triton.cudagraph_min_partition_size\": 0, \"triton.cudagraph_or_error\": false, \"triton.cudagraph_partition_memory_budget\": 1.1, \"triton.cudagraph_skip_dynamic_graphs\": false, \"triton.cudagraph_support_input_mutation\": true, \"triton.cudagraph_trees\": true, \"triton.cudagraph_trees_generation_cloning\": null, \"triton.cudagraph_trees_history_recording\": false, \"triton.cudagraph_trees_objgraph\": false, \"triton.cudagraph_unexpected_rerecord_limit\": 128, \"triton.cudagraphs\": false, \"triton.debug_dump_kernel_inputs\": {}, \"triton.debug_sync_graph\": false, \"triton.debug_sync_kernel\": false, \"triton.decompose_k_bmm_backends\": \"ATEN\", \"triton.decompose_k_max_k_per_split\": 16384, \"triton.decompose_k_threshold\": 32, \"triton.decompose_sort_ops\": false, \"triton.dense_indexing\": false, \"triton.descriptive_names\": \"original_aten\", \"triton.disallow_failing_autotune_kernels_TESTING_ONLY\": false, \"triton.divisible_by_16\": true, \"triton.dynamic_disable_pipelining\": true, \"triton.emit_pointer_range_32\": true, \"triton.enable_flex_tdm\": true, \"triton.enable_fp_fusion\": true, \"triton.enable_host_side_tma\": false, \"triton.enable_pdl\": false, \"triton.enable_persistent_tma_matmul\": false, \"triton.enable_template_autows\": false, \"triton.enable_template_tma_store\": false, \"triton.enable_tma_load_for_template_epilogue\": false, \"triton.enable_xpu_mm_templates\": true, \"triton.fast_path_cudagraph_asserts\": false, \"triton.force_cooperative_reductions\": false, \"triton.force_cudagraph_sync\": false, \"triton.force_cudagraphs_warmup\": false, \"triton.inject_relu_bug_TESTING_ONLY\": null, \"triton.max_kernel_dump_occurrences\": 3, \"triton.max_tiles\": null, \"triton.min_split_scan_rblock\": 256, \"triton.mix_order_reduction\": true, \"triton.mix_order_reduction_allow_multi_stages\": true, \"triton.mix_order_reduction_autotune_split_size\": false, \"triton.mix_order_reduction_initial_xblock\": 1, \"triton.mix_order_reduction_max_reads\": 10, \"triton.mix_order_reduction_non_strict_mode\": false, \"triton.mix_order_reduction_split_size\": null, \"triton.multi_kernel\": 0, \"triton.native_matmul\": false, \"triton.nested_reduction\": true, \"triton.num_decompose_k_splits\": 10, \"triton.persistent_reductions\": true, \"triton.prefer_nd_tiling\": false, \"triton.proton_group_by_sm\": true, \"triton.proton_output_dir\": null, \"triton.proton_per_cta_occupancy\": true, \"triton.proton_profiling\": false, \"triton.proton_split_invocations\": true, \"triton.reorder_for_reducing_graph_partitions\": true, \"triton.scalar_accumulators\": true, \"triton.skip_cudagraph_warmup\": false, \"triton.skip_l1_cache\": false, \"triton.slow_path_cudagraph_asserts\": true, \"triton.sm100_outer_reduction_r0_block_8\": false, \"triton.spill_threshold\": 16, \"triton.split_reductions_as_grid\": false, \"triton.store_cubin\": false, \"triton.tile_reductions\": false, \"triton.tiling_prevents_pointwise_fusion\": true, \"triton.tiling_prevents_reduction_fusion\": true, \"triton.tlx_mode\": null, \"triton.transpose_discontiguous_tensor_descriptor\": true, \"triton.unique_kernel_names\": true, \"triton.unique_user_kernel_names\": false, \"triton.use_block_ptr\": false, \"triton.use_tensor_descriptor\": false, \"triton.use_two_step_variance_min_numel\": 1024, \"triton.use_two_step_variance_threshold\": 32768, \"triton_disable_device_detection\": false, \"triton_kernel_default_layout_constraint\": \"needs_fixed_stride_order\", \"unbacked_symint_fallback\": 8192, \"unroll_reductions_threshold\": 8, \"unsafe_ignore_unsupported_triton_autotune_args\": false, \"unsafe_marked_cacheable_functions\": {}, \"unsafe_skip_cache_dynamic_shape_guards\": false, \"unsafe_skip_scalar_range_asserts\": false, \"use_dce\": true, \"use_experimental_benchmarker\": true, \"use_fast_math\": false, \"use_fast_triton_launcher\": true, \"use_joint_graph_passes\": true, \"use_launch_metadata_schema\": true, \"use_mixed_mm\": true, \"use_post_grad_passes\": true, \"use_pre_grad_passes\": true, \"use_rand4x\": false, \"use_static_cuda_launcher\": true, \"use_torch_profiler_benchmarker\": false, \"var_std_reduction_dedup\": false, \"verbose_progress\": false, \"warn_mix_layout\": false, \"worker_log_path\": null, \"worker_start_method\": \"subprocess\", \"worker_suppress_logging\": true, \"wrap_inductor_compiled_regions\": false, \"write_are_deterministic_algorithms_enabled\": true, \"xpu.arch\": null, \"xpu.oneapi_root\": null, \"xpu.version\": null, \"xpu_backend\": \"triton\"}", "remote_cache_version": null, "inductor_fx_remote_cache_hit_count": 0, "inductor_fx_remote_cache_miss_count": 0, "inductor_fx_remote_cache_backend_type": null, "inductor_fx_remote_cache_hit_keys": null, "inductor_fx_remote_cache_miss_keys": null, "inductor_fx_local_cache_hit_count": 0, "inductor_fx_local_cache_miss_count": 0, "aotautograd_remote_cache_hit_count": 0, "aotautograd_remote_cache_miss_count": 0, "aotautograd_local_cache_hit_count": 0, "aotautograd_local_cache_miss_count": 0, "cuda_version": "13.2", "triton_version": "3.9.0", "feature_usage": {"fx_cache": false, "parallel_compile_post_warmup": false, "static_triton_launcher": true}, "compile_time_autotune_time_us": null, "is_runtime": false, "gc_time_us": 245, "tensorify_float_attempt": null, "tensorify_float_success": null, "tensorify_float_failure": null, "guard_latency_us": 73, "recompile_reason": null, "num_graph_breaks": 0, "triton_kernel_compile_times_us": "[[\"triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0\", 368152], [\"triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0\", 156]]", "ir_count": 55, "cudagraph_skip_reason": null, "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "pgo_put_remote_code_state_time_us": null, "pgo_get_remote_code_state_time_us": null, "param_numel": 525340672, "param_bytes": 1050681344, "param_count": 2, "recompile_user_contexts": null, "inline_inbuilt_nn_modules_candidate": false, "pytorch_version": "2.16.0+cu132", "inductor_provenance": null, "functorch_config": "{\"_sync_cache_decision_cross_ranks\": false, \"_sync_decision_cross_ranks\": false, \"_test_disable_functionalization\": true, \"activation_memory_budget\": 1.0, \"activation_memory_budget_require_full_coverage\": true, \"activation_offload_cpu_gpu_bw\": 50.0, \"activation_offload_separate_stream\": false, \"activation_offload_sink_wait\": false, \"activation_reload_prefetch\": false, \"aggressive_recomputation\": false, \"autograd_cache_allow_custom_autograd_functions\": false, \"autograd_cache_normalize_inputs\": true, \"backward_pass_autocast\": \"same_as_forward\", \"ban_recompute_long_fusible_chains\": true, \"ban_recompute_materialized_backward\": true, \"ban_recompute_not_in_allowlist\": true, \"ban_recompute_reductions\": true, \"ban_recompute_used_far_apart\": true, \"bundled_autograd_cache\": false, \"bypass_autograd_cache_key\": false, \"check_custom_op_aliasing\": true, \"cse\": true, \"custom_op_default_layout_constraint\": \"needs_exact_strides\", \"debug_assert\": false, \"debug_partitioner\": false, \"decompose_custom_triton_ops\": true, \"disable_guess_zero_tangent_for_mutated_input_subclass\": false, \"donated_buffer\": true, \"enable_activation_offloading\": false, \"enable_autograd_cache\": true, \"enable_complex_wrapper\": false, \"enable_remote_autograd_cache\": null, \"error_on_custom_op_aliasing\": false, \"fake_tensor_allow_meta\": true, \"fake_tensor_allow_unsafe_data_ptr_access\": true, \"fake_tensor_crossref\": false, \"fake_tensor_prefer_device_type\": null, \"fake_tensor_propagate_real_tensors\": false, \"force_autograd_cache\": false, \"force_non_lazy_backward_lowering\": false, \"functionalize_rng_ops\": false, \"generate_fake_kernels_from_real_mismatches\": false, \"graphsafe_rng_functionalization\": true, \"guess_tangent_strides_as_outputs\": true, \"is_non_builtin_to_include\": false, \"max_dist_from_bw\": 1000, \"memory_budget_pareto_dir\": null, \"recompute_views\": false, \"remat_using_tags_for_fwd_loss_bwd_graph\": true, \"saved_tensors_hooks_filtering_mode\": \"donated\", \"selective_decompose\": false, \"static_weight_shapes\": true, \"strict_autograd_cache\": false, \"torch_compile_graph_format\": \"svg\", \"treat_parameters_as_free_to_save\": true, \"unlift_effect_tokens\": false, \"unsafe_allow_optimization_of_collectives\": false, \"unsafe_treat_script_objects_as_zero_size\": false, \"view_replay_for_aliased_outputs\": true, \"visualize_memory_budget_pareto\": false}"}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0}
+V1215 08:50:04.521000 34766 torch/_dynamo/utils.py:2474] {"chromium_event": {}, "frame_id": 0, "frame_compile_id": 0, "attempt": 0, "has_payload": "c0449fdc2ea2e6cbb97e8b1449a034ca"}
+	{
+	"name": "dynamo",
+	"ts": 1797324604521604.2,
+	"args": {
+	"compile_id": "0/0",
+	"num_graph_breaks": 0,
+	"guard_latency_us": 73,
+	"frame_key": "1",
+	"co_name": "forward",
+	"co_filename": "<repro-dir>/repro.py",
+	"co_firstlineno": 44,
+	"cache_size": 0,
+	"accumulated_cache_size": 0,
+	"guard_count": 53,
+	"shape_env_guard_count": 2,
+	"graph_op_count": 10,
+	"graph_node_count": 15,
+	"graph_input_count": 4,
+	"fail_type": null,
+	"fail_reason": null,
+	"fail_user_frame_filename": null,
+	"fail_user_frame_lineno": null,
+	"non_compliant_ops": [],
+	"compliant_custom_ops": [],
+	"restart_reasons": [],
+	"dynamo_time_before_restart_s": 0.0,
+	"has_guarded_code": true,
+	"dynamo_config": "{\"_autograd_backward_strict_mode_conditional_banned_ops\": [\"stride\", \"storage_offset\", \"is_contiguous\"], \"_dynamic_shapes_spec\": null, \"_unsafe_skip_fsdp_module_guards\": false, \"accumulated_recompile_limit\": 256, \"allow_empty_graphs\": false, \"allow_ignore_mark_dynamic\": false, \"allow_rnn\": false, \"allow_unspec_int_on_nn_module\": false, \"allowed_functions_module_string_ignorelist\": [\"torch._decomp\", \"torch._prims\", \"torch._refs\", \"torch.distributions\", \"torch.testing\"], \"assume_dunder_attributes_remain_unchanged\": true, \"assume_static_by_default\": true, \"automatic_dynamic_exclusion_guard\": false, \"automatic_dynamic_local_pgo\": true, \"automatic_dynamic_remote_pgo\": null, \"automatic_dynamic_shapes\": true, \"automatic_dynamic_shapes_mark_as\": \"dynamic\", \"caching_precompile\": false, \"canonicalize_output_graph_node_order\": false, \"capture_autograd_function\": true, \"capture_dynamic_output_shape_ops\": false, \"capture_func_transforms\": true, \"capture_profiler_record_function\": false, \"capture_scalar_outputs\": false, \"capture_sparse_compute\": true, \"compiled_autograd\": false, \"compiled_autograd_kwargs_override\": {}, \"computed_lazy_constant_max_nodes\": 64, \"constant_fold_autograd_profiler_enabled\": false, \"cprofile\": false, \"cudagraph_backend_keep_input_mutation\": false, \"cudagraph_backend_support_input_mutation\": false, \"dead_code_elimination\": null, \"debug_backend_override\": \"\", \"debug_disable_compile_counter\": false, \"debug_dynamo_config_override\": \"\", \"debug_force_graph_break_on_leaf_return\": false, \"debug_force_nested_calls\": false, \"debug_inductor_config_override\": \"\", \"disable\": false, \"do_not_emit_runtime_asserts\": false, \"dont_skip_tracing\": false, \"dynamic_shapes\": true, \"dynamo_profiler\": false, \"enable_aot_compile\": true, \"enable_compiler_collectives\": false, \"enable_cpp_framelocals_guard_eval\": true, \"enable_cpp_guard_manager\": true, \"enable_cpp_symbolic_shape_guards\": false, \"enable_dynamo_decompositions\": true, \"enable_faithful_generator_behavior\": true, \"enable_invoke_subgraph_regional_compile\": false, \"enable_p2p_compilation\": false, \"enable_trace_contextlib\": true, \"enable_trace_load_build_class\": false, \"enable_trace_unittest\": false, \"error_on_dynamo_callback_in_fullgraph_compiled_code\": false, \"error_on_nested_fx_trace\": true, \"error_on_nested_jit_trace\": true, \"error_on_recompile\": false, \"fail_on_recompile_limit_hit\": false, \"fake_tensor_cache_crosscheck_enabled\": false, \"fake_tensor_cache_enabled\": true, \"fake_tensor_disable_inference_mode\": true, \"force_compile_during_fx_trace\": false, \"force_nn_module_property_static_shapes\": true, \"force_parameter_static_shapes\": true, \"force_unspec_int_unbacked_size_like_on_torchrec_kjt\": false, \"gc_gen2_threshold_during_compile\": 1000, \"generate_pycode\": false, \"graph_break_on_nn_param_ctor\": true, \"graph_deduplication_lint\": false, \"guard_nn_modules\": true, \"guard_nn_modules_using_dict_tags\": true, \"inline_inbuilt_nn_modules\": true, \"inline_invoke_subgraph\": false, \"inline_single_use_invoke_subgraph\": true, \"inline_torch_dispatch_torch_compile\": true, \"install_free_tensors\": false, \"install_free_tensors_for_export\": true, \"invalidate_compile_context_weakrefs\": null, \"issue_3_13_0_warning\": true, \"leaf_function_check_escaped_gradients\": false, \"leaf_function_validate_outputs\": false, \"log_graph_in_out_metadata\": false, \"max_saved_pointers_for_recursive_dict_tags_check\": 256, \"minimum_call_count\": 1, \"nested_graph_breaks\": false, \"numpy_default_complex\": \"complex128\", \"numpy_default_float\": \"float64\", \"numpy_default_int\": \"int64\", \"only_allow_pt2_compliant_ops\": false, \"optimize_ddp\": true, \"optimize_ddp_lazy_compile\": false, \"prefer_deferred_runtime_asserts_over_guards\": false, \"prepare_freezing\": false, \"pt2_compile_id_prefix\": null, \"raise_on_ctx_manager_usage\": true, \"raise_on_unsafe_aot_autograd\": false, \"recompile_limit\": 8, \"record_compile_time_instruction_count\": false, \"record_runtime_overhead\": true, \"replay_record_enabled\": false, \"replay_side_effects\": true, \"report_guard_failures\": true, \"rewrite_assert_with_torch_assert\": true, \"run_gc_after_compile\": true, \"side_effect_replay_policy\": \"info\", \"skip_code_recursive_on_recompile_limit_hit\": true, \"skip_fsdp_guards\": true, \"skip_fwd_side_effects_in_bwd_under_checkpoint\": false, \"skip_guards_on_constant_func_defaults\": false, \"skip_nnmodule_hook_guards\": true, \"skip_no_tensor_aliasing_guards_on_parameters\": true, \"skip_tensor_guards_with_matching_dict_tags\": true, \"skip_torchrec\": true, \"skipfiles_inline_module_allowlist\": {}, \"specialize_float\": false, \"specialize_int\": false, \"strict_precompile\": false, \"suppress_errors\": false, \"trace_autograd_ops\": false, \"trace_numpy\": true, \"track_nodes_for_deduplication\": false, \"use_cpp_fake_tensor\": false, \"use_graph_deduplication\": false, \"use_lamba_guard_for_object_aliasing\": false, \"use_lazy_graph_module\": true, \"use_numpy_random_stream\": false, \"use_recursive_dict_tags_for_guards\": false, \"verify_correctness\": false, \"wrap_top_frame\": false}"
+	},
+	"ph": "E",
+	"cat": "dynamo_timed",
+	"tid": 0,
+	"pid": 0
+	}

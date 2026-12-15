@@ -1,0 +1,161 @@
+<work>:2059: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+  a_major_mode: tcgen05.OperandMajorMode,
+<work>:2061: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+  b_major_mode: tcgen05.OperandMajorMode,
+<work>:2064: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+<work>:1920: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+<work>:2269: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+<work>:3028: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+<frozen importlib._bootstrap_external>:1297: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1297: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+INFO 12-15 03:07:19 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'max_model_len': 2176, 'enable_prefix_caching': False, 'disable_log_stats': True, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'size_asserts': True, 'alignment_asserts': True, 'scalar_asserts': True, 'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/path/to/Llama-3.1-8B-Instruct'}
+WARNING 12-15 03:07:19 [arg_utils.py:1390] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-15 03:07:19 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 12-15 03:07:19 [model.py:1678] Using max model len 2176
+INFO 12-15 03:07:19 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-15 03:07:19 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 12-15 03:07:19 [core.py:105] Initializing a V1 LLM engine (v0.19.0) with config: model='/path/to/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='/path/to/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2176, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/path/to/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'size_asserts': True, 'alignment_asserts': True, 'scalar_asserts': True, 'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+INFO 12-15 03:07:19 [parallel_state.py:1400] world_size=1 rank=0 local_rank=0 distributed_init_method=tc<local> backend=nccl
+INFO 12-15 03:07:19 [parallel_state.py:1716] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-15 03:07:20 [gpu_model_runner.py:4735] Starting to load model /path/to/Llama-3.1-8B-Instruct...
+INFO 12-15 03:07:20 [cuda.py:334] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 12-15 03:07:20 [flash_attn.py:596] Using FlashAttention version 2
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  2.52it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00,  2.38it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:01<00:00,  2.42it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:01<00:00,  3.43it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:01<00:00,  2.97it/s]
+
+INFO 12-15 03:07:22 [default_loader.py:384] Loading weights took 1.35 seconds
+INFO 12-15 03:07:22 [gpu_model_runner.py:4820] Model loading took 14.99 GiB memory and 1.621856 seconds
+INFO 12-15 03:07:27 [backends.py:1049] vLLM's torch.compile cache is disabled.
+INFO 12-15 03:07:27 [backends.py:1111] Dynamo bytecode transform time: 4.79 s
+[rank0]:W1215 03:07:29.858000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:31.154000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:32.402000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:33.656000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:34.909000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:36.161000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:37.891000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:39.152000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:40.409000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:41.667000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:42.926000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:44.180000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:45.442000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:46.696000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:47.947000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:49.205000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:51.061000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:52.349000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:53.625000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:54.887000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:56.149000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:57.410000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:58.669000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:07:59.924000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:01.178000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:03.065000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:04.349000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:05.633000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:06.908000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:08.175000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:09.441000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:10.702000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+[rank0]:W1215 03:08:11.282000 28875 torch/_inductor/standalone_compile.py:435] [0/0] standalone_compile artifact generation failed, cannot save. Run with TORCH_LOGS=+torch._inductor.codecache to identify the problem
+INFO 12-15 03:08:11 [backends.py:390] Compiling a graph for compile range (1, 8192) takes 42.87 s
+INFO 12-15 03:08:11 [monitor.py:48] torch.compile and initial profiling/warmup run together took 49.05 s in total
+INFO 12-15 03:08:14 [kv_cache_utils.py:829] Overriding num_gpu_blocks=0 with num_gpu_blocks_override=512
+INFO 12-15 03:08:14 [gpu_model_runner.py:5876] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=35 (largest=256)
+INFO 12-15 03:08:16 [gpu_model_runner.py:5955] Estimated CUDA graph memory: 0.53 GiB total
+INFO 12-15 03:08:17 [gpu_worker.py:436] Available KV cache memory: 3.66 GiB
+INFO 12-15 03:08:17 [gpu_worker.py:470] In v0.19, CUDA graph memory profiling will be enabled by default (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1), which more accurately accounts for CUDA graph memory during KV cache allocation. To try it now, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1 and increase --gpu-memory-utilization from 0.9000 to 0.9239 to maintain the same effective KV cache size.
+INFO 12-15 03:08:17 [kv_cache_utils.py:1319] GPU KV cache size: 29,952 tokens
+INFO 12-15 03:08:17 [kv_cache_utils.py:1324] Maximum concurrency for 2,176 tokens per request: 13.76x
+
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|#         | 1/51 [00:00<00:09,  5.26it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|#         | 2/51 [00:00<00:09,  5.31it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|#         | 3/51 [00:00<00:08,  5.34it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|#         | 4/51 [00:00<00:08,  5.35it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  10%|#         | 5/51 [00:00<00:08,  5.37it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|##        | 6/51 [00:01<00:08,  5.37it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|##        | 7/51 [00:01<00:08,  5.38it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|##        | 8/51 [00:01<00:07,  5.38it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|##        | 9/51 [00:01<00:07,  5.74it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|##        | 10/51 [00:01<00:06,  6.01it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|###       | 11/51 [00:01<00:06,  6.22it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|###       | 12/51 [00:02<00:06,  6.37it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|###       | 13/51 [00:02<00:05,  6.49it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|###       | 14/51 [00:02<00:05,  6.57it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|###       | 15/51 [00:02<00:05,  6.64it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|####      | 16/51 [00:02<00:05,  6.69it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  33%|####      | 17/51 [00:02<00:04,  7.17it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|####      | 18/51 [00:02<00:04,  7.56it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|####      | 19/51 [00:03<00:04,  7.85it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  39%|####      | 20/51 [00:03<00:03,  8.07it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|####      | 21/51 [00:03<00:03,  8.25it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|#####     | 22/51 [00:03<00:03,  8.38it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|#####     | 23/51 [00:03<00:03,  8.49it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|#####     | 24/51 [00:03<00:03,  8.49it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  49%|#####     | 25/51 [00:03<00:03,  8.56it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  51%|#####     | 26/51 [00:03<00:02,  8.62it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|######    | 27/51 [00:03<00:02,  8.68it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|######    | 28/51 [00:04<00:02,  8.74it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|######    | 29/51 [00:04<00:02,  8.79it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|######    | 30/51 [00:04<00:02,  8.82it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|######    | 31/51 [00:04<00:02,  8.84it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  63%|#######   | 32/51 [00:04<00:02,  8.87it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|#######   | 34/51 [00:04<00:01,  9.44it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|#######   | 36/51 [00:04<00:01,  9.74it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|########  | 38/51 [00:05<00:01,  9.93it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|########  | 40/51 [00:05<00:01, 10.06it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|######### | 42/51 [00:05<00:00, 10.24it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|######### | 44/51 [00:05<00:00, 10.38it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|######### | 46/51 [00:05<00:00, 10.50it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|##########| 48/51 [00:06<00:00, 10.69it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  98%|##########| 50/51 [00:06<00:00, 10.89it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|##########| 51/51 [00:06<00:00,  8.10it/s]
+
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (decode, FULL):   3%|#         | 1/35 [00:00<00:04,  8.48it/s]
+Capturing CUDA graphs (decode, FULL):   6%|#         | 2/35 [00:00<00:03,  8.57it/s]
+Capturing CUDA graphs (decode, FULL):   9%|#         | 3/35 [00:00<00:03,  8.62it/s]
+Capturing CUDA graphs (decode, FULL):  11%|##        | 4/35 [00:00<00:03,  8.68it/s]
+Capturing CUDA graphs (decode, FULL):  14%|##        | 5/35 [00:00<00:03,  8.72it/s]
+Capturing CUDA graphs (decode, FULL):  17%|##        | 6/35 [00:00<00:03,  8.77it/s]
+Capturing CUDA graphs (decode, FULL):  20%|##        | 7/35 [00:00<00:03,  8.82it/s]
+Capturing CUDA graphs (decode, FULL):  23%|###       | 8/35 [00:00<00:03,  8.86it/s]
+Capturing CUDA graphs (decode, FULL):  26%|###       | 9/35 [00:01<00:02,  8.88it/s]
+Capturing CUDA graphs (decode, FULL):  29%|###       | 10/35 [00:01<00:02,  8.93it/s]
+Capturing CUDA graphs (decode, FULL):  31%|####      | 11/35 [00:01<00:02,  9.00it/s]
+Capturing CUDA graphs (decode, FULL):  34%|####      | 12/35 [00:01<00:02,  9.06it/s]
+Capturing CUDA graphs (decode, FULL):  37%|####      | 13/35 [00:01<00:02,  9.12it/s]
+Capturing CUDA graphs (decode, FULL):  40%|####      | 14/35 [00:01<00:02,  9.14it/s]
+Capturing CUDA graphs (decode, FULL):  43%|#####     | 15/35 [00:01<00:02,  9.20it/s]
+Capturing CUDA graphs (decode, FULL):  46%|#####     | 16/35 [00:01<00:02,  9.28it/s]
+Capturing CUDA graphs (decode, FULL):  51%|######    | 18/35 [00:01<00:01,  9.94it/s]
+Capturing CUDA graphs (decode, FULL):  57%|######    | 20/35 [00:02<00:01, 10.34it/s]
+Capturing CUDA graphs (decode, FULL):  63%|#######   | 22/35 [00:02<00:01, 10.61it/s]
+Capturing CUDA graphs (decode, FULL):  69%|#######   | 24/35 [00:02<00:01, 10.84it/s]
+Capturing CUDA graphs (decode, FULL):  74%|########  | 26/35 [00:02<00:00, 11.12it/s]
+Capturing CUDA graphs (decode, FULL):  80%|########  | 28/35 [00:02<00:00, 11.35it/s]
+Capturing CUDA graphs (decode, FULL):  86%|######### | 30/35 [00:03<00:00, 11.57it/s]
+Capturing CUDA graphs (decode, FULL):  91%|##########| 32/35 [00:03<00:00, 11.92it/s]
+Capturing CUDA graphs (decode, FULL):  97%|##########| 34/35 [00:03<00:00, 12.26it/s]
+Capturing CUDA graphs (decode, FULL): 100%|##########| 35/35 [00:03<00:00, 10.32it/s]
+INFO 12-15 03:08:27 [gpu_model_runner.py:6046] Graph capturing finished in 11 secs, took 0.49 GiB
+INFO 12-15 03:08:27 [gpu_worker.py:597] CUDA graph pool memory: 0.49 GiB (actual), 0.53 GiB (estimated), difference: 0.04 GiB (8.0%).
+INFO 12-15 03:08:27 [core.py:283] init engine (profile, create kv cache, warmup model) took 65.17 seconds
+CALIB_DONE ok=True total_us=[145951661.7, 145948906.7, 145922683.6]

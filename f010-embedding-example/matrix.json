@@ -1,0 +1,166 @@
+{
+ "model": "Llama-3.1-8B-Instruct, bfloat16",
+ "units": {
+  "kv": "GiB, vLLM log line \"Available KV cache memory\"",
+  "peak_activation": "GiB, vLLM log line \"... GiB for peak activation\"",
+  "pytorch_only": "MiB, extra peak allocated memory of the first call (compilation and one run)"
+ },
+ "cells": {
+  "g5_a10g/torch-2.10": {
+   "gpu": "g5_a10g",
+   "torch": "torch-2.10",
+   "measured": {
+    "method": "compile-time autotuning off",
+    "kv_stock_gib": 3.67,
+    "kv_with_gib": 3.86,
+    "peak_activation_stock_gib": null,
+    "peak_activation_with_gib": null,
+    "runs_stock": 4,
+    "runs_with": 3,
+    "kv_gain_gib": 0.19
+   },
+   "pytorch_only": {
+    "A": 320.0,
+    "B": 1072.1,
+    "C": 70.0,
+    "D": 70.1,
+    "B_minus_D_mib": 1002.0,
+    "outputs_B_D_identical": true,
+    "configs_B_D_same": true,
+    "torch": "2.10.0+cu128"
+   }
+  },
+  "g5_a10g/torch-2.13": {
+   "gpu": "g5_a10g",
+   "torch": "torch-2.13",
+   "measured": {
+    "method": "with and without the example shrink, same configuration otherwise",
+    "kv_without_gib": 3.08,
+    "kv_with_gib": 3.34,
+    "kv_stock_gib": 3.09,
+    "runs_each": 3,
+    "kv_gain_gib": 0.26
+   }
+  },
+  "g5_a10g/torch-2.16": {
+   "gpu": "g5_a10g",
+   "torch": "torch-2.16",
+   "measured": {
+    "method": "compile-time autotuning off",
+    "kv_stock_gib": 3.64,
+    "kv_with_gib": 3.89,
+    "peak_activation_stock_gib": 1.06,
+    "peak_activation_with_gib": 0.82,
+    "runs_stock": 1,
+    "runs_with": 1,
+    "kv_gain_gib": 0.25
+   },
+   "pytorch_only": {
+    "A": 320.0,
+    "B": 1072.1,
+    "C": 70.0,
+    "D": 70.1,
+    "B_minus_D_mib": 1002.0,
+    "outputs_B_D_identical": true,
+    "configs_B_D_same": true,
+    "torch": "2.16.0+cu132"
+   }
+  },
+  "g5_a10g/torch-nightly": {
+   "gpu": "g5_a10g",
+   "torch": "torch-nightly",
+   "pytorch_only": {
+    "A": 320.0,
+    "B": 1072.1,
+    "C": 70.0,
+    "D": 70.1,
+    "B_minus_D_mib": 1002.0,
+    "outputs_B_D_identical": true,
+    "configs_B_D_same": true,
+    "torch": "2.17.0.dev20261214+cu132"
+   }
+  },
+  "g6_l4/torch-2.10": {
+   "gpu": "g6_l4",
+   "torch": "torch-2.10",
+   "measured": {
+    "method": "stock + F010",
+    "kv_stock_gib": 3.66,
+    "kv_with_gib": 3.91,
+    "peak_activation_stock_gib": null,
+    "peak_activation_with_gib": null,
+    "runs_stock": 3,
+    "runs_with": 1,
+    "kv_gain_gib": 0.25
+   },
+   "check": {
+    "method": "stock + F010, code/run_f010.py",
+    "kv_stock_gib": 3.66,
+    "kv_with_gib": 3.86,
+    "kv_gain_gib": 0.2,
+    "peak_activation_stock_gib": null,
+    "peak_activation_with_gib": null,
+    "f010_applied_graphs": "1 of 33"
+   }
+  },
+  "g6_l4/torch-2.13": {
+   "gpu": "g6_l4",
+   "torch": "torch-2.13",
+   "measured": {
+    "method": "stock + F010",
+    "kv_stock_gib": 3.08,
+    "kv_with_gib": 3.33,
+    "peak_activation_stock_gib": 1.54,
+    "peak_activation_with_gib": 1.29,
+    "runs_stock": 3,
+    "runs_with": 3,
+    "kv_gain_gib": 0.25
+   },
+   "check": {
+    "method": "stock + F010, code/run_f010.py",
+    "kv_stock_gib": 3.09,
+    "kv_with_gib": 3.34,
+    "kv_gain_gib": 0.25,
+    "peak_activation_stock_gib": 1.52,
+    "peak_activation_with_gib": 1.27,
+    "f010_applied_graphs": "1 of 33"
+   }
+  },
+  "g6_l4/torch-2.16": {
+   "gpu": "g6_l4",
+   "torch": "torch-2.16",
+   "measured": {
+    "method": "stock + F010",
+    "kv_stock_gib": 3.62,
+    "kv_with_gib": 3.88,
+    "peak_activation_stock_gib": 1.06,
+    "peak_activation_with_gib": 0.82,
+    "runs_stock": 1,
+    "runs_with": 1,
+    "kv_gain_gib": 0.26
+   },
+   "check": {
+    "method": "stock + F010, code/run_f010.py",
+    "kv_stock_gib": 3.62,
+    "kv_with_gib": 3.88,
+    "kv_gain_gib": 0.26,
+    "peak_activation_stock_gib": 1.06,
+    "peak_activation_with_gib": 0.8,
+    "f010_applied_graphs": "1 of 33"
+   }
+  },
+  "g7_rtxpro4500/torch-2.16": {
+   "gpu": "g7_rtxpro4500",
+   "torch": "torch-2.16",
+   "check": {
+    "method": "stock + F010, code/run_f010.py",
+    "kv_stock_gib": 12.03,
+    "kv_with_gib": 12.28,
+    "kv_gain_gib": 0.25,
+    "peak_activation_stock_gib": 1.06,
+    "peak_activation_with_gib": 0.81,
+    "f010_applied_graphs": "1 of 33"
+   }
+  }
+ }
+}

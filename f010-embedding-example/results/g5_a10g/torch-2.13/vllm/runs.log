@@ -1,0 +1,13 @@
+[07:21:55]   stock_1 rc=0 | Available KV cache memory: 3.09 GiB | DONE ok=True total_us=[13122916.1, 13122619.7, 13122908.2]
+[07:24:55]   decode_kernels_tuned_1 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12702455.4, 12701855.9, 12702875.9]
+[07:28:06]   without_change_1 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12624438.8, 12622818.6, 12623905.9]
+[07:31:14]   with_change_1 rc=0 | Available KV cache memory: 3.34 GiB | DONE ok=True total_us=[12653287.8, 12653794.1, 12653683.8]
+[07:33:56]   stock_2 rc=0 | Available KV cache memory: 3.09 GiB | DONE ok=True total_us=[13123348.0, 13123059.9, 13122665.1]
+[07:36:57]   decode_kernels_tuned_2 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12701392.3, 12700780.6, 12701022.7]
+[07:40:05]   without_change_2 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12624249.5, 12624256.2, 12623953.6]
+[07:43:13]   with_change_2 rc=0 | Available KV cache memory: 3.34 GiB | DONE ok=True total_us=[12653712.0, 12654044.6, 12659390.4]
+[07:45:56]   stock_3 rc=0 | Available KV cache memory: 3.09 GiB | DONE ok=True total_us=[13126188.8, 13126183.9, 13125277.4]
+[07:48:56]   decode_kernels_tuned_3 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12701694.7, 12701504.7, 12701894.4]
+[07:52:03]   without_change_3 rc=0 | Available KV cache memory: 3.08 GiB | DONE ok=True total_us=[12624094.2, 12623841.7, 12624298.1]
+[07:55:12]   with_change_3 rc=0 | Available KV cache memory: 3.34 GiB | DONE ok=True total_us=[12652656.7, 12652850.9, 12652458.4]
+[07:55:12] ALL DONE

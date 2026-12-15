@@ -1,0 +1,3 @@
+mode,ok,kv_cache_gib,max_concurrency,peak_activation_gib,startup_s,time_s_1,time_s_2,time_s_3,f010_graphs_shrunk,f010_graphs_compiled,gpu_before
+stock,True,3.62,11.76,1.06,151.3,149.92,149.926,149.931,0,33,"NVIDIA L4, 595.112.07, 900 MHz, 6251 MHz, 22.34 W, 46, 0 MiB"
+f010,True,3.88,12.0,0.8,152.0,149.908,149.916,149.922,1,33,"NVIDIA L4, 595.112.07, 900 MHz, 6251 MHz, 27.50 W, 74, 0 MiB"

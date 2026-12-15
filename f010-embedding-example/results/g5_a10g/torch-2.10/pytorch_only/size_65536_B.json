@@ -1,0 +1,34 @@
+{
+ "cond": "B",
+ "vocab": 65536,
+ "hidden": 4096,
+ "tokens": 8192,
+ "dtype": "bfloat16",
+ "table_example_mib": 512.0,
+ "torch": "2.10.0+cu128",
+ "torch_git": "449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+ "cuda": "12.8",
+ "gpu": "NVIDIA A10G",
+ "triton": "3.6.0",
+ "before_allocated_mib": 576.1,
+ "before_reserved_mib": 834.0,
+ "peak_allocated_mib": 1158.1,
+ "extra_peak_mib": 582.1,
+ "peak_reserved_mib": 1346.0,
+ "after_allocated_mib": 640.1,
+ "first_call_s": 3.19,
+ "run_ms_median": 0.3564,
+ "max_abs_diff_vs_eager": 0.015625,
+ "equal_to_eager": false,
+ "output_sha256": "717e3e95935895a8a434132943c1b61204cc37b2c095580b11fcb175fc4c3678",
+ "autotune_blocks": 1,
+ "chosen_configs": [
+  {
+   "kernel": "triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0",
+   "configs": [
+    "XBLOCK: 1, R0_BLOCK: 2048, num_warps: 16, num_ctas: 1, num_stages: 1, maxnreg: None"
+   ]
+  }
+ ],
+ "f010": null
+}
