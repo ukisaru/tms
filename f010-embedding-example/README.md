@@ -31,6 +31,12 @@ compile cache off (every run compiles). Each cell links to its folder with all l
 - On A10G the change is not F010 in every cell; see the README of each cell.
 - Every value: [matrix.json](matrix.json).
 
+**Throughput (L4, measured runs).** Same requests, time to finish all of them (median), stock -> stock + F010:
+- PyTorch 2.10: 145.949 -> 143.282 s, **+1.9%** throughput (143 requests)
+- PyTorch 2.13: 148.872 -> 143.760 s, **+3.6%** throughput (132 requests)
+- PyTorch 2.16: 155.156 -> 149.989 s, **+3.4%** throughput (143 requests)
+Measured with kernel launch settings fixed from a stock record (section 6); the check runs do not fix them and are not used for time.
+
 ## 2. PyTorch only (no vLLM)
 
 [pytorch_only/repro.py](pytorch_only/repro.py): `nn.Embedding(128256, 4096)` followed by an RMSNorm, bfloat16, 8,192 tokens,

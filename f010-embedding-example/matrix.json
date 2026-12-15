@@ -91,7 +91,15 @@
     "peak_activation_with_gib": null,
     "runs_stock": 3,
     "runs_with": 1,
-    "kv_gain_gib": 0.25
+    "kv_gain_gib": 0.25,
+    "time_to_finish_all_requests": {
+     "requests": 143,
+     "stock_s_median": 145.949,
+     "stock_timed_generations": 9,
+     "with_s_median": 143.282,
+     "with_timed_generations": 3,
+     "throughput_gain_pct": 1.86
+    }
    },
    "check": {
     "method": "stock + F010, code/run_f010.py",
@@ -114,7 +122,15 @@
     "peak_activation_with_gib": 1.29,
     "runs_stock": 3,
     "runs_with": 3,
-    "kv_gain_gib": 0.25
+    "kv_gain_gib": 0.25,
+    "time_to_finish_all_requests": {
+     "requests": 132,
+     "stock_s_median": 148.872,
+     "stock_timed_generations": 9,
+     "with_s_median": 143.76,
+     "with_timed_generations": 9,
+     "throughput_gain_pct": 3.56
+    }
    },
    "check": {
     "method": "stock + F010, code/run_f010.py",
@@ -137,7 +153,15 @@
     "peak_activation_with_gib": 0.82,
     "runs_stock": 1,
     "runs_with": 1,
-    "kv_gain_gib": 0.26
+    "kv_gain_gib": 0.26,
+    "time_to_finish_all_requests": {
+     "requests": 143,
+     "stock_s_median": 155.156,
+     "stock_timed_generations": 3,
+     "with_s_median": 149.989,
+     "with_timed_generations": 3,
+     "throughput_gain_pct": 3.44
+    }
    },
    "check": {
     "method": "stock + F010, code/run_f010.py",
