@@ -1,30 +1,47 @@
-# TMS — Optimization Discovery Map
+# TMS — Test, Mine, Synthesize
 
-**We automatically discover new ways to optimize computational performance.**
-For every hardware, workload, model and software version, TMS explores implementation alternatives automatically, discovers performance factors continuously, and reaches points beyond that environment's own stock.
+**More computing power from your existing infrastructure.**
+We automatically discover optimal solutions through the acquisition and accumulation of knowledge.
+
+- **Unlock hidden performance:** draw out the performance headroom buried in the software you already run.
+- **Protect your performance gains:** keep the performance advantage you have gained when GPUs and software change.
+- **Reduce engineering effort:** lighten the load of continuous tuning by specialist engineers.
+
+## Optimization Discovery Map
 
 ![TMS Optimization Discovery Map](docs/discovery_map.png)
 
 <!-- map:start -->
 | | g5<br><sub>NVIDIA A10G</sub> | g6<br><sub>NVIDIA L4</sub> | g6e<br><sub>NVIDIA L40S</sub> | g7<br><sub>NVIDIA RTX PRO 4500</sub> |
 |---|---|---|---|---|
-| **LLM Inference** · Llama 8B PyTorch 2.13 | 🟨 In progress | [🟩 **1% Faster / 10% Low memory**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4) | 🟨 In progress | 🟨 In progress |
-| Llama 8B PyTorch 2.10 | 🟨 In progress | ⬛ | ⬛ | ⬛ |
+| **LLM Inference** · Llama 8B PyTorch 2.11 | ⬛ | ⬛ | ⬛ | ⬛ |
+| Llama 8B PyTorch 2.13 | [🟩 **+9.8%**](https://tugw.jp/r/g5_a10g__vllm-0.31.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | [🟩 **+6.3%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4)<br><sub>measured</sub> | [🟩 **+7.1%**](https://tugw.jp/r/g6e_l40s__vllm-0.31.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | 🟨 In progress |
+| Llama 8B PyTorch 2.16 | [🟩 **+10.5%**](https://tugw.jp/r/g5_a10g__vllm-0.35.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | ⬛ | ⬛ | ⬛ |
 | Qwen PyTorch 2.13 | ⬛ | ⬛ | ⬛ | ⬛ |
 | **Video Generation** | 🟨 In progress | ⬛ | ⬛ | ⬛ |
 | **MoE Inference** | ⬛ | ⬛ | ⬛ | ⬛ |
 | **Training** | ⬛ | ⬛ | ⬛ | ⬛ |
 
-🟩 Results available · 🟨 In progress (under exploration) · ⬛ Not started (planned)
+🟩 Throughput gain potential vs. stock ([how it is valued](https://tugw.jp/throughput/)) · 🟨 In progress (under exploration) · ⬛ Not started (planned)
 
 ### Results
 
-| Cell | Result vs. stock | Factors | Data | Date |
-|---|---|---|---|---|
-| [NVIDIA L4 (AWS g6) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4) | **Same memory → 1.0% faster**<br>**Same speed → 10.9% less memory** | [F001](factors/F001_small_batch_streaming_gemm.md), [F002](factors/F002_decode_activation_l2_retention.md), [F003](factors/F003_rope_thread_load.md) | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/individuals) · [230,985 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/exploration) | 2026-12-08 |
+| Cell | Throughput gain potential | Details | Data |
+|---|---|---|---|
+| NVIDIA L4 (AWS g6) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+6.3%** (measured) | Same memory → 1.0% faster<br>Same speed → 10.9% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/individuals) · [230,985 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/exploration) · factors [F001](factors/F001_small_batch_streaming_gemm.md), [F002](factors/F002_decode_activation_l2_retention.md), [F003](factors/F003_rope_thread_load.md) · 2026-12-08 |
+| NVIDIA A10G (AWS g5) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+9.8%** (estimated) |  | [results page](https://tugw.jp/r/g5_a10g__vllm-0.31.0__llama-3.1-8b-instruct/) |
+| NVIDIA L40S (AWS g6e) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+7.1%** (estimated) |  | [results page](https://tugw.jp/r/g6e_l40s__vllm-0.31.0__llama-3.1-8b-instruct/) |
+| NVIDIA A10G (AWS g5) · Llama 3.1 8B Instruct<br>PyTorch 2.16 · vLLM 0.35.0 | **+10.5%** (estimated) |  | [results page](https://tugw.jp/r/g5_a10g__vllm-0.35.0__llama-3.1-8b-instruct/) |
+
+### Technical reports
+
+| Report | Folder |
+|---|---|
+| [**A hidden 1 GB copy at compile time**](https://tugw.jp/reports/embedding-table-copy/)<br>PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16. | [f010-embedding-example/](f010-embedding-example) |
+| [**Compiler tuning can break across versions. Optimization knowledge survives.**](https://tugw.jp/reports/pytorch-2-13-to-2-16/)<br>PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment. | [version-change-2-13-to-2-16/](version-change-2-13-to-2-16) |
 <!-- map:end -->
 
-Stock = the same software as is, in the same environment. Charts: https://tugw.jp
+Stock = the same software as is, in the same environment. Charts and details: https://tugw.jp
 
 ## How this repository is organized
 
@@ -35,11 +52,12 @@ The folders follow the map: `<workload>/<model>__<software>/<hardware>/`. One fo
 | `<workload>/<model>__<software>/<hardware>/` | one cell: `stock/` sources, `individuals/` (generated sources, diff against stock, measured values, factors), `exploration/` data |
 | `<workload>/common/` | shared by the cells of one workload: environment, workload definition, measurement procedure |
 | `factors/` | performance factors: mechanism and where they apply |
+| `f010-embedding-example/`, `version-change-2-13-to-2-16/` | technical reports: data and a controlled experiment anyone can run |
 | `results.json` | every cell of the map: state and results (the map and the tables above are generated from it) |
 
 ## Check it yourself
 
-Every individual ships its generated source, the stock source it is compared against, the diff, and what we measured. Run both on your GPU and compare.
+Every individual ships its generated source, the stock source it is compared against, the diff, and what we measured. Run both on your GPU and compare. Each technical report folder has its own controlled experiment.
 
 ## Want it for your environment?
 

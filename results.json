@@ -13,23 +13,24 @@
  ],
  "workloads": [
   {"id": "llm-inference", "name": "LLM Inference", "icon": "layers", "rows": [
+    {"id": "llama-3.1-8b-instruct__torch-2.11", "title": "Llama 8B", "sub": "PyTorch 2.11"},
     {"id": "llama-3.1-8b-instruct__torch-2.13", "title": "Llama 8B", "sub": "PyTorch 2.13"},
-    {"id": "llama-3.1-8b-instruct__torch-2.10", "title": "Llama 8B", "sub": "PyTorch 2.10"},
+    {"id": "llama-3.1-8b-instruct__torch-2.16", "title": "Llama 8B", "sub": "PyTorch 2.16"},
     {"id": "qwen__torch-2.13", "title": "Qwen", "sub": "PyTorch 2.13"}]},
   {"id": "video-generation", "name": "Video Generation", "icon": "film", "rows": [{"id": "video", "title": "", "sub": ""}]},
   {"id": "moe-inference", "name": "MoE Inference", "icon": "moe", "rows": [{"id": "moe", "title": "", "sub": ""}]},
   {"id": "training", "name": "Training", "icon": "cap", "rows": [{"id": "training", "title": "", "sub": ""}]}
  ],
  "cells": [
-  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6_l4", "state": "results",
-   "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.13 · vLLM 0.31.0",
-   "faster_pct": 1.003, "less_memory_pct": 10.91, "configurations": 230985,
-   "factors": ["F001", "F002", "F003"], "date": "2026-12-08",
-   "path": "llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4"},
-  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g5_a10g", "state": "in_progress"},
-  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6e_l40s", "state": "in_progress"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6_l4", "state": "results", "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.13 · vLLM 0.31.0", "faster_pct": 1.003, "less_memory_pct": 10.91, "throughput_gain_pct": 6.27, "throughput_gain_kind": "measured", "configurations": 230985, "factors": ["F001", "F002", "F003"], "date": "2026-12-08", "path": "llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4", "page": "https://tugw.jp/r/g6_l4__vllm-0.31.0__llama-3.1-8b-instruct/"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g5_a10g", "state": "in_progress", "throughput_gain_pct": 9.75, "throughput_gain_kind": "estimated", "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.13 · vLLM 0.31.0", "page": "https://tugw.jp/r/g5_a10g__vllm-0.31.0__llama-3.1-8b-instruct/"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g6e_l40s", "state": "in_progress", "throughput_gain_pct": 7.1, "throughput_gain_kind": "estimated", "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.13 · vLLM 0.31.0", "page": "https://tugw.jp/r/g6e_l40s__vllm-0.31.0__llama-3.1-8b-instruct/"},
+  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.16", "hw": "g5_a10g", "state": "in_progress", "model": "Llama 3.1 8B Instruct", "software": "PyTorch 2.16 · vLLM 0.35.0", "throughput_gain_pct": 10.49, "throughput_gain_kind": "estimated", "page": "https://tugw.jp/r/g5_a10g__vllm-0.35.0__llama-3.1-8b-instruct/"},
   {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.13", "hw": "g7_rtxpro4500", "state": "in_progress"},
-  {"workload": "llm-inference", "row": "llama-3.1-8b-instruct__torch-2.10", "hw": "g5_a10g", "state": "in_progress"},
   {"workload": "video-generation", "row": "video", "hw": "g5_a10g", "state": "in_progress"}
+ ],
+ "reports": [
+  {"title": "A hidden 1 GB copy at compile time", "text": "PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16.", "path": "f010-embedding-example", "page": "https://tugw.jp/reports/embedding-table-copy/"},
+  {"title": "Compiler tuning can break across versions. Optimization knowledge survives.", "text": "PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment.", "path": "version-change-2-13-to-2-16", "page": "https://tugw.jp/reports/pytorch-2-13-to-2-16/"}
  ]
 }
