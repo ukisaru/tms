@@ -9,7 +9,7 @@ We automatically discover optimal solutions through the acquisition and accumula
 
 ## Optimization Discovery Map
 
-![TMS Optimization Discovery Map](docs/discovery_map.png)
+![TMS Optimization Discovery Map](docs/discovery_map.png?v=20261217)
 
 <!-- map:start -->
 | | g5<br><sub>NVIDIA A10G</sub> | g6<br><sub>NVIDIA L4</sub> | g6e<br><sub>NVIDIA L40S</sub> | g7<br><sub>NVIDIA RTX PRO 4500</sub> |
