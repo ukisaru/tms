@@ -1,6 +1,7 @@
 # nccl2 creates a communicator for every process group at creation time (torch 2.16.0)
 
 Related: pytorch/pytorch#199957 (open), pytorch/pytorch#203904 (closed in favor of a vLLM-side fix), vllm-project/vllm#60751 (open, the vLLM-side fix).
+Our comments with this data: [pytorch/pytorch#199957](https://github.com/pytorch/pytorch/issues/199957#issuecomment-7807206283), [vllm-project/vllm#60751](https://github.com/vllm-project/vllm/pull/60751#issuecomment-7807206908).
 
 ## What we observed
 
@@ -12,7 +13,7 @@ With vLLM 0.35.0 on one NVIDIA A10G, this costs 2.77 GiB during distributed init
 ValueError: Free memory on device cuda:0 (19.02/22.06 GiB) on startup is less than desired GPU memory utilization (0.9, 19.85 GiB).
 ```
 
-The workarounds mentioned when #203904 was closed did not help on the release wheel we used. Two NCCL environment variables together did:
+`TORCH_DIST_USE_NCCL2=0`, suggested when #203904 was closed, did not help on the release wheel we used (the other suggestion, `ProcessGroupNCCL.Options(lazy_init=True)`, was not tested). Two NCCL environment variables together did:
 
 | Setting (torch 2.16.0+cu132, NCCL 2.32.3) | GPU memory taken by `init_process_group` + one `new_group` + one `all_reduce` |
 |---|---|

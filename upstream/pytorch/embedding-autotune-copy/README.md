@@ -1,5 +1,7 @@
 # Compile-time autotuning allocates a full-size copy of the embedding table: same effect on every GPU and PyTorch version tested
 
+Reported upstream: [pytorch/pytorch#209762](https://github.com/pytorch/pytorch/issues/209762).
+
 While a model is compiled with `torch.compile`, Inductor benchmarks the generated kernels on example inputs
 (`autotune_at_compile_time`, which vLLM switches on). For the kernel that reads the embedding table, the example is a second,
 random, full-size buffer: 1,002 MiB for the 128,256 x 4,096 bfloat16 table of Llama-3.1-8B. The kernel only gathers rows of the
