@@ -58,13 +58,13 @@ python test_rewrites.py
 Stock vLLM and vLLM with the two rewrites, in separate processes, the same settings, the same requests, caches off.
 
 1. Environment: PyTorch 2.16.0+cu132, Triton 3.9.0, vLLM 0.35.0, transformers 5.25.1. Install guide:
-   [../f010-embedding-example/env/torch-2.16/ENVIRONMENT.md](../f010-embedding-example/env/torch-2.16/ENVIRONMENT.md).
-   The measured environment: [env/torch-2.16_vllm-0.35.0/](env/torch-2.16_vllm-0.35.0/) (`collect_env.txt`,
+   [../../upstream/pytorch/embedding-autotune-copy/env/torch-2.16/ENVIRONMENT.md](../../upstream/pytorch/embedding-autotune-copy/env/torch-2.16/ENVIRONMENT.md).
+   The measured environment: [../../upstream/common/g5-a10g/env/torch-2.16_vllm-0.35.0/](../../upstream/common/g5-a10g/env/torch-2.16_vllm-0.35.0/) (`collect_env.txt`,
    `requirements.txt`, `wheels_sha256.txt`, `pip_freeze.txt`). For the 2.13 side (graph capture only):
-   [../f010-embedding-example/env/torch-2.13/ENVIRONMENT.md](../f010-embedding-example/env/torch-2.13/ENVIRONMENT.md) and
-   [env/torch-2.13_vllm-0.31.0/](env/torch-2.13_vllm-0.31.0/).
+   [../../upstream/pytorch/embedding-autotune-copy/env/torch-2.13/ENVIRONMENT.md](../../upstream/pytorch/embedding-autotune-copy/env/torch-2.13/ENVIRONMENT.md) and
+   [../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/](../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/).
 2. Model: `meta-llama/Llama-3.1-8B-Instruct` from Hugging Face (gated; download it with your own account). Checksums:
-   [../f010-embedding-example/model_sha256.txt](../f010-embedding-example/model_sha256.txt).
+   [../../upstream/pytorch/embedding-autotune-copy/model_sha256.txt](../../upstream/pytorch/embedding-autotune-copy/model_sha256.txt).
 3. GPU: one NVIDIA A10G (AWS g5.4xlarge). Lock the clock:
 
    ```bash
@@ -101,4 +101,4 @@ have not yet been run by us with this code. Reference results will be placed in 
 | `code/test_rewrites.py` | Match and numerics checks without vLLM |
 | `code/dump_fx.py` | Captures the post-grad FX graphs of stock vLLM |
 | `fx/` | The captured graphs, 2.13 + 0.31.0 and 2.16 + 0.35.0 (log prefixes and install paths removed) |
-| `env/` | Environment records of both measured environments |
+| [`../../upstream/common/g5-a10g/env/`](../../upstream/common/g5-a10g/env/) | Environment records of both measured environments (shared with the upstream proposals) |

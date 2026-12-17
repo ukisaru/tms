@@ -1,0 +1,203 @@
+x ctx 21.808
+HOST:157631:157631 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+HOST:157631:157631 [0] NCCL INFO Bootstrap: Using ens5:<host-ip><0>
+HOST:157631:157655 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+HOST:157631:157631 [0] NCCL INFO cudaDriverVersion 13020
+HOST:157631:157631 [0] NCCL INFO NCCL version 2.32.3+cuda13.4
+HOST:157631:157631 [0] NCCL INFO NCCL git version unknown unknown
+HOST:157631:157631 [0] NCCL INFO Comm config Blocking set to 1
+HOST:157631:157631 [0] NCCL INFO Comm config Comm name set to default_pg:0
+HOST:157631:157631 [0] NCCL INFO NET/Plugin: Loaded net plugin Libfabric (v12)
+HOST:157631:157631 [0] NCCL INFO Successfully loaded external network plugin /opt/amazon/ofi-nccl/lib/libnccl-net.so
+HOST:157631:157631 [0] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.22.0
+HOST:157631:157631 [0] NCCL INFO NET/OFI Using Libfabric version 2.7
+HOST:157631:157631 [0] NCCL INFO NET/OFI Using CUDA driver version 13020 with runtime 13020
+HOST:157631:157631 [0] NCCL INFO NET/OFI Plugin selected platform: AWS
+HOST:157631:157631 [0] NCCL INFO NET/OFI Configuring AWS-specific options
+HOST:157631:157631 [0] NCCL INFO NET/OFI Setting provider_filter to efa
+HOST:157631:157631 [0] NCCL INFO NET/OFI Internode latency set at 75.0 us
+HOST:157631:157631 [0] NCCL INFO NET/OFI No eligible providers were found
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):334 NCCL WARN NET/OFI Unable to find a protocol that worked.  Failing initialization.
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] plugin/net.cc:229 (ncclNetPluginInit) NCCL ATTN Failed to initialize NET plugin Libfabric
+HOST:157631:157631 [0] NCCL INFO NET/IB : No device found.
+HOST:157631:157631 [0] NCCL INFO NET/IB : Using [RO]; OOB ens5:<host-ip><0>
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] plugin/net.cc:229 (ncclNetPluginInit) NCCL ATTN Failed to initialize NET plugin IB
+HOST:157631:157631 [0] NCCL INFO NET/Socket : Using [0]ens5:<host-ip><0>
+HOST:157631:157631 [0] NCCL INFO Initialized NET plugin Socket
+HOST:157631:157631 [0] NCCL INFO Assigned NET plugin Socket to comm
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Loaded rma plugin Libfabric (v15)
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Successfully loaded external plugin /opt/amazon/ofi-nccl/lib/libnccl-net.so
+HOST:157631:157631 [0] NCCL INFO NET/OFI gin: Initializing
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Failed to initialize plugin libnccl-net.so
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Failed to initialize plugin 
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Failed to initialize plugin 
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+HOST:157631:157631 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+HOST:157631:157631 [0] NCCL INFO GIN/Plugin: Loaded gin plugin Libfabric_GDAKI (v14)
+HOST:157631:157631 [0] NCCL INFO GIN/Plugin: Successfully loaded external plugin /opt/amazon/ofi-nccl/lib/libnccl-net.so
+HOST:157631:157631 [0] NCCL INFO NET/OFI gin: Initializing
+
+[2026-12-17 10:38:02] HOST:157631:157631 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+HOST:157631:157631 [0] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+HOST:157631:157631 [0] NCCL INFO Using network Socket
+HOST:157631:157631 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+HOST:157631:157631 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x22223570 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 1e0 commId 0x7b70c7083c13e0af - Init START
+HOST:157631:157631 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+HOST:157631:157631 [0] NCCL INFO Bootstrap timings total 0.008271 (create 0.000037, send 0.000161, recv 0.000112, ring 0.000001, delay 0.000001)
+HOST:157631:157631 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-15).
+HOST:157631:157631 [0] NCCL INFO Rank 0: 1 Net devices
+HOST:157631:157631 [0] NCCL INFO Rank 0: 0 CollNet devices
+HOST:157631:157631 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
+HOST:157631:157631 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+HOST:157631:157631 [0] NCCL INFO comm 0x22223570 rank 0 nRanks 1 nNodes 1 localRanks 1 localRank 0 MNNVL 0
+HOST:157631:157631 [0] NCCL INFO Channel 00/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 01/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 02/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 03/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 04/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 05/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 06/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 07/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 08/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 09/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 10/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 11/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 12/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 13/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 14/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 15/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 16/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 17/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 18/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 19/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 20/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 21/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 22/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 23/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 24/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 25/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 26/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 27/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 28/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 29/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 30/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 31/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 32/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 33/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 34/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 35/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 36/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 37/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 38/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 39/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 40/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 41/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 42/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 43/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 44/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 45/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 46/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 47/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 48/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 49/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 50/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 51/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 52/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 53/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 54/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 55/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 56/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 57/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 58/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 59/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 60/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 61/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 62/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 63/64 : 0
+HOST:157631:157631 [0] NCCL INFO Trees [0] -1/-1/-1->0->-1 [1] -1/-1/-1->0->-1 [2] -1/-1/-1->0->-1 [3] -1/-1/-1->0->-1 [4] -1/-1/-1->0->-1 [5] -1/-1/-1->0->-1 [6] -1/-1/-1->0->-1 [7] -1/-1/-1->0->-1 [8] -1/-1/-1->0->-1 [9] -1/-1/-1->0->-1 [10] -1/-1/-1->0->-1 [11] -1/-1/-1->0->-1 [12] -1/-1/-1->0->-1 [13] -1/-1/-1->0->-1 [14] -1/-1/-1->0->-1 [15] -1/-1/-1->0->-1 [16] -1/-1/-1->0->-1 [17] -1/-1/-1->0->-1 [18] -1/-1/-1->0->-1 [19] -1/-1/-1->0->-1 [20] -1/-1/-1->0->-1 [21] -1/-1/-1->0->-1 [22] -1/-1/-1->0->-1 [23] -1/-1/-1->0->-1 [24] -1/-1/-1->0->-1 [25] -1/-1/-1->0->-1 [26] -1/-1/-1->0->-1 [27] -1/-1/-1->0->-1 [28] -1/-1/-1->0->-1 [29] -1/-1/-1->0->-1 [30] -1/-1/-1->0->-1 [31] -1/-1/-1->0->-1 [32] -1/-1/-1->0->-1 [33] -1/-1/-1->0->-1 [34] -1/-1/-1->0->-1 [35] -1/-1/-1->0->-1 [36] -1/-1/-1->0->-1 [37] -1/-1/-1->0->-1 [38] -1/-1/-1->0->-1 [39] -1/-1/-1->0->-1 [40] -1/-1/-1->0->-1 [41] -1/-1/-1->0->-1 [42] -1/-1/-1->0->-1 [43] -1/-1/-1->0->-1 [44] -1/-1/-1->0->-1 [45] -1/-1/-1->0->-1 [46] -1/-1/-1->0->-1 [47] -1/-1/-1->0->-1 [48] -1/-1/-1->0->-1 [4
+HOST:157631:157631 [0] NCCL INFO P2P Chunksize set to 524288
+HOST:157631:157631 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+HOST:157631:157631 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+HOST:157631:157657 [0] NCCL INFO [Proxy Service] Device 0 CPU core 0
+HOST:157631:157657 [0] NCCL INFO proxy listening socket at <host-ip><51857>
+HOST:157631:157658 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
+HOST:157631:157631 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+HOST:157631:157631 [0] NCCL INFO TUNER/Plugin: Using nccl_ofi_tuner (v6)
+HOST:157631:157631 [0] NCCL INFO NET/OFI Tuner selected platform: AWS
+HOST:157631:157631 [0] NCCL INFO NET/OFI NCCL_OFI_TUNER is not available for platform : g5.4xlarge, Fall back to NCCL's tuner
+HOST:157631:157631 [0] NCCL INFO threadThresholds 8/8/64 | 8/8/64 | 512 | 512
+HOST:157631:157631 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 64 p2p channels per peer
+HOST:157631:157631 [0] NCCL INFO symmetricSupport 1, cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1, contiguousRanksPerHost 1, crossNicSupport 1
+HOST:157631:157631 [0] NCCL INFO CC Off, workFifoBytes 1048576
+HOST:157631:157631 [0] NCCL INFO ncclCommInitRankConfig comm 0x22223570 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 1e0 commId 0x7b70c7083c13e0af - Init COMPLETE
+HOST:1init_pg 21.316
+57631:157631 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 1 total 0.30 (kernels 0.21, alloc 0.04, bootstrap 0.01, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.03, rest 0.00)
+HOST:157631:157631 [0] NCCL INFO Comm config Comm name set to undefined:1
+HOST:157631:157631 [0] NCCL INFO Initialized NET plugin Socket
+HOST:157631:157631 [0] NCCL INFO Assigned NET plugin Socket to comm
+HOST:157631:157631 [0] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+HOST:157631:157631 [0] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+HOST:157631:157631 [0] NCCL INFO Using network Socket
+HOST:157631:157631 [0] NCCL INFO ncclCommSplit comm 0x2806ce10 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 1e0 commId 0xc4745d5fab018a12 parent 0x22223570 childCount 1 color 0 key 0 - Init START
+HOST:157631:157631 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-15).
+HOST:157631:157631 [0] NCCL INFO Rank 0: 1 Net devices
+HOST:157631:157631 [0] NCCL INFO Rank 0: 0 CollNet devices
+HOST:157631:157631 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
+HOST:157631:157631 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+HOST:157631:157631 [0] NCCL INFO comm 0x2806ce10 rank 0 nRanks 1 nNodes 1 localRanks 1 localRank 0 MNNVL 0
+HOST:157631:157631 [0] NCCL INFO Channel 00/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 01/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 02/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 03/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 04/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 05/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 06/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 07/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 08/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 09/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 10/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 11/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 12/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 13/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 14/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 15/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 16/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 17/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 18/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 19/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 20/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 21/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 22/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 23/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 24/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 25/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 26/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 27/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 28/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 29/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 30/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 31/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 32/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 33/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 34/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 35/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 36/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 37/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 38/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 39/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 40/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 41/64 : 0
+HOST:157631:157631 [0] NCCL INFO Channel 42/64 : 0new_group 20.937
+allreduce grp 20.935

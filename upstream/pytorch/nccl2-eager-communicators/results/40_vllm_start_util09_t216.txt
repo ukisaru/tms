@@ -1,0 +1,4 @@
+vLLM 0.35.0, torch 2.16.0+cu132, NVIDIA A10G (one GPU), Llama-3.1-8B-Instruct, gpu_memory_utilization=0.9,
+enable_prefix_caching=False, enable_extensible_kv_cache=False, no NCCL environment variables set.
+Start-up result:
+ValueError: Free memory on device cuda:0 (19.02/22.06 GiB) on startup is less than desired GPU memory utilization (0.9, 19.85 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.

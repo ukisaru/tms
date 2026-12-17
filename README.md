@@ -37,8 +37,8 @@ We automatically discover optimal solutions through the acquisition and accumula
 
 | Report | Folder |
 |---|---|
-| [**A hidden 1 GB copy at compile time**](https://tugw.jp/reports/embedding-table-copy/)<br>PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16. | [f010-embedding-example/](f010-embedding-example) |
-| [**Compiler tuning can break across versions. Optimization knowledge survives.**](https://tugw.jp/reports/pytorch-2-13-to-2-16/)<br>PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment. | [version-change-2-13-to-2-16/](version-change-2-13-to-2-16) |
+| [**A hidden 1 GB copy at compile time**](https://tugw.jp/reports/embedding-table-copy/)<br>PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16. | [upstream/pytorch/embedding-autotune-copy/](upstream/pytorch/embedding-autotune-copy) |
+| [**Compiler tuning can break across versions. Optimization knowledge survives.**](https://tugw.jp/reports/pytorch-2-13-to-2-16/)<br>PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment. | [reports/pytorch-2-13-to-2-16/](reports/pytorch-2-13-to-2-16) |
 <!-- map:end -->
 
 Stock = the same software as is, in the same environment. Charts and details: https://tugw.jp
@@ -52,7 +52,8 @@ The folders follow the map: `<workload>/<model>__<software>/<hardware>/`. One fo
 | `<workload>/<model>__<software>/<hardware>/` | one cell: `stock/` sources, `individuals/` (generated sources, diff against stock, measured values, factors), `exploration/` data |
 | `<workload>/common/` | shared by the cells of one workload: environment, workload definition, measurement procedure |
 | `factors/` | performance factors: mechanism and where they apply |
-| `f010-embedding-example/`, `version-change-2-13-to-2-16/` | technical reports: data and a controlled experiment anyone can run |
+| `reports/` | technical reports from TMS exploration, each with its data and a controlled experiment |
+| `upstream/` | findings proposed to PyTorch and vLLM, each with a controlled experiment anyone can run ([index](upstream/README.md)) |
 | `results.json` | every cell of the map: state and results (the map and the tables above are generated from it) |
 
 ## Check it yourself

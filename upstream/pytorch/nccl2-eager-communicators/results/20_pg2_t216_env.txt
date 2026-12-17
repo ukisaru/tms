@@ -1,0 +1,30 @@
+== env: X=1
+x ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== env: TORCH_DIST_USE_NCCL2=0
+x ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== env: BK=nccl-lazy
+x ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== env: NCCL_CUMEM_ENABLE=0
+x ctx 21.808
+init_pg 21.193
+new_group 20.693
+allreduce grp 20.691
+== env: NCCL_BUFFSIZE=65536
+x ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== env: NCCL_CUMEM_ENABLE=0 NCCL_BUFFSIZE=65536
+x ctx 21.808
+init_pg 21.685
+new_group 21.677
+allreduce grp 21.675

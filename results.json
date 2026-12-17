@@ -30,7 +30,7 @@
   {"workload": "video-generation", "row": "video", "hw": "g5_a10g", "state": "in_progress"}
  ],
  "reports": [
-  {"title": "A hidden 1 GB copy at compile time", "text": "PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16.", "path": "f010-embedding-example", "page": "https://tugw.jp/reports/embedding-table-copy/"},
-  {"title": "Compiler tuning can break across versions. Optimization knowledge survives.", "text": "PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment.", "path": "version-change-2-13-to-2-16", "page": "https://tugw.jp/reports/pytorch-2-13-to-2-16/"}
+  {"title": "A hidden 1 GB copy at compile time", "text": "PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16.", "path": "upstream/pytorch/embedding-autotune-copy", "page": "https://tugw.jp/reports/embedding-table-copy/"},
+  {"title": "Compiler tuning can break across versions. Optimization knowledge survives.", "text": "PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment.", "path": "reports/pytorch-2-13-to-2-16", "page": "https://tugw.jp/reports/pytorch-2-13-to-2-16/"}
  ]
 }

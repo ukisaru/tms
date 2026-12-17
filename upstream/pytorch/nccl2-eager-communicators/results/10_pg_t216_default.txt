@@ -1,0 +1,7 @@
+ctx 21.808
+init_pg 21.316
+new_group 0 20.937
+new_group 1 20.558
+new_group 2 20.179
+allreduce world 20.177
+allreduce grp 20.177

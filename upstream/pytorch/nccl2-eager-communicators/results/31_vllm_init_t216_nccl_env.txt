@@ -1,0 +1,67 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=N) INFO 12-17 10:38:23 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 2176, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.9, 'enable_extensible_kv_cache': False, 'disable_log_stats': True, 'enforce_eager': True, 'renderer_num_workers': 1, 'model': '<models>/Llama-3.1-8B-Instruct'}
+(MainProcess pid=N) WARNING 12-17 10:38:23 [arg_utils.py:2024] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=N) INFO 12-17 10:38:23 [model.py:788] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=N) INFO 12-17 10:38:23 [model.py:2434] Using max model len 2176
+(MainProcess pid=N) INFO 12-17 10:38:23 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=N) WARNING 12-17 10:38:23 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=N) WARNING 12-17 10:38:23 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=N) INFO 12-17 10:38:23 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(MainProcess pid=N) INFO 12-17 10:38:23 [vllm.py:2125] Cudagraph is disabled under eager mode
+(MainProcess pid=N) INFO 12-17 10:38:23 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=N) INFO 12-17 10:38:25 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='<models>/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='<models>/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2176, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=<models>/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+PROBE gpu_worker.override_envs_for_eplb             free 21.808 -> 21.808
+PROBE gpu_worker.set_custom_all_reduce              free 21.808 -> 21.808
+(MainProcess pid=N) INFO 12-17 10:38:26 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_de403cf144ab41d78fcf9e91a2cbbb1d backend=nccl
+PROBE GroupCoordinator(world:0) free 21.685 -> 21.677  dev_comm=NoneType
+PROBE parallel_state.init_world_group               free 21.685 -> 21.677
+PROBE gpu_worker.init_distributed_environment       free 21.808 -> 21.677
+PROBE GroupCoordinator(tp:0) free 21.677 -> 21.669  dev_comm=NoneType
+PROBE parallel_state.init_model_parallel_group      free 21.677 -> 21.669
+PROBE GroupCoordinator(dcp:0) free 21.669 -> 21.660  dev_comm=NoneType
+PROBE parallel_state.init_model_parallel_group      free 21.669 -> 21.660
+PROBE GroupCoordinator(pcp:0) free 21.660 -> 21.652  dev_comm=NoneType
+PROBE parallel_state.init_model_parallel_group      free 21.660 -> 21.652
+PROBE GroupCoordinator(pp:0) free 21.652 -> 21.644  dev_comm=NoneType
+PROBE parallel_state.init_model_parallel_group      free 21.652 -> 21.644
+PROBE GroupCoordinator(dp:0) free 21.644 -> 21.636  dev_comm=NoneType
+PROBE parallel_state.init_model_parallel_group      free 21.644 -> 21.636
+(MainProcess pid=N) INFO 12-17 10:38:26 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+PROBE parallel_state.initialize_model_parallel      free 21.677 -> 21.636
+PROBE gpu_worker.ensure_model_parallel_initialized  free 21.677 -> 21.636
+PROBE gpu_worker.ensure_ec_transfer_initialized     free 21.636 -> 21.636
+(MainProcess pid=N) INFO 12-17 10:38:27 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(MainProcess pid=N) INFO 12-17 10:38:27 [model_runner.py:421] Loading model from scratch...
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:189] Using Transformers modeling backend.
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: LlamaAttention) -> qkv_proj (QKVParallelLinear)
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Found: self_attn (LlamaAttention) -> attention interface
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Fused: gate_proj + up_proj (mlp: LlamaMLP) -> gate_up_proj (MergedColumnParallelLinear)
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Fused: input_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Fused: post_attention_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(MainProcess pid=N) INFO 12-17 10:38:27 [base.py:789] Fused: norm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(MainProcess pid=N) INFO 12-17 10:38:28 [flash_attn.py:1201] Using FlashAttention version 2
+(MainProcess pid=N) INFO 12-17 10:38:28 [base_loader.py:149] Initializing model took 1.331895 seconds
+(MainProcess pid=N) INFO 12-17 10:38:28 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.96 GiB. Available RAM: 58.25 GiB.
+(MainProcess pid=N) INFO 12-17 10:38:28 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  2.40it/s]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00,  2.30it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:01<00:00,  2.29it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:01<00:00,  2.86it/s]
+
+(MainProcess pid=N) INFO 12-17 10:38:29 [default_loader.py:572] Loading weights took 1.42 seconds
+(MainProcess pid=N) INFO 12-17 10:38:30 [utils.py:415] Backends selected for TransformersForCausalLM (<models>/Llama-3.1-8B-Instruct):
+(MainProcess pid=N) INFO 12-17 10:38:30 [utils.py:415]   layer     | count | backend                  | modules
+(MainProcess pid=N) INFO 12-17 10:38:30 [utils.py:415]   attention |    32 | FLASH_ATTN               | model.layers.[0-31].self_attn.attn
+(MainProcess pid=N) INFO 12-17 10:38:30 [utils.py:415]   linear    |   130 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}, lm_head
+(MainProcess pid=N) INFO 12-17 10:38:30 [model_runner.py:461] Model loading took 14.96 GiB memory and 2.943077 seconds
+(MainProcess pid=N) WARNING 12-17 10:38:30 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(MainProcess pid=N) INFO 12-17 10:38:30 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=N) INFO 12-17 10:38:30 [utils.py:428] Using LBNHC KV cache layout.
+<venv-torch-2.16>/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+(MainProcess pid=N) INFO 12-17 10:38:39 [gpu_worker.py:866] Available KV cache memory: 3.84 GiB
+(MainProcess pid=N) INFO 12-17 10:38:39 [kv_cache_utils.py:1218] GPU KV cache size: 31,424 tokens, Maximum concurrency for 2,176 tokens per request: 14.44x
+(MainProcess pid=N) INFO 12-17 10:38:39 [gpu_worker.py:1237] Free memory on device (21.62/22.06 GiB) on startup. Desired GPU memory utilization is (0.9, 19.85 GiB). Actual usage is 15.15 GiB for consumed memory (weights + non-torch), 0.87 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3962211226` (3.69 GiB) to fit into requested memory, or `--kv-cache-memory=5860946432` (5.46 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.84 GiB.
+(MainProcess pid=N) INFO 12-17 10:38:40 [core.py:452] init engine (profile, create kv cache, warmup model) took 9.96 s
+(MainProcess pid=N) INFO 12-17 10:38:40 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.

@@ -1,0 +1,15 @@
+== drop hooks: h
+h ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== drop hooks: f
+f ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
+== drop hooks: hf
+hf ctx 21.808
+init_pg 21.316
+new_group 20.937
+allreduce grp 20.935
