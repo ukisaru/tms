@@ -1,0 +1,50 @@
+# Preemption cliff: KV cache just below concurrency × request length
+
+Upstream: [vllm-project/vllm#68546](https://github.com/vllm-project/vllm/issues/68546) (RFC). Our comment: [#issuecomment-7807207489](https://github.com/vllm-project/vllm/issues/68546#issuecomment-7807207489).
+
+Every request in this workload needs 2,112 tokens of KV at the end (2,048 in + 64 out). If the KV cache holds N × 2,112 tokens, N requests run at once without preemption. If it holds slightly less, the scheduler admits N requests anyway and then preempts repeatedly.
+
+## What we observed (not yet a controlled experiment)
+
+PyTorch 2.13.0, vLLM 0.31.0, one A10G, Llama-3.1-8B-Instruct. Conditions and environment: [`../../common/g5-a10g/`](../../common/g5-a10g/). One run (3 timings) each.
+
+| KV cache (tokens) | Concurrency × 2,112 | Preemptions | Time for 156 requests |
+|---|---|---|---|
+| 27,456 | 13 × 2,112 = 27,456 (fits) | 4 | 113.6 s |
+| 27,408 | 48 tokens (0.17%) below 13 × 2,112 | 56 | 121.8 s (+7%) |
+| 25,392 | 12 × 2,112 = 25,344 (fits) | 0 | 114.3 s |
+| 25,280 | 64 tokens below 12 × 2,112 | 60 | 126.5 s (+11%) |
+| 25,120 | 224 tokens below 12 × 2,112 | 60 | 124.2 s (+9%) |
+
+These runs differ in compile or allocator settings, not only in the KV size:
+
+| KV cache (tokens) | What differed |
+|---|---|
+| 27,456 | the embedding-table change of [`../../pytorch/embedding-autotune-copy/`](../../pytorch/embedding-autotune-copy/) |
+| 27,408 | compile-time autotuning switched off inside vLLM's compilation |
+| 25,392 | stock |
+| 25,280 | a change to the compiled MLP that we have not published |
+| 25,120 | stock with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` |
+
+So the time differences cannot yet be attributed to the KV size alone.
+
+## The control: change only the KV size
+
+[`configs/`](configs/) fixes the KV cache with `kv_cache_memory_bytes` (131,072 bytes per token for Llama-3.1-8B in bf16), so stock vLLM runs with exactly the token counts above and nothing else changes. The `_cap` variants also set `max_num_seqs` to the number of requests that fit, to test whether limiting admission removes the cliff.
+
+| Config | KV tokens | max_num_seqs |
+|---|---|---|
+| `kv_27456_tokens.json` | 27,456 | default |
+| `kv_27408_tokens.json` | 27,408 | default |
+| `kv_27408_tokens_cap.json` | 27,408 | 12 |
+| `kv_25344_tokens.json` | 25,344 | default |
+| `kv_25280_tokens.json` | 25,280 | default |
+| `kv_25280_tokens_cap.json` | 25,280 | 11 |
+
+```
+python ../../common/g5-a10g/run_vllm.py --model <Llama-3.1-8B-Instruct> --kw "$(cat configs/kv_27408_tokens.json)" --out kv_27408_1.json
+```
+
+The runner records the KV cache blocks vLLM actually allocated (check that blocks × 16 equals the intended tokens), preemptions, scheduler steps and the first output tokens.
+
+**Status: not run yet.** Results will be added here.
