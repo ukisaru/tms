@@ -15,3 +15,5 @@ Shared by the folders in `upstream/` that were measured on A10G.
 | Repetition | 3 runs per configuration, configurations alternated in 3 rounds, so 9 timings each |
 
 Each `env/` folder has `pip_freeze.txt` and `collect_env.txt`; the torch 2.16 folder also has the requirements and the SHA-256 of every wheel installed.
+
+`run_vllm.py` runs one measurement of this workload with any extra `LLM()` arguments (`--kw`) and records the times, KV cache size, scheduler steps, preemptions and first output tokens.
