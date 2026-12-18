@@ -1,6 +1,6 @@
 # Inductor code-generation changes for LLM decode: −1.5% end-to-end time in vLLM on A10G
 
-Upstream: PyTorch issue (link added when filed). Related: [pytorch/pytorch#141265](https://github.com/pytorch/pytorch/issues/141265) (RoPE q/k in one kernel).
+Upstream: [pytorch/pytorch#210220](https://github.com/pytorch/pytorch/issues/210220). Comment on #141265: [#issuecomment-7840687263](https://github.com/pytorch/pytorch/issues/141265#issuecomment-7840687263). Related: [pytorch/pytorch#141265](https://github.com/pytorch/pytorch/issues/141265) (RoPE q/k in one kernel).
 
 This kit applies one fixed set of TorchInductor code-generation changes ("factors") to every graph piece that vLLM compiles, and measures vLLM end to end with and without them. The factor values are constants in `p1_factors/__init__.py`.
 

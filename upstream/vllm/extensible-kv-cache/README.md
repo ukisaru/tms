@@ -1,6 +1,6 @@
 # Extensible KV cache on one A10G: its own cost, separated from NCCL
 
-Upstream: [vllm-project/vllm#66193](https://github.com/vllm-project/vllm/issues/66193). Our comment: (link added when posted).
+Upstream: [vllm-project/vllm#66193](https://github.com/vllm-project/vllm/issues/66193). Our comment: [#issuecomment-7840687607](https://github.com/vllm-project/vllm/issues/66193#issuecomment-7840687607).
 
 vLLM 0.35.0 + torch 2.16.0, one A10G, Llama-3.1-8B-Instruct, `gpu_memory_utilization=0.9`, 156 requests × 2,048 in / 64 out. Conditions: [`../../common/g5-a10g/`](../../common/g5-a10g/). 3 runs × 3 timings each, alternated.
 

@@ -1,6 +1,6 @@
 # Preemption cliff: KV cache just below concurrency × request length
 
-Upstream: [vllm-project/vllm#68546](https://github.com/vllm-project/vllm/issues/68546) (RFC). Our comment: [#issuecomment-7807207489](https://github.com/vllm-project/vllm/issues/68546#issuecomment-7807207489).
+Upstream: [vllm-project/vllm#68546](https://github.com/vllm-project/vllm/issues/68546) (RFC). Our comment: [#issuecomment-7807207489](https://github.com/vllm-project/vllm/issues/68546#issuecomment-7807207489), follow-up [#issuecomment-7840687987](https://github.com/vllm-project/vllm/issues/68546#issuecomment-7840687987).
 
 Every request in this workload needs 2,112 tokens of KV at the end (2,048 in + 64 out). If the KV cache holds N × 2,112 tokens, N requests run at once without preemption. If it holds slightly less, the scheduler admits N requests anyway and then preempts repeatedly.
 
@@ -13,7 +13,7 @@ vLLM 0.31.0 + torch 2.13.0, one A10G. 3 runs × 3 timings each. Logs: [`S13_*` a
 | stock | 25,376 tokens | 12 × 2,112 = 25,344 (fits) | 12 | 0 | 114.291–114.321 s |
 | stock + `triton.autotune_at_compile_time=False` | 27,392 tokens | 64 tokens below 13 × 2,112 | 13 | 56 | 121.789–121.828 s (+6.6%) |
 
-The setting adds 2,016 tokens of KV cache, one short of a 13th request, and the run becomes 6.6% slower.
+The setting adds 2,016 tokens of KV cache, 64 tokens short of room for a 13th request, and the run becomes 6.6% slower.
 
 ## Admission cap
 
