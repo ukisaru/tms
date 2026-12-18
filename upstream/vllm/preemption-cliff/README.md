@@ -4,6 +4,21 @@ Upstream: [vllm-project/vllm#68546](https://github.com/vllm-project/vllm/issues/
 
 Every request in this workload needs 2,112 tokens of KV at the end (2,048 in + 64 out). If the KV cache holds N × 2,112 tokens, N requests run at once without preemption. If it holds slightly less, the scheduler admits N requests anyway and then preempts repeatedly.
 
+## Reproduced with stock settings only
+
+vLLM 0.31.0 + torch 2.13.0, one A10G. 3 runs × 3 timings each. Logs: [`S13_*` and `N13_*`](../../pytorch/inductor-llm-fusions/results/), run with [`../../pytorch/inductor-llm-fusions/run_vllm.py`](../../pytorch/inductor-llm-fusions/run_vllm.py) (`--mode stock` and `--mode stock-noat`).
+
+| | KV cache | Concurrency × 2,112 | Max running | Preemptions | Time, 9 timings |
+|---|---|---|---|---|---|
+| stock | 25,376 tokens | 12 × 2,112 = 25,344 (fits) | 12 | 0 | 114.291–114.321 s |
+| stock + `triton.autotune_at_compile_time=False` | 27,392 tokens | 64 tokens below 13 × 2,112 | 13 | 56 | 121.789–121.828 s (+6.6%) |
+
+The setting adds 2,016 tokens of KV cache, one short of a 13th request, and the run becomes 6.6% slower.
+
+## Admission cap
+
+Compile-time autotuning switched off by our own patch (KV 27,408 tokens, 56 preemptions, 121.8 s), plus `max_num_seqs=12`: KV 31,184 tokens, 12 running, 0 preemptions, 114.31–114.36 s (3 runs). The cap removed the preemptions and the slowdown, but it also changed the KV cache size, so this is not a KV-only control.
+
 ## What we observed (not yet a controlled experiment)
 
 PyTorch 2.13.0, vLLM 0.31.0, one A10G, Llama-3.1-8B-Instruct. Conditions and environment: [`../../common/g5-a10g/`](../../common/g5-a10g/). One run (3 timings) each.
