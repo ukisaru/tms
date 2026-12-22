@@ -1,0 +1,27 @@
+{
+ "definition": "W(n): throughput with n requests running together and no preemption, against stock (12 requests, preempting), for 156 requests of 2,048 input + 64 output tokens. Each request needs 2,112 tokens of KV cache; n = floor(KV cache tokens / 2,112).",
+ "note": "L4 and RTX PRO 4500: W(12) estimated.",
+ "W": {
+  "g5_a10g": {
+   "12": 1.0761,
+   "13": 1.0955,
+   "14": 1.0967
+  },
+  "g6_l4": {
+   "12": 1.0743,
+   "13": 1.0937,
+   "14": 1.0952,
+   "15": 1.1211
+  },
+  "g6e_l40s": {
+   "12": 1.0769,
+   "13": 1.0963,
+   "14": 1.0976
+  },
+  "g7_rtxpro4500": {
+   "12": 1.0687,
+   "13": 1.0879,
+   "14": 1.089
+  }
+ }
+}

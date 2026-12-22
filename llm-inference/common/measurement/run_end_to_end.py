@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """End-to-end run of vLLM 0.31.0 (Llama-3.1-8B-Instruct), the runner of the 2026-12-22 measurements.
 
-usage: python run_end_to_end.py <model_path> <conditions.json> <out.json> [--requests 156]
+usage: python run_end_to_end.py <model_path> <conditions.json> <out.json> [--requests 156] [--kv-blocks N]
 
 One process = 1 warm-up and 3 timed generations of all requests at once
 (2,048 random input tokens, 64 output tokens, greedy, ignore_eos, prefix caching off),
@@ -30,6 +30,7 @@ ap.add_argument('--input-tokens', type=int, default=2048)
 ap.add_argument('--output-tokens', type=int, default=64)
 ap.add_argument('--max-model-len', type=int, default=2176)
 ap.add_argument('--reps', type=int, default=3)
+ap.add_argument('--kv-blocks', type=int, default=None, help='fix the KV cache to this many blocks of 16 tokens (num_gpu_blocks_override)')
 a = ap.parse_args()
 cond = json.load(open(a.conditions))
 
@@ -64,7 +65,8 @@ from vllm import LLM, SamplingParams      # noqa: E402
 
 t0 = time.perf_counter()
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=a.max_model_len, seed=0,
-          gpu_memory_utilization=float(cond['end_to_end_gpu_memory_utilization']), enable_prefix_caching=False)
+          gpu_memory_utilization=float(cond['end_to_end_gpu_memory_utilization']), enable_prefix_caching=False,
+          **({'num_gpu_blocks_override': a.kv_blocks} if a.kv_blocks else {}))
 res = {'requests': a.requests, 'input_tokens': a.input_tokens, 'output_tokens': a.output_tokens,
        'gen_sources': os.environ.get('GEN_SOURCES'), 'engine_start_s': round(time.perf_counter() - t0, 1)}
 try:
