@@ -61,6 +61,8 @@ The folders follow the map: `<workload>/<model>__<software>/<hardware>/`. One fo
 
 Every individual ships its generated source, the stock source it is compared against, the diff, and what we measured. Run both on your GPU and compare. Each technical report folder has its own controlled experiment.
 
+Per GPU: each cell's README has the steps (conditions, loader for the generated sources, runtime library of custom operators, end-to-end runner) and every end-to-end run of 2026-12-22 to compare with: [A10G](llm-inference/llama-3.1-8b-instruct__torch-2.13/g5_a10g) · [L4](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4) · [L40S](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6e_l40s) · [RTX PRO 4500](llm-inference/llama-3.1-8b-instruct__torch-2.13/g7_rtxpro4500).
+
 ## Want it for your environment?
 
 Your GPU, model or version: [Optimization Requests](../../discussions/categories/optimization-requests). Commercial use, joint evaluation, private environments: ukiuki@tugw.jp
