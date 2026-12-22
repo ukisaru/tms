@@ -16,6 +16,10 @@ GEN_SOURCES_LOG (default: <GEN_SOURCES>/../load.log) receives one line per wrapp
   subst <key>   the saved source was loaded
   nomatch <key> no saved source has this wrapper's input shapes (Inductor's own code runs)
 A run is valid only with 3 or more 'subst' lines and no 'nomatch' line.
+
+Compile-time tuning is switched off while GEN_SOURCES is set: the saved sources carry one fixed launch
+setting per kernel, so Inductor's tuning on example inputs would only allocate memory and be discarded.
+Compare stock sources and individual sources loaded the same way.
 Remove compile caches before every process (~/.cache/vllm, /tmp/torchinductor_$USER)."""
 import os
 
@@ -74,6 +78,15 @@ if _DIR:
             return _orig.__func__(cls, key, path, *a, **k)
         codecache.PyCodeCache.load_by_key_path = classmethod(load_by_key_path)
 
+        from torch._inductor import config as IC
+        from torch._inductor.codegen import wrapper as W
+        _gen = W.PythonWrapperCodegen.generate
+
+        def generate(self, is_inference):
+            with IC.patch({'triton.autotune_at_compile_time': False}):
+                return _gen(self, is_inference)
+        W.PythonWrapperCodegen.generate = generate
+
     import builtins
     import sys
     _oimp = builtins.__import__
@@ -87,3 +100,4 @@ if _DIR:
             _install()
         return m
     builtins.__import__ = _imp
+

@@ -20,4 +20,4 @@ Run it yourself (vLLM 0.31.0 environment: `../../common/environment/vllm-0.31.0/
 4. Individual: `GEN_SOURCES=individuals/Y_NN/source GEN_OPS=<runtime_ops of its manifest.json> python ../../common/measurement/run_end_to_end.py <model> conditions.json Y_NN.json`
 5. Alternate stock and individual in rounds; remove compile caches before every process. Throughput gain = median time of stock / median time of the individual - 1.
 
-Compare with `end_to_end_20261222/runs.csv`, rows of form "as found".
+Compare with `end_to_end_20261222/runs.csv`. Forms "as found", A and B run the same generated sources (A and B differed only while compiling), so through the loader they are one run.

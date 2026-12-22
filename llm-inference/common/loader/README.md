@@ -15,6 +15,8 @@ cp gen_sources_load.py gen_sources_load.pth "$VENV/lib/python3.12/site-packages/
 
 Unset `GEN_SOURCES` and the hook does nothing. A run counts only if the log shows 3 or more `subst` lines and no `nomatch` line. Remove the compile caches before every process, or Inductor may not load a wrapper at all.
 
+Compile-time tuning on example inputs is off while `GEN_SOURCES` is set (the sources fix one launch setting per kernel, so that tuning would only take memory). Plain vLLM keeps it, so plain stock has less KV cache than stock sources through the loader.
+
 Control: run the stock sources the same way (`GEN_SOURCES=<cell>/stock/<sha12>`). Their time must fall within the spread of plain vLLM; then the loader itself does not change time, and stock-sources vs individual-sources is the comparison.
 
 The end-to-end runner is `../measurement/run_end_to_end.py`.
