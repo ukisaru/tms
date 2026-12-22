@@ -10,6 +10,7 @@ cp gen_sources_load.py gen_sources_load.pth "$VENV/lib/python3.12/site-packages/
 | Variable | Meaning |
 |---|---|
 | `GEN_SOURCES` | folder with `first.py`, `middle.py`, `last.py`: an individual's `source/` or a `stock/<sha12>/` |
+| `GEN_OPS` | the runtime library of custom operators the sources call, `../runtime/<file>` named by the individual's `manifest.json` (`runtime_ops`); not needed for stock |
 | `GEN_SOURCES_LOG` | substitution log (default `<GEN_SOURCES>/../load.log`) |
 
 Unset `GEN_SOURCES` and the hook does nothing. A run counts only if the log shows 3 or more `subst` lines and no `nomatch` line. Remove the compile caches before every process, or Inductor may not load a wrapper at all.

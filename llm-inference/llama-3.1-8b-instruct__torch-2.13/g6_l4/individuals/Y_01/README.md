@@ -10,4 +10,4 @@ Generated sources of the individual as found by the exploration, one launch sett
 |---|---|---|---|---|---|
 | Y_01_A | A | +10.70% | 28,672 | 13 | 0 |
 
-Forms: "as found" is exactly these sources. Forms A, B and M add changes on top (see `../../end_to_end_20261222/README.md`); their generated sources are not in this folder.
+Forms: "as found" and forms A and B run exactly these sources; A and B differ only in memory while compiling (see `../../end_to_end_20261222/README.md`).

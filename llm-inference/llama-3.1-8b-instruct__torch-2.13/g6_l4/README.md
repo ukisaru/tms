@@ -43,7 +43,7 @@ Run it yourself (vLLM 0.31.0 environment: `../../common/environment/vllm-0.31.0/
 1. Lock the SM clock and power limit of `conditions.json`; install the loader (`../../common/loader/README.md`).
 2. Stock: `python ../../common/measurement/run_end_to_end.py <model> conditions.json stock.json`
 3. Stock sources (loader control): `GEN_SOURCES=stock/<sha12> python ../../common/measurement/run_end_to_end.py <model> conditions.json stocksrc.json`
-4. Individual: `GEN_SOURCES=individuals/Y_NN/source python ../../common/measurement/run_end_to_end.py <model> conditions.json Y_NN.json`
+4. Individual: `GEN_SOURCES=individuals/Y_NN/source GEN_OPS=<runtime_ops of its manifest.json> python ../../common/measurement/run_end_to_end.py <model> conditions.json Y_NN.json`
 5. Alternate stock and individual in rounds; remove compile caches before every process. Throughput gain = median time of stock / median time of the individual - 1.
 
 Compare with `end_to_end_20261222/runs.csv`, rows of form "as found".

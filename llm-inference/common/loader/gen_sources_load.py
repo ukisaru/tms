@@ -9,6 +9,9 @@ When Inductor loads a wrapper module, the wrapper's input-shape assertions
 sources. On a match the saved source is written in place and loaded instead.
 Nothing else is changed: no search, no settings.
 
+GEN_OPS (optional): a file of ../runtime/ that registers the custom operators the sources call
+(the individual's manifest.json names it as runtime_ops). It is loaded before the first substitution.
+
 GEN_SOURCES_LOG (default: <GEN_SOURCES>/../load.log) receives one line per wrapper:
   subst <key>   the saved source was loaded
   nomatch <key> no saved source has this wrapper's input shapes (Inductor's own code runs)
@@ -36,6 +39,19 @@ if _DIR:
             _s = _h.read()
         _saved[_key(_s)] = _s
 
+    _OPS = os.environ.get('GEN_OPS')
+    _ops_loaded = [False]
+
+    def _load_ops():
+        if _OPS and not _ops_loaded[0]:
+            _ops_loaded[0] = True
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('gen_sources_ops', _OPS)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            with open(_LOG, 'a') as h:
+                h.write('ops %s\n' % os.path.basename(_OPS))
+
     def _is_wrapper(src):
         return '\nclass Runner:' in src or ('\ndef call(args):' in src and 'assert_size_stride(arg' in src)
 
@@ -52,6 +68,7 @@ if _DIR:
                 with open(_LOG, 'a') as h:
                     h.write('%s %s\n' % ('subst' if rep is not None else 'nomatch', kk[:16]))
                 if rep is not None:
+                    _load_ops()
                     with open(path, 'w') as h:
                         h.write(rep)
             return _orig.__func__(cls, key, path, *a, **k)

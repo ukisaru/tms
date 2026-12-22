@@ -1,6 +1,6 @@
 {
  "individual": "Y_08",
- "form": "the individual with the memory factors found on the other GPUs added (F008 MLP rows in chunks, and F010 one-row embedding example or F009 no tuning on examples while compiling, as applicable)",
+ "form": "the individual with memory changes found on the other GPUs added while compiling (MLP rows in chunks, and the compile-time change of this GPU below)",
  "requests": 156,
  "input_tokens": 2048,
  "output_tokens": 64,

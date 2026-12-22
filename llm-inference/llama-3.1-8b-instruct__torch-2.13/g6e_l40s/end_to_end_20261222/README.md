@@ -16,8 +16,9 @@ Best: **Y_09_A, +11.33%** (58.631 s -> 52.662 s). KV cache 25,232 -> 30,240 toke
 | Form | What runs |
 |---|---|
 | as found | the individual as found by the exploration |
-| A | the individual with the memory factors found on the other GPUs added (F008 MLP rows in chunks, and F010 one-row embedding example or F009 no tuning on examples while compiling, as applicable) |
+| A | the individual with memory changes found on the other GPUs added while compiling (MLP rows in chunks, and the compile-time change of this GPU below) |
 | B | as A, with another MLP chunk size |
 | M | as A, with Inductor memory planning off |
 
-Generated sources in `../individuals/` are the "as found" form. The sources of forms A, B and M are not published yet.
+For the individuals in `../individuals/` (those whose generated sources were saved by the exploration), forms A and B run the same generated code as "as found": the code rewrites of each A and B run changed nothing, by the run's own record. They differ only while compiling: MLP rows in chunks and one-row example of the embedding table (F010) and no tuning on examples while compiling.
+Form M (Inductor memory planning off) changes the generated code.

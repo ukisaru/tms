@@ -22,5 +22,6 @@
   "first.py": "b002f87b3c3e495ce0048de8843a827e0c65b9509f3f091e63b649e2d06f802a",
   "middle.py": "af6617564d6b16907aed470711c5d9baba1a35660dfb735b15def03767fc7e2b"
  },
- "note": "In first.py, middle.py the row-count dispatch helper that the measured sources imported by name is defined in the file itself (class _RowsDispatch, same behavior). sha256_as_measured is the hash of the sources as measured."
+ "note": "In first.py, middle.py the row-count dispatch helper that the measured sources imported by name is defined in the file itself (class _RowsDispatch, same behavior). sha256_as_measured is the hash of the sources as measured.",
+ "runtime_ops": "../../../../common/runtime/g7_rtxpro4500_ops.py"
 }

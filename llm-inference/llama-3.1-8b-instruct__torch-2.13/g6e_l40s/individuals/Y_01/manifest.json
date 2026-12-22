@@ -17,5 +17,6 @@
    "last.py": "8e31cd1a42a9c7ff5517ba7c1b0cc4fb66802e062fb3e3bfb76412de4d847f9b"
   }
  },
- "launch_settings": "fixed, one per kernel"
+ "launch_settings": "fixed, one per kernel",
+ "runtime_ops": "../../../../common/runtime/g6e_l40s_ops_2.py"
 }

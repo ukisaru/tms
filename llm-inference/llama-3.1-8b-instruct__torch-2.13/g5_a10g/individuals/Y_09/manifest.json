@@ -17,5 +17,6 @@
    "last.py": "6bc33a6e76283695afc463ef1ea8e234d0206481b9181577c1113420a576336c"
   }
  },
- "launch_settings": "fixed, one per kernel"
+ "launch_settings": "fixed, one per kernel",
+ "runtime_ops": "../../../../common/runtime/g5_a10g_ops.py"
 }
