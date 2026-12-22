@@ -1,0 +1,71 @@
+{
+ "gpu": "NVIDIA L40S",
+ "exploration_record": {
+  "note": "one measurement in the exploration, against the stock measured in the same request",
+  "estimated_end_to_end_s": 6.38992,
+  "stock_estimated_end_to_end_s": 6.57,
+  "time_reduction_percent": 2.741,
+  "compiler_dependent_gpu_memory_mib": 1592.5,
+  "memory_vs_stock_percent": -10.84,
+  "kv_cache_gib": 3.269,
+  "fragment_time_us": 4233110.5,
+  "stock_fragment_time_us_same_request": 4382179.2,
+  "correctness": {
+   "check": "output comparison with stock (all three fragments)",
+   "result": "pass",
+   "worst_relative_error": 0.00625
+  },
+  "sm_clock_mhz": 1200.0
+ },
+ "throughput_gain_potential_percent": 11.063,
+ "end_to_end_20261222": [
+  {
+   "run": "Y_01_M",
+   "individual": "Y_01",
+   "form": "M",
+   "median_s": 53.037,
+   "gain_percent": 10.55,
+   "kv_cache_tokens": 30240,
+   "max_running": 14,
+   "preemptions_per_process": 0,
+   "scheduler_steps_per_generation": 780,
+   "first_tokens_as_stock": 150
+  },
+  {
+   "run": "Y_01_A",
+   "individual": "Y_01",
+   "form": "A",
+   "median_s": 56.272,
+   "gain_percent": 4.19,
+   "kv_cache_tokens": 26816,
+   "max_running": 13,
+   "preemptions_per_process": 48,
+   "scheduler_steps_per_generation": 848,
+   "first_tokens_as_stock": 150
+  },
+  {
+   "run": "Y_01_found",
+   "individual": "Y_01",
+   "form": "as found",
+   "median_s": 56.281,
+   "gain_percent": 4.18,
+   "kv_cache_tokens": 26816,
+   "max_running": 13,
+   "preemptions_per_process": 48,
+   "scheduler_steps_per_generation": 848,
+   "first_tokens_as_stock": 150
+  },
+  {
+   "run": "Y_01_B",
+   "individual": "Y_01",
+   "form": "B",
+   "median_s": 56.293,
+   "gain_percent": 4.15,
+   "kv_cache_tokens": 26816,
+   "max_running": 13,
+   "preemptions_per_process": 48,
+   "scheduler_steps_per_generation": 848,
+   "first_tokens_as_stock": 150
+  }
+ ]
+}

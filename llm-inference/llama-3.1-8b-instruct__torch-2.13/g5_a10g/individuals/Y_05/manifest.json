@@ -1,0 +1,21 @@
+{
+ "id": "Y_05",
+ "gpu": "NVIDIA A10G",
+ "environment": "../../../common/environment/vllm-0.31.0",
+ "model": "llama-3.1-8b-instruct",
+ "sources": "source/",
+ "stock": "../../stock/df897e068514/",
+ "sha256": {
+  "source": {
+   "first.py": "50c689353a2be4e7dfe5e9cdb82fa5f29412c0daeb8fc53515477119e04f05b6",
+   "middle.py": "23b35cb92e6816a3f324517166ea57b8c085581300e609b3ffc59379bf186dbc",
+   "last.py": "feb2df958d83aec461d67c10cf8105e4980d12c62fbacf7a254b4177a7025f85"
+  },
+  "stock": {
+   "first.py": "6c7c2a6f158dda80adaee6427130dc895027251880da8968d26f29c013d427ff",
+   "middle.py": "f898e28e3f78e290be90f015a8e0c294ca80e06e92facc03f16913101ffa5239",
+   "last.py": "6bc33a6e76283695afc463ef1ea8e234d0206481b9181577c1113420a576336c"
+  }
+ },
+ "launch_settings": "fixed, one per kernel"
+}

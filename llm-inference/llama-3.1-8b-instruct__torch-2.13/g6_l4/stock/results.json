@@ -1,0 +1,113 @@
+{
+ "gpu": "NVIDIA L4",
+ "predicted_end_to_end_s": 19.329,
+ "note": "stock is the denominator of every ratio. Fragment time of stock was measured in each request; per measurement round: range over requests and median",
+ "gpu_memory_mib": 1774.0,
+ "measurement_rounds": [
+  {
+   "round": 1,
+   "fragment_time_us_range": "13275855.5 to 13346386.2",
+   "fragment_time_us_median": "13330301.3"
+  },
+  {
+   "round": 2,
+   "fragment_time_us_range": "13275361.6 to 13346310.7",
+   "fragment_time_us_median": "13297382.9"
+  },
+  {
+   "round": 3,
+   "fragment_time_us_range": "13271203.8 to 13346689.0",
+   "fragment_time_us_median": "13333146.8"
+  },
+  {
+   "round": 4,
+   "fragment_time_us_range": "13277687.6 to 13290615.6",
+   "fragment_time_us_median": "13285379.4"
+  },
+  {
+   "round": 5,
+   "fragment_time_us_range": "13321496.4 to 13349076.8",
+   "fragment_time_us_median": "13337563.9"
+  },
+  {
+   "round": 6,
+   "fragment_time_us_range": "13319374.2 to 21200726.7",
+   "fragment_time_us_median": "13336284.7"
+  },
+  {
+   "round": 7,
+   "fragment_time_us_range": "13321745.1 to 13343084.2",
+   "fragment_time_us_median": "13334890.3"
+  },
+  {
+   "round": 8,
+   "fragment_time_us_range": "13326203.1 to 13342519.0",
+   "fragment_time_us_median": "13336978.8"
+  },
+  {
+   "round": 9,
+   "fragment_time_us_range": "13324305.1 to 13346136.9",
+   "fragment_time_us_median": "13335267.5"
+  },
+  {
+   "round": 10,
+   "fragment_time_us_range": "13320999.3 to 13347312.2",
+   "fragment_time_us_median": "13336006.8"
+  },
+  {
+   "round": 11,
+   "fragment_time_us_range": "13326090.9 to 13342979.8",
+   "fragment_time_us_median": "13334883.4"
+  },
+  {
+   "round": 12,
+   "fragment_time_us_range": "13332726.8 to 13338908.3",
+   "fragment_time_us_median": "13335570"
+  },
+  {
+   "round": 13,
+   "fragment_time_us_range": "13324164.2 to 13345951.5",
+   "fragment_time_us_median": "13335205.8"
+  },
+  {
+   "round": 14,
+   "fragment_time_us_range": "13318928.5 to 13505207.1",
+   "fragment_time_us_median": "13336400.4"
+  },
+  {
+   "round": 15,
+   "fragment_time_us_range": "13323436.4 to 13343914.2",
+   "fragment_time_us_median": "13335423.8"
+  },
+  {
+   "round": 16,
+   "fragment_time_us_range": "13327239.4 to 13340338.5",
+   "fragment_time_us_median": "13333992.1"
+  },
+  {
+   "round": 17,
+   "fragment_time_us_range": "13319279.8 to 13346873.8",
+   "fragment_time_us_median": "13335108.7"
+  },
+  {
+   "round": 18,
+   "fragment_time_us_range": "13321659.3 to 13349245.6",
+   "fragment_time_us_median": "13336177.9"
+  },
+  {
+   "round": 19,
+   "fragment_time_us_range": "13322012.6 to 13344621.8",
+   "fragment_time_us_median": "13335164.2"
+  },
+  {
+   "round": 20,
+   "fragment_time_us_range": "13334327.4 to 13344072.2",
+   "fragment_time_us_median": "13337186.7"
+  },
+  {
+   "round": 21,
+   "fragment_time_us_range": "13316346.1 to 16951764.8",
+   "fragment_time_us_median": "13335044.1"
+  }
+ ]
+}

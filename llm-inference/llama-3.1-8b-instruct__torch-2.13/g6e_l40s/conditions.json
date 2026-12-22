@@ -1,0 +1,15 @@
+{
+ "gpu": "NVIDIA L40S",
+ "aws_instance": "g6e.4xlarge",
+ "base_image": "AWS Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04) 20261103, ami-04d7347cf1033bb39, us-east-1",
+ "driver": "not recorded in our g6e records; the base image ships 595.112.07",
+ "software": "see common/environment/vllm-0.31.0/ENVIRONMENT.md (torch 2.13.0+cu130, Triton 3.7.1, vLLM 0.31.0)",
+ "sm_clock_lock_mhz": 1200,
+ "power_limit_w": 350.0,
+ "power_tolerance_pct": 2.0,
+ "end_to_end_gpu_memory_utilization": 0.4478,
+ "stock_kv_cache_gib": 3.08,
+ "kv_note": "gpu_memory_utilization chosen per GPU so that stock gets the same KV cache (3.08 GiB) on every GPU",
+ "stock_gpu_memory_mib": 1786,
+ "workload": "../../common/workloads/llama-3.1-8b-instruct/workload.json (end to end: 156 requests at once, prefix caching off)"
+}

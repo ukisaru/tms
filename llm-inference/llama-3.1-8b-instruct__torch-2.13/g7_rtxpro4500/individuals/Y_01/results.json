@@ -1,0 +1,47 @@
+{
+ "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+ "exploration_record": {
+  "note": "one measurement in the exploration, against the stock measured in the same request",
+  "estimated_end_to_end_s": 14.59691,
+  "stock_estimated_end_to_end_s": 14.753,
+  "time_reduction_percent": 1.058,
+  "compiler_dependent_gpu_memory_mib": 1119.4,
+  "memory_vs_stock_percent": -37.32,
+  "kv_cache_gib": 3.73,
+  "fragment_time_us": 10614219.6,
+  "stock_fragment_time_us_same_request": 10731053.1,
+  "correctness": {
+   "check": "output comparison with stock (all three fragments)",
+   "result": "pass",
+   "worst_relative_error": 0.003922
+  },
+  "sm_clock_mhz": 705.0
+ },
+ "throughput_gain_potential_percent": 10.099,
+ "end_to_end_20261222": [
+  {
+   "run": "Y_01_A",
+   "individual": "Y_01",
+   "form": "A",
+   "median_s": 127.401,
+   "gain_percent": 12.63,
+   "kv_cache_tokens": 30832,
+   "max_running": 14,
+   "preemptions_per_process": 0,
+   "scheduler_steps_per_generation": 780,
+   "first_tokens_as_stock": 154
+  },
+  {
+   "run": "Y_01_B",
+   "individual": "Y_01",
+   "form": "B",
+   "median_s": 127.911,
+   "gain_percent": 12.18,
+   "kv_cache_tokens": 30832,
+   "max_running": 14,
+   "preemptions_per_process": 0,
+   "scheduler_steps_per_generation": 780,
+   "first_tokens_as_stock": 154
+  }
+ ]
+}

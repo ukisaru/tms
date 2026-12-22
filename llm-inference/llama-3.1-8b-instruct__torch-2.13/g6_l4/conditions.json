@@ -1,0 +1,15 @@
+{
+ "gpu": "NVIDIA L4",
+ "aws_instance": "g6.4xlarge",
+ "base_image": "AWS Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04) 20261103, ami-04d7347cf1033bb39, us-east-1",
+ "driver": "595.112.07",
+ "software": "see common/environment/vllm-0.31.0/ENVIRONMENT.md (torch 2.13.0+cu130, Triton 3.7.1, vLLM 0.31.0)",
+ "sm_clock_lock_mhz": 900,
+ "power_limit_w": 72.0,
+ "power_tolerance_pct": 2.0,
+ "end_to_end_gpu_memory_utilization": 0.9,
+ "stock_kv_cache_gib": 3.08,
+ "kv_note": "gpu_memory_utilization chosen per GPU so that stock gets the same KV cache (3.08 GiB) on every GPU. Note: the predictor of our g6 runs uses a stock KV cache of 3.33 GiB; the productivity column (AZ) divides by 3.08 GiB",
+ "stock_gpu_memory_mib": 1774,
+ "workload": "../../common/workloads/llama-3.1-8b-instruct/workload.json (end to end: 156 requests at once, prefix caching off)"
+}

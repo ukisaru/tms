@@ -1,0 +1,48 @@
+{
+ "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+ "predicted_end_to_end_s": 14.753,
+ "note": "stock is the denominator of every ratio. Fragment time of stock was measured in each request; per measurement round: range over requests and median",
+ "gpu_memory_mib": 1786.0,
+ "measurement_rounds": [
+  {
+   "round": 1,
+   "fragment_time_us_range": "11245783.5 to 11455888.2",
+   "fragment_time_us_median": "11337882.2"
+  },
+  {
+   "round": 2,
+   "fragment_time_us_range": "11235967.2 to 11480131.5",
+   "fragment_time_us_median": "11346074.4"
+  },
+  {
+   "round": 3,
+   "fragment_time_us_range": "10686795.6 to 10754257.5",
+   "fragment_time_us_median": "10724655.6"
+  },
+  {
+   "round": 4,
+   "fragment_time_us_range": "10688855.2 to 10764359.3",
+   "fragment_time_us_median": "10727156.2"
+  },
+  {
+   "round": 5,
+   "fragment_time_us_range": "10692116.9 to 10765414.6",
+   "fragment_time_us_median": "10726536.6"
+  },
+  {
+   "round": 6,
+   "fragment_time_us_range": "10705537.8 to 10919086.0",
+   "fragment_time_us_median": "10736792.1"
+  },
+  {
+   "round": 7,
+   "fragment_time_us_range": "10702585.7 to 10915406.8",
+   "fragment_time_us_median": "10756289.2"
+  },
+  {
+   "round": 8,
+   "fragment_time_us_range": "10715029.3 to 10888579.8",
+   "fragment_time_us_median": "10754575.4"
+  }
+ ]
+}

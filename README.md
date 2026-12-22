@@ -9,13 +9,13 @@ We automatically discover optimal solutions through the acquisition and accumula
 
 ## Optimization Discovery Map
 
-![TMS Optimization Discovery Map](docs/discovery_map_20261217.png)
+![TMS Optimization Discovery Map](docs/discovery_map_20261222.png)
 
 <!-- map:start -->
 | | g5<br><sub>NVIDIA A10G</sub> | g6<br><sub>NVIDIA L4</sub> | g6e<br><sub>NVIDIA L40S</sub> | g7<br><sub>NVIDIA RTX PRO 4500</sub> |
 |---|---|---|---|---|
 | **LLM Inference** · Llama 8B PyTorch 2.11 | ⬛ | ⬛ | ⬛ | ⬛ |
-| Llama 8B PyTorch 2.13 | [🟩 **+9.8%**](https://tugw.jp/r/g5_a10g__vllm-0.31.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | [🟩 **+6.3%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4)<br><sub>measured</sub> | [🟩 **+7.1%**](https://tugw.jp/r/g6e_l40s__vllm-0.31.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | 🟨 In progress |
+| Llama 8B PyTorch 2.13 | [🟩 **+14.7%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g5_a10g)<br><sub>measured</sub> | [🟩 **+10.9%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4)<br><sub>measured</sub> | [🟩 **+11.3%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6e_l40s)<br><sub>measured</sub> | [🟩 **+13.2%**](llm-inference/llama-3.1-8b-instruct__torch-2.13/g7_rtxpro4500)<br><sub>measured</sub> |
 | Llama 8B PyTorch 2.16 | [🟩 **+10.5%**](https://tugw.jp/r/g5_a10g__vllm-0.35.0__llama-3.1-8b-instruct/)<br><sub>estimated</sub> | ⬛ | ⬛ | ⬛ |
 | Qwen PyTorch 2.13 | ⬛ | ⬛ | ⬛ | ⬛ |
 | **Video Generation** | 🟨 In progress | ⬛ | ⬛ | ⬛ |
@@ -28,10 +28,11 @@ We automatically discover optimal solutions through the acquisition and accumula
 
 | Cell | Throughput gain potential | Details | Data |
 |---|---|---|---|
-| NVIDIA L4 (AWS g6) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+6.3%** (measured) | Same memory → 1.0% faster<br>Same speed → 10.9% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/individuals) · [230,985 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/exploration) · factors [F001](factors/F001_small_batch_streaming_gemm.md), [F002](factors/F002_decode_activation_l2_retention.md), [F003](factors/F003_rope_thread_load.md) · 2026-12-08 |
-| NVIDIA A10G (AWS g5) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+9.8%** (estimated) |  | [results page](https://tugw.jp/r/g5_a10g__vllm-0.31.0__llama-3.1-8b-instruct/) |
-| NVIDIA L40S (AWS g6e) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+7.1%** (estimated) |  | [results page](https://tugw.jp/r/g6e_l40s__vllm-0.31.0__llama-3.1-8b-instruct/) |
+| NVIDIA L4 (AWS g6) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+10.9%** (measured) | Same memory → 1.1% faster<br>Same speed → 26.3% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/individuals) · [342,166 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/exploration_20261221) · [end-to-end runs](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6_l4/end_to_end_20261222) · factors [F001](factors/F001_small_batch_streaming_gemm.md), [F002](factors/F002_decode_activation_l2_retention.md), [F003](factors/F003_rope_thread_load.md) · 2026-12-22 |
+| NVIDIA A10G (AWS g5) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+14.7%** (measured) | Same memory → 3.0% faster<br>Same speed → 26.9% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g5_a10g/individuals) · [250,059 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g5_a10g/exploration_20261221) · [end-to-end runs](llm-inference/llama-3.1-8b-instruct__torch-2.13/g5_a10g/end_to_end_20261222) · 2026-12-22 |
+| NVIDIA L40S (AWS g6e) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+11.3%** (measured) | Same memory → 3.6% faster<br>Same speed → 7.2% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6e_l40s/individuals) · [181,075 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6e_l40s/exploration_20261221) · [end-to-end runs](llm-inference/llama-3.1-8b-instruct__torch-2.13/g6e_l40s/end_to_end_20261222) · 2026-12-22 |
 | NVIDIA A10G (AWS g5) · Llama 3.1 8B Instruct<br>PyTorch 2.16 · vLLM 0.35.0 | **+10.5%** (estimated) |  | [results page](https://tugw.jp/r/g5_a10g__vllm-0.35.0__llama-3.1-8b-instruct/) |
+| NVIDIA RTX PRO 4500 (AWS g7) · Llama 3.1 8B Instruct<br>PyTorch 2.13 · vLLM 0.31.0 | **+13.2%** (measured) | Same memory → 2.5% faster<br>Same speed → 37.3% less memory | [individuals](llm-inference/llama-3.1-8b-instruct__torch-2.13/g7_rtxpro4500/individuals) · [152,062 configurations](llm-inference/llama-3.1-8b-instruct__torch-2.13/g7_rtxpro4500/exploration_20261221) · [end-to-end runs](llm-inference/llama-3.1-8b-instruct__torch-2.13/g7_rtxpro4500/end_to_end_20261222) · 2026-12-22 |
 
 ### Technical reports
 

@@ -1,0 +1,68 @@
+{
+ "gpu": "NVIDIA A10G",
+ "predicted_end_to_end_s": 13.127,
+ "note": "stock is the denominator of every ratio. Fragment time of stock was measured in each request; per measurement round: range over requests and median",
+ "gpu_memory_mib": 1776.0,
+ "measurement_rounds": [
+  {
+   "round": 1,
+   "fragment_time_us_range": "9746317.3 to 9783086.8",
+   "fragment_time_us_median": "9761324.7"
+  },
+  {
+   "round": 2,
+   "fragment_time_us_range": "9741616.7 to 9792050.6",
+   "fragment_time_us_median": "9762929"
+  },
+  {
+   "round": 3,
+   "fragment_time_us_range": "9745078.9 to 9778706.3",
+   "fragment_time_us_median": "9760623.6"
+  },
+  {
+   "round": 4,
+   "fragment_time_us_range": "9746610.9 to 9919495.4",
+   "fragment_time_us_median": "9761142.1"
+  },
+  {
+   "round": 5,
+   "fragment_time_us_range": "9746243.3 to 9782184.2",
+   "fragment_time_us_median": "9762153.2"
+  },
+  {
+   "round": 6,
+   "fragment_time_us_range": "9740549.0 to 9790650.3",
+   "fragment_time_us_median": "9762956.9"
+  },
+  {
+   "round": 7,
+   "fragment_time_us_range": "9747287.6 to 9782013.7",
+   "fragment_time_us_median": "9760868.3"
+  },
+  {
+   "round": 8,
+   "fragment_time_us_range": "9746150.9 to 9783992.7",
+   "fragment_time_us_median": "9760606.8"
+  },
+  {
+   "round": 9,
+   "fragment_time_us_range": "9741714.0 to 9785515.7",
+   "fragment_time_us_median": "9761862.2"
+  },
+  {
+   "round": 10,
+   "fragment_time_us_range": "9746062.0 to 30152135.8",
+   "fragment_time_us_median": "9761063.8"
+  },
+  {
+   "round": 11,
+   "fragment_time_us_range": "9743416.0 to 9923488.1",
+   "fragment_time_us_median": "9762426.7"
+  },
+  {
+   "round": 12,
+   "fragment_time_us_range": "9743875.3 to 20479797.8",
+   "fragment_time_us_median": "9761330.5"
+  }
+ ]
+}

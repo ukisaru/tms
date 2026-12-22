@@ -1,0 +1,21 @@
+{
+ "id": "Y_01",
+ "gpu": "NVIDIA L40S",
+ "environment": "../../../common/environment/vllm-0.31.0",
+ "model": "llama-3.1-8b-instruct",
+ "sources": "source/",
+ "stock": "../../stock/b5dcf36d7a14/",
+ "sha256": {
+  "source": {
+   "first.py": "290e907f1c2f92de760059e5574045b14a9528289953a96fa856e4f18ae4730c",
+   "middle.py": "a14c618d4e4b7e2eb322190e7f5e46e9200be427d87f9c98ba709fc8d02b5e9d",
+   "last.py": "0133c670b1738d08ed92acb31e0791d770bdc7d0d4b690507326b85edbfb11ea"
+  },
+  "stock": {
+   "first.py": "21e70c126693370a8726280a61b9b58170cbcbf999a19a76ccfb13cf81ce2186",
+   "middle.py": "b620c9fb2fcb9fffc3ee3868a2a8fa8891a4d391609d53a5bbcc42bdc80e7f27",
+   "last.py": "8e31cd1a42a9c7ff5517ba7c1b0cc4fb66802e062fb3e3bfb76412de4d847f9b"
+  }
+ },
+ "launch_settings": "fixed, one per kernel"
+}

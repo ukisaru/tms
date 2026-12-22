@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+"""Loads saved generated sources into vLLM in place of the ones Inductor writes.
+
+Inactive unless GEN_SOURCES is set to a folder holding first.py, middle.py and last.py
+(a published individual's source/ folder, or a stock/<sha12>/ folder).
+
+When Inductor loads a wrapper module, the wrapper's input-shape assertions
+(the assert_size_stride(arg...) lines of call) are compared with those of the saved
+sources. On a match the saved source is written in place and loaded instead.
+Nothing else is changed: no search, no settings.
+
+GEN_SOURCES_LOG (default: <GEN_SOURCES>/../load.log) receives one line per wrapper:
+  subst <key>   the saved source was loaded
+  nomatch <key> no saved source has this wrapper's input shapes (Inductor's own code runs)
+A run is valid only with 3 or more 'subst' lines and no 'nomatch' line.
+Remove compile caches before every process (~/.cache/vllm, /tmp/torchinductor_$USER)."""
+import os
+
+_DIR = os.environ.get('GEN_SOURCES')
+if _DIR:
+    import hashlib
+    import re
+
+    _LOG = os.environ.get('GEN_SOURCES_LOG') or os.path.join(os.path.dirname(os.path.abspath(_DIR)), 'load.log')
+
+    def _key(src):
+        src = re.sub(r'^r"""\nCompile-time auto-tuning block:.*?\n"""\n', '', src, count=1, flags=re.S)
+        i = src.find('def call(')
+        body = src[i:i + 20000] if i >= 0 else src
+        lines = sorted(set(l.strip() for l in body.splitlines() if l.strip().startswith('assert_size_stride(arg')))
+        return hashlib.md5('\n'.join(lines).encode()).hexdigest()
+
+    _saved = {}
+    for _f in ('first.py', 'middle.py', 'last.py'):
+        with open(os.path.join(_DIR, _f)) as _h:
+            _s = _h.read()
+        _saved[_key(_s)] = _s
+
+    def _is_wrapper(src):
+        return '\nclass Runner:' in src or ('\ndef call(args):' in src and 'assert_size_stride(arg' in src)
+
+    def _install():
+        from torch._inductor import codecache
+        _orig = codecache.PyCodeCache.load_by_key_path
+
+        def load_by_key_path(cls, key, path, *a, **k):
+            with open(path) as h:
+                src = h.read()
+            if _is_wrapper(src):
+                kk = _key(src)
+                rep = _saved.get(kk)
+                with open(_LOG, 'a') as h:
+                    h.write('%s %s\n' % ('subst' if rep is not None else 'nomatch', kk[:16]))
+                if rep is not None:
+                    with open(path, 'w') as h:
+                        h.write(rep)
+            return _orig.__func__(cls, key, path, *a, **k)
+        codecache.PyCodeCache.load_by_key_path = classmethod(load_by_key_path)
+
+    import builtins
+    import sys
+    _oimp = builtins.__import__
+    _done = {'v': False}
+
+    def _imp(name, *a, **k):
+        m = _oimp(name, *a, **k)
+        cc = sys.modules.get('torch._inductor.codecache')
+        if not _done['v'] and cc is not None and hasattr(cc, 'PyCodeCache'):
+            _done['v'] = True
+            _install()
+        return m
+    builtins.__import__ = _imp

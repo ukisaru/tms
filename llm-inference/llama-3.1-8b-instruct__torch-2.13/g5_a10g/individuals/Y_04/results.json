@@ -1,0 +1,47 @@
+{
+ "gpu": "NVIDIA A10G",
+ "exploration_record": {
+  "note": "one measurement in the exploration, against the stock measured in the same request",
+  "estimated_end_to_end_s": 12.80662,
+  "stock_estimated_end_to_end_s": 13.127,
+  "time_reduction_percent": 2.441,
+  "compiler_dependent_gpu_memory_mib": 1413.5,
+  "memory_vs_stock_percent": -20.41,
+  "kv_cache_gib": 3.443,
+  "fragment_time_us": 9475210.0,
+  "stock_fragment_time_us_same_request": 9751164.7,
+  "correctness": {
+   "check": "output comparison with stock (all three fragments)",
+   "result": "pass",
+   "worst_relative_error": 0.00813
+  },
+  "sm_clock_mhz": 1590.0
+ },
+ "throughput_gain_potential_percent": 12.741,
+ "end_to_end_20261222": [
+  {
+   "run": "Y_04_A",
+   "individual": "Y_04",
+   "form": "A",
+   "median_s": 108.995,
+   "gain_percent": 14.68,
+   "kv_cache_tokens": 28400,
+   "max_running": 13,
+   "preemptions_per_process": 0,
+   "scheduler_steps_per_generation": 784,
+   "first_tokens_as_stock": 154
+  },
+  {
+   "run": "Y_04_B",
+   "individual": "Y_04",
+   "form": "B",
+   "median_s": 109.017,
+   "gain_percent": 14.66,
+   "kv_cache_tokens": 28400,
+   "max_running": 13,
+   "preemptions_per_process": 0,
+   "scheduler_steps_per_generation": 784,
+   "first_tokens_as_stock": 154
+  }
+ ]
+}

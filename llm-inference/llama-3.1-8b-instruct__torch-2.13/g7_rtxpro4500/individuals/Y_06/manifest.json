@@ -1,0 +1,26 @@
+{
+ "id": "Y_06",
+ "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+ "environment": "../../../common/environment/vllm-0.31.0",
+ "model": "llama-3.1-8b-instruct",
+ "sources": "source/",
+ "stock": "../../stock/a78cbb5f897f/",
+ "sha256": {
+  "source": {
+   "first.py": "9ef39c2f5e49a7db6bc5715a1bbbf1adea53e386523b1febdcbd7d0e163ddc30",
+   "middle.py": "c888210ac4d1c15f45669591e81a71b00288a27aea946ef2ad04568056a9fdf0",
+   "last.py": "bd2d7493fa1a093f97ae2dfbe6a37ea8b31088932d7dca9fb02d7f3eac0207f7"
+  },
+  "stock": {
+   "first.py": "d56cc4edf595b5fa61483587011acdb89763ebb33fe98a7ff2c5e2155aeb38e3",
+   "middle.py": "9c873180a8011c4b67cc0cc2d79cab71db43e1d7b8cacab13f55c0b3d6e74ac3",
+   "last.py": "c680ecf2cc73bf8b8a45bbe5b2e449e7cf0adcd33c4e64ee1821a4fc1ed9ce36"
+  }
+ },
+ "launch_settings": "fixed, one per kernel",
+ "sha256_as_measured": {
+  "first.py": "b002f87b3c3e495ce0048de8843a827e0c65b9509f3f091e63b649e2d06f802a",
+  "middle.py": "af6617564d6b16907aed470711c5d9baba1a35660dfb735b15def03767fc7e2b"
+ },
+ "note": "In first.py, middle.py the row-count dispatch helper that the measured sources imported by name is defined in the file itself (class _RowsDispatch, same behavior). sha256_as_measured is the hash of the sources as measured."
+}

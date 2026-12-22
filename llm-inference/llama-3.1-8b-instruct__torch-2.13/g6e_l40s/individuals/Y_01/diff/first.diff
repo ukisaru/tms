@@ -1,0 +1,281 @@
+--- stock/b5dcf36d7a14/first.py
++++ source/first.py
+@@ -117,11 +117,11 @@
+         tmp16 = tmp10 * tmp15
+         tmp17 = tmp16.to(tl.float32)
+         tmp19 = tmp17 * tmp18
+-        tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp19, r0_mask & xmask)
++        tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp19, r0_mask & xmask, eviction_policy='evict_last')
+ ''', device_str='cuda')
+ 
+ 
+-# Topologically Sorted Source Nodes: [split, index_select, chunk, view_1, chunk_2, unsqueeze_2, mul_4, unsqueeze_3, mul_5, sub_1, mul_6, mul_7, add_1, cat_2], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
++# Topologically Sorted Source Nodes: [split, index_select, chunk, view_1, unsqueeze_2, unsqueeze_3, chunk_2, mul_4, mul_5, sub_1, mul_6, mul_7, add_1, cat_2], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
+ # Source node to ATen node mapping:
+ #   add_1 => add_137
+ #   cat_2 => cat_1
+@@ -145,10 +145,10 @@
+ #   %index : Tensor "bf16[s72, 128][128, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.index.Tensor](args = (%arg6_1, [%arg5_1]), kwargs = {})
+ #   %split : [num_users=2] = call_function[target=torch.ops.aten.split.Tensor](args = (%index, 64, -1), kwargs = {})
+ #   %view_2 : Tensor "bf16[s72, 8, 128][6144, 128, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.reshape.default](args = (%getitem_1, [%arg1_1, -1, 128]), kwargs = {})
++#   %unsqueeze_2 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_3, -2), kwargs = {})
++#   %unsqueeze_3 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_4, -2), kwargs = {})
+ #   %split_2 : [num_users=2] = call_function[target=torch.ops.aten.split.Tensor](args = (%view_2, 64, -1), kwargs = {})
+-#   %unsqueeze_2 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_3, -2), kwargs = {})
+ #   %mul_73 : Tensor "bf16[s72, 8, 64][512, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_7, %unsqueeze_2), kwargs = {})
+-#   %unsqueeze_3 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_4, -2), kwargs = {})
+ #   %mul_76 : Tensor "bf16[s72, 8, 64][512, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_8, %unsqueeze_3), kwargs = {})
+ #   %sub_36 : Tensor "bf16[s72, 8, 64][512, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%mul_73, %mul_76), kwargs = {})
+ #   %mul_81 : Tensor "bf16[s72, 8, 64][512, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_8, %unsqueeze_2), kwargs = {})
+@@ -180,52 +180,51 @@
+     x1 = ((xindex // 128) % 8)
+     x2 = xindex // 1024
+     x4 = xindex
+-    tmp0 = (x0).to(tl.int32)
+-    tmp1 = tl.full([1], 0, tl.int64)
+-    tmp2 = tmp0 >= tmp1
+-    tmp3 = (x0).to(tl.int64)
+-    tmp4 = (tmp3).to(tl.int64)
+-    tmp5 = tl.full([1], 64, tl.int64)
+-    tmp6 = tmp4 < tmp5
+-    tmp7 = tl.load(in_ptr0 + (4096 + 128*x1 + 6144*x2 + (x0)), tmp6 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp8 = tl.load(in_ptr1 + (x2), tmp6 & xmask, eviction_policy='evict_last', other=0.0)
+-    tmp9 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
+-    tmp10 = tmp8 + tmp9
+-    tmp11 = tmp8 < 0
+-    tmp12 = tl.where(tmp11, tmp10, tmp8)
+-    tl.device_assert(((0 <= tl.broadcast_to(tmp12, [XBLOCK])) & (tl.broadcast_to(tmp12, [XBLOCK]) < 131072)) | ~(tmp6 & xmask), "index out of bounds: 0 <= tl.broadcast_to(tmp12, [XBLOCK]) < 131072")
+-    tmp14 = tl.load(in_ptr2 + (128*tmp12 + (x0)), tmp6 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp15 = tmp7 * tmp14
+-    tmp16 = tl.load(in_ptr0 + (4160 + 128*x1 + 6144*x2 + (x0)), tmp6 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp17 = tl.load(in_ptr2 + (64 + 128*tmp12 + (x0)), tmp6 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp18 = tmp16 * tmp17
+-    tmp19 = tmp15 - tmp18
+-    tmp20 = tl.full(tmp19.shape, 0.0, tmp19.dtype)
+-    tmp21 = tl.where(tmp6, tmp19, tmp20)
+-    tmp22 = tmp0 >= tmp5
+-    tmp23 = tl.full([1], 128, tl.int64)
+-    tmp24 = tmp0 < tmp23
+-    tmp25 = tl.load(in_ptr0 + (4160 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp26 = tl.load(in_ptr1 + (x2), tmp22 & xmask, eviction_policy='evict_last', other=0.0)
+-    tmp27 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
+-    tmp28 = tmp26 + tmp27
+-    tmp29 = tmp26 < 0
+-    tmp30 = tl.where(tmp29, tmp28, tmp26)
+-    tl.device_assert(((0 <= tl.broadcast_to(tmp30, [XBLOCK])) & (tl.broadcast_to(tmp30, [XBLOCK]) < 131072)) | ~(tmp22 & xmask), "index out of bounds: 0 <= tl.broadcast_to(tmp30, [XBLOCK]) < 131072")
+-    tmp32 = tl.load(in_ptr2 + (128*tmp30 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp33 = tmp25 * tmp32
+-    tmp34 = tl.load(in_ptr0 + (4096 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp35 = tl.load(in_ptr2 + (64 + 128*tmp30 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp36 = tmp34 * tmp35
+-    tmp37 = tmp33 + tmp36
+-    tmp38 = tl.full(tmp37.shape, 0.0, tmp37.dtype)
+-    tmp39 = tl.where(tmp22, tmp37, tmp38)
+-    tmp40 = tl.where(tmp6, tmp21, tmp39)
+-    tl.store(out_ptr0 + (x4), tmp40, xmask)
++    tmp0 = (x0).to(tl.int64)
++    tmp1 = (tmp0).to(tl.int64)
++    tmp2 = tl.full([1], 0, tl.int64)
++    tmp3 = tl.full([1], 64, tl.int64)
++    tmp4 = tmp1 >= tmp2
++    tmp5 = tmp1 < tmp3
++    tmp6 = tl.load(in_ptr0 + (4096 + 128*x1 + 6144*x2 + (x0)), tmp5 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp7 = tl.load(in_ptr1 + (x2), tmp5 & xmask, eviction_policy='evict_last', other=0.0)
++    tmp8 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
++    tmp9 = tmp7 + tmp8
++    tmp10 = tmp7 < 0
++    tmp11 = tl.where(tmp10, tmp9, tmp7)
++    tl.device_assert(((0 <= tl.broadcast_to(tmp11, [XBLOCK])) & (tl.broadcast_to(tmp11, [XBLOCK]) < 131072)) | ~(tmp5 & xmask), "index out of bounds: 0 <= tl.broadcast_to(tmp11, [XBLOCK]) < 131072")
++    tmp13 = tl.load(in_ptr2 + (128*tmp11 + (x0)), tmp5 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp14 = tmp6 * tmp13
++    tmp15 = tl.load(in_ptr0 + (4160 + 128*x1 + 6144*x2 + (x0)), tmp5 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp16 = tl.load(in_ptr2 + (64 + 128*tmp11 + (x0)), tmp5 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp17 = tmp15 * tmp16
++    tmp18 = tmp14 - tmp17
++    tmp19 = tl.full(tmp18.shape, 0.0, tmp18.dtype)
++    tmp20 = tl.where(tmp5, tmp18, tmp19)
++    tmp21 = tl.full([1], 128, tl.int64)
++    tmp22 = tmp1 >= tmp3
++    tmp23 = tmp1 < tmp21
++    tmp24 = tl.load(in_ptr0 + (4160 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp25 = tl.load(in_ptr1 + (x2), tmp22 & xmask, eviction_policy='evict_last', other=0.0)
++    tmp26 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
++    tmp27 = tmp25 + tmp26
++    tmp28 = tmp25 < 0
++    tmp29 = tl.where(tmp28, tmp27, tmp25)
++    tl.device_assert(((0 <= tl.broadcast_to(tmp29, [XBLOCK])) & (tl.broadcast_to(tmp29, [XBLOCK]) < 131072)) | ~(tmp22 & xmask), "index out of bounds: 0 <= tl.broadcast_to(tmp29, [XBLOCK]) < 131072")
++    tmp31 = tl.load(in_ptr2 + (128*tmp29 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp32 = tmp24 * tmp31
++    tmp33 = tl.load(in_ptr0 + (4096 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp34 = tl.load(in_ptr2 + (64 + 128*tmp29 + ((-64) + x0)), tmp22 & xmask, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp35 = tmp33 * tmp34
++    tmp36 = tmp32 + tmp35
++    tmp37 = tl.full(tmp36.shape, 0.0, tmp36.dtype)
++    tmp38 = tl.where(tmp22, tmp36, tmp37)
++    tmp39 = tl.where(tmp5, tmp20, tmp38)
++    tl.store(out_ptr0 + (x4), tmp39, xmask)
+ ''', device_str='cuda')
+ 
+ 
+-# Topologically Sorted Source Nodes: [split, index_select, chunk, view, chunk_1, unsqueeze, mul, unsqueeze_1, mul_1, sub, mul_2, mul_3, add, cat], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
++# Topologically Sorted Source Nodes: [split, index_select, chunk, view, unsqueeze, unsqueeze_1, chunk_1, mul, mul_1, sub, mul_2, mul_3, add, cat], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
+ # Source node to ATen node mapping:
+ #   add => add_75
+ #   cat => cat
+@@ -249,10 +248,10 @@
+ #   %index : Tensor "bf16[s72, 128][128, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.index.Tensor](args = (%arg6_1, [%arg5_1]), kwargs = {})
+ #   %split : [num_users=2] = call_function[target=torch.ops.aten.split.Tensor](args = (%index, 64, -1), kwargs = {})
+ #   %view : Tensor "bf16[s72, 32, 128][6144, 128, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.reshape.default](args = (%getitem, [%arg1_1, -1, 128]), kwargs = {})
++#   %unsqueeze : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_3, -2), kwargs = {})
++#   %unsqueeze_1 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_4, -2), kwargs = {})
+ #   %split_1 : [num_users=2] = call_function[target=torch.ops.aten.split.Tensor](args = (%view, 64, -1), kwargs = {})
+-#   %unsqueeze : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_3, -2), kwargs = {})
+ #   %mul_34 : Tensor "bf16[s72, 32, 64][2048, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_5, %unsqueeze), kwargs = {})
+-#   %unsqueeze_1 : Tensor "bf16[s72, 1, 64][128, 64, 1]cuda:0"[num_users=2] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%getitem_4, -2), kwargs = {})
+ #   %mul_37 : Tensor "bf16[s72, 32, 64][2048, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_6, %unsqueeze_1), kwargs = {})
+ #   %sub_19 : Tensor "bf16[s72, 32, 64][2048, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%mul_34, %mul_37), kwargs = {})
+ #   %mul_42 : Tensor "bf16[s72, 32, 64][2048, 64, 1]cuda:0"[num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%getitem_6, %unsqueeze), kwargs = {})
+@@ -284,48 +283,47 @@
+     x1 = ((xindex // 128) % 32)
+     x2 = xindex // 4096
+     x4 = xindex
+-    tmp0 = (x0).to(tl.int32)
+-    tmp1 = tl.full([1], 0, tl.int64)
+-    tmp2 = tmp0 >= tmp1
+-    tmp3 = (x0).to(tl.int64)
+-    tmp4 = (tmp3).to(tl.int64)
+-    tmp5 = tl.full([1], 64, tl.int64)
+-    tmp6 = tmp4 < tmp5
+-    tmp7 = tl.load(in_ptr0 + (128*x1 + 6144*x2 + (x0)), tmp6, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp8 = tl.load(in_ptr1 + (x2), tmp6, eviction_policy='evict_last', other=0.0)
+-    tmp9 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
+-    tmp10 = tmp8 + tmp9
+-    tmp11 = tmp8 < 0
+-    tmp12 = tl.where(tmp11, tmp10, tmp8)
+-    tl.device_assert(((0 <= tl.broadcast_to(tmp12, [XBLOCK])) & (tl.broadcast_to(tmp12, [XBLOCK]) < 131072)) | ~(tmp6), "index out of bounds: 0 <= tl.broadcast_to(tmp12, [XBLOCK]) < 131072")
+-    tmp14 = tl.load(in_ptr2 + (128*tmp12 + (x0)), tmp6, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp15 = tmp7 * tmp14
+-    tmp16 = tl.load(in_ptr0 + (64 + 128*x1 + 6144*x2 + (x0)), tmp6, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp17 = tl.load(in_ptr2 + (64 + 128*tmp12 + (x0)), tmp6, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp18 = tmp16 * tmp17
+-    tmp19 = tmp15 - tmp18
+-    tmp20 = tl.full(tmp19.shape, 0.0, tmp19.dtype)
+-    tmp21 = tl.where(tmp6, tmp19, tmp20)
+-    tmp22 = tmp0 >= tmp5
+-    tmp23 = tl.full([1], 128, tl.int64)
+-    tmp24 = tmp0 < tmp23
+-    tmp25 = tl.load(in_ptr0 + (64 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp26 = tl.load(in_ptr1 + (x2), tmp22, eviction_policy='evict_last', other=0.0)
+-    tmp27 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
+-    tmp28 = tmp26 + tmp27
+-    tmp29 = tmp26 < 0
+-    tmp30 = tl.where(tmp29, tmp28, tmp26)
+-    tl.device_assert(((0 <= tl.broadcast_to(tmp30, [XBLOCK])) & (tl.broadcast_to(tmp30, [XBLOCK]) < 131072)) | ~(tmp22), "index out of bounds: 0 <= tl.broadcast_to(tmp30, [XBLOCK]) < 131072")
+-    tmp32 = tl.load(in_ptr2 + (128*tmp30 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp33 = tmp25 * tmp32
+-    tmp34 = tl.load(in_ptr0 + (128*x1 + 6144*x2 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp35 = tl.load(in_ptr2 + (64 + 128*tmp30 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
+-    tmp36 = tmp34 * tmp35
+-    tmp37 = tmp33 + tmp36
+-    tmp38 = tl.full(tmp37.shape, 0.0, tmp37.dtype)
+-    tmp39 = tl.where(tmp22, tmp37, tmp38)
+-    tmp40 = tl.where(tmp6, tmp21, tmp39)
+-    tl.store(out_ptr0 + (x4), tmp40, None)
++    tmp0 = (x0).to(tl.int64)
++    tmp1 = (tmp0).to(tl.int64)
++    tmp2 = tl.full([1], 0, tl.int64)
++    tmp3 = tl.full([1], 64, tl.int64)
++    tmp4 = tmp1 >= tmp2
++    tmp5 = tmp1 < tmp3
++    tmp6 = tl.load(in_ptr0 + (128*x1 + 6144*x2 + (x0)), tmp5, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp7 = tl.load(in_ptr1 + (x2), tmp5, eviction_policy='evict_last', other=0.0)
++    tmp8 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
++    tmp9 = tmp7 + tmp8
++    tmp10 = tmp7 < 0
++    tmp11 = tl.where(tmp10, tmp9, tmp7)
++    tl.device_assert(((0 <= tl.broadcast_to(tmp11, [XBLOCK])) & (tl.broadcast_to(tmp11, [XBLOCK]) < 131072)) | ~(tmp5), "index out of bounds: 0 <= tl.broadcast_to(tmp11, [XBLOCK]) < 131072")
++    tmp13 = tl.load(in_ptr2 + (128*tmp11 + (x0)), tmp5, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp14 = tmp6 * tmp13
++    tmp15 = tl.load(in_ptr0 + (64 + 128*x1 + 6144*x2 + (x0)), tmp5, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp16 = tl.load(in_ptr2 + (64 + 128*tmp11 + (x0)), tmp5, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp17 = tmp15 * tmp16
++    tmp18 = tmp14 - tmp17
++    tmp19 = tl.full(tmp18.shape, 0.0, tmp18.dtype)
++    tmp20 = tl.where(tmp5, tmp18, tmp19)
++    tmp21 = tl.full([1], 128, tl.int64)
++    tmp22 = tmp1 >= tmp3
++    tmp23 = tmp1 < tmp21
++    tmp24 = tl.load(in_ptr0 + (64 + 128*x1 + 6144*x2 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp25 = tl.load(in_ptr1 + (x2), tmp22, eviction_policy='evict_last', other=0.0)
++    tmp26 = (tl.full([XBLOCK], 131072, tl.int32)).to(tl.int32)
++    tmp27 = tmp25 + tmp26
++    tmp28 = tmp25 < 0
++    tmp29 = tl.where(tmp28, tmp27, tmp25)
++    tl.device_assert(((0 <= tl.broadcast_to(tmp29, [XBLOCK])) & (tl.broadcast_to(tmp29, [XBLOCK]) < 131072)) | ~(tmp22), "index out of bounds: 0 <= tl.broadcast_to(tmp29, [XBLOCK]) < 131072")
++    tmp31 = tl.load(in_ptr2 + (128*tmp29 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp32 = tmp24 * tmp31
++    tmp33 = tl.load(in_ptr0 + (128*x1 + 6144*x2 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp34 = tl.load(in_ptr2 + (64 + 128*tmp29 + ((-64) + x0)), tmp22, eviction_policy='evict_last', other=0.0).to(tl.float32)
++    tmp35 = tmp33 * tmp34
++    tmp36 = tmp32 + tmp35
++    tmp37 = tl.full(tmp36.shape, 0.0, tmp36.dtype)
++    tmp38 = tl.where(tmp22, tmp36, tmp37)
++    tmp39 = tl.where(tmp5, tmp20, tmp38)
++    tl.store(out_ptr0 + (x4), tmp39, None)
+ ''', device_str='cuda')
+ 
+ 
+@@ -355,8 +353,10 @@
+             arg0_1 = copy_if_misaligned(arg0_1)
+             arg2_1 = copy_if_misaligned(arg2_1)
+             arg3_1 = copy_if_misaligned(arg3_1)
+-            buf0 = empty_strided_cuda((s72, 4096), (4096, 1), torch.bfloat16)
+-            buf2 = empty_strided_cuda((s72, 4096), (4096, 1), torch.bfloat16)
++            pool1 = empty_strided_cuda((s72, 4096), (4096, 1), torch.bfloat16)
++            buf0 = alloc_from_pool(pool1, 0, torch.bfloat16, (s72, 4096), (4096, 1))
++            pool2 = empty_strided_cuda((s72, 32, 128), (4096, 128, 1), torch.bfloat16)
++            buf2 = alloc_from_pool(pool2, 0, torch.bfloat16, (s72, 4096), (4096, 1))
+             # Topologically Sorted Source Nodes: [long, embedding, rms_norm_default], Original ATen: [aten._to_copy, aten.embedding, vllm_ir.rms_norm]
+             raw_stream0 = get_raw_stream(0)
+             triton_red_fused__to_copy_embedding_rms_norm_0.run(arg0_1, arg2_1, arg3_1, buf0, buf2, s72, 4096, stream=raw_stream0)
+@@ -365,7 +365,8 @@
+             del arg3_1
+             assert_size_stride(arg4_1, (6144, 4096), (4096, 1), 'input')
+             arg4_1 = copy_if_misaligned(arg4_1)
+-            buf3 = empty_strided_cuda((s72, 6144), (6144, 1), torch.bfloat16)
++            pool4 = empty_strided_cuda((s72, 6144), (6144, 1), torch.bfloat16)
++            buf3 = alloc_from_pool(pool4, 0, torch.bfloat16, (s72, 6144), (6144, 1))
+             # Topologically Sorted Source Nodes: [rms_norm_default, linear], Original ATen: [vllm_ir.rms_norm, aten.t, aten.mm]
+             extern_kernels.mm(buf2, reinterpret_tensor(arg4_1, (4096, 6144), (1, 4096), 0), out=buf3)
+             del arg4_1
+@@ -373,20 +374,22 @@
+             assert_size_stride(arg6_1, (131072, 128), (128, 1), 'input')
+             arg5_1 = copy_if_misaligned(arg5_1)
+             arg6_1 = copy_if_misaligned(arg6_1)
+-            buf4 = empty_strided_cuda((s72, 8, 128), (1024, 128, 1), torch.bfloat16)
+-            # Topologically Sorted Source Nodes: [split, index_select, chunk, view_1, chunk_2, unsqueeze_2, mul_4, unsqueeze_3, mul_5, sub_1, mul_6, mul_7, add_1, cat_2], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
++            pool0 = empty_strided_cuda((s72, 8, 128), (1024, 128, 1), torch.bfloat16)
++            buf5 = alloc_from_pool(pool0, 0, torch.bfloat16, (s72, 8, 128), (1024, 128, 1))
++            # Topologically Sorted Source Nodes: [split, index_select, chunk, view_1, unsqueeze_2, unsqueeze_3, chunk_2, mul_4, mul_5, sub_1, mul_6, mul_7, add_1, cat_2], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
+             triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1_xnumel = 1024*s72
+             raw_stream0 = get_raw_stream(0)
+-            triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1.run(buf3, arg5_1, arg6_1, buf4, triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1_xnumel, stream=raw_stream0)
+-            buf5 = reinterpret_tensor(buf2, (s72, 32, 128), (4096, 128, 1), 0); del buf2  # reuse
+-            # Topologically Sorted Source Nodes: [split, index_select, chunk, view, chunk_1, unsqueeze, mul, unsqueeze_1, mul_1, sub, mul_2, mul_3, add, cat], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
++            triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1.run(buf3, arg5_1, arg6_1, buf5, triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1_xnumel, stream=raw_stream0)
++            buf4 = alloc_from_pool(pool2, 0, torch.bfloat16, (s72, 32, 128), (4096, 128, 1))
++            # Topologically Sorted Source Nodes: [split, index_select, chunk, view, unsqueeze, unsqueeze_1, chunk_1, mul, mul_1, sub, mul_2, mul_3, add, cat], Original ATen: [aten.split_with_sizes, aten.index_select, aten.split, aten.view, aten.unsqueeze, aten.mul, aten.sub, aten.add, aten.cat]
+             triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2_xnumel = 4096*s72
+             raw_stream0 = get_raw_stream(0)
+-            triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2.run(buf3, arg5_1, arg6_1, buf5, triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2_xnumel, stream=raw_stream0)
++            triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2.run(buf3, arg5_1, arg6_1, buf4, triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2_xnumel, stream=raw_stream0)
+             del arg5_1
+             del arg6_1
+-            buf6 = empty_strided_cuda((s72, 4096), (4096, 1), torch.bfloat16)
+-        return (buf4, reinterpret_tensor(buf3, (s72, 8, 128), (6144, 128, 1), 5120), buf5, reinterpret_tensor(buf6, (s72, 32, 128), (4096, 128, 1), 0), buf0, )
++            pool3 = empty_strided_cuda((s72, 4096), (4096, 1), torch.bfloat16)
++            buf6 = alloc_from_pool(pool3, 0, torch.bfloat16, (s72, 4096), (4096, 1))
++        return (buf5, reinterpret_tensor(buf3, (s72, 8, 128), (6144, 128, 1), 5120), buf4, reinterpret_tensor(buf6, (s72, 32, 128), (4096, 128, 1), 0), buf0, )
+ 
+ runner = Runner(partitions=[])
+ call = runner.call
