@@ -68,6 +68,6 @@ for k in keys:
 print('\n12 requests need %d KV tokens; rounds for %d requests: 12 -> %d, 13 -> %d, 14 -> %d, 15 -> %d'
       % (12 * TOK, NREQ, -(-NREQ // 12), -(-NREQ // 13), -(-NREQ // 14), -(-NREQ // 15)))
 W = json.load(open(os.path.join(H, '..', 'throughput-gain', 'W.json')))['W']
-print('W(n), stock code, KV cache fixed, against stock (12 running, preempting):')
+print('W(n), stock code over the steps of a measured run with n running, against stock (12 running, preempting):')
 for gd in CELLS:
     print('  %-14s %s' % (gd, '  '.join('n=%s %.4f' % kv for kv in sorted(W[gd].items()))))

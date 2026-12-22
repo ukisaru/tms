@@ -11,14 +11,14 @@ The throughput gain potential on the map combines the two:
 ```
 s = stock fragment time / fragment time        (speed per step, from the timed compiled fragments)
 n = floor(KV cache tokens / 2,112)             (requests that fit without preemption)
-P = s x Wmono(n) - 1                           (W.json: measured throughput of n requests against stock)
+P = s x Wmono(n) - 1                           (W.json: stock code over the steps of n running, against stock)
 ```
 
 ## Files
 
 | File | Content |
 |---|---|
-| `W.json` | W(n) for each GPU |
+| `W.json` | W(n) for each GPU: stock code timed over the scheduler steps of a measured run with n running and no preemption, against stock's own steps. Experiment 1 below measures the same thing end to end |
 | `predicted_vs_measured.csv` | every end-to-end run of 2026-12-22 on the four GPUs: inputs of the prediction (fragment times of stock and of the individual, predicted KV cache), measured gain, KV cache, max running, preemptions, scheduler steps per generation |
 | `predict.py` | recomputes P for every run and splits measured - predicted into concurrency (KV cache) and the rest (speed per step, or preemption) |
 | `mechanism.py` | for stock and the best run of each GPU: KV cache, requests that fit, rounds, scheduler steps of one generation, steps with decode only, average time per step |
