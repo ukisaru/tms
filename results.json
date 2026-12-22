@@ -31,6 +31,7 @@
  ],
  "reports": [
   {"title": "A hidden 1 GB copy at compile time", "text": "PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16.", "path": "upstream/pytorch/embedding-autotune-copy", "page": "https://tugw.jp/reports/embedding-table-copy/"},
-  {"title": "Compiler tuning can break across versions. Optimization knowledge survives.", "text": "PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment.", "path": "reports/pytorch-2-13-to-2-16", "page": "https://tugw.jp/reports/pytorch-2-13-to-2-16/"}
+  {"title": "Compiler tuning can break across versions. Optimization knowledge survives.", "text": "PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment.", "path": "reports/pytorch-2-13-to-2-16", "page": "https://tugw.jp/reports/pytorch-2-13-to-2-16/"},
+  {"title": "Same model, four GPUs: what carries over and what does not", "text": "A10G · L4 · L40S · RTX PRO 4500: memory savings are the same on every GPU; time savings follow the SM count, the L2 and the clock.", "path": "reports/four-gpus", "page": "https://tugw.jp/reports/four-gpus/"}
  ]
 }

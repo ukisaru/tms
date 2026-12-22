@@ -1,0 +1,5 @@
+gpu,sm_cycles_per_byte,bandwidth_per_sm_gb_s,gpu_memory_utilization,stock_compiler_memory_mib,exploration_configurations,exploration_fastest_percent,exploration_less_memory_at_no_time_loss_percent,stock_kv_tokens,stock_requests_that_fit,stock_max_running,stock_preemptions,stock_steps_per_generation,stock_ms_per_step,best_run,best_form,best_kv_tokens,best_kv_vs_stock_percent,best_max_running,best_preemptions,best_steps_per_generation,best_ms_per_step,steps_vs_stock_percent,time_per_step_vs_stock_percent,throughput_gain_percent
+g5_a10g,0.212,7.5,0.9,1776,250059,3.045,26.93,25280,11,12,60,909,137.51,Y_04_A,A,28400,12.3,13,0,784,139.02,-13.8,1.1,14.68
+g6_l4,0.174,5.17,0.9,1774,342166,1.121,26.26,25216,11,12,52,910,192.57,Y_05_A,A,28784,14.1,13,0,784,201.6,-13.8,4.7,10.87
+g6e_l40s,0.197,6.08,0.4478,1786,181075,3.606,7.17,25232,11,12,52,910,64.43,Y_09_A,A,30240,19.8,14,0,780,67.52,-14.3,4.8,11.33
+g7_rtxpro4500,0.071,9.76,0.6335,1786,152062,2.474,37.32,25232,11,12,52,910,157.68,Y_05_found,as found,30880,22.4,14,0,780,162.44,-14.3,3.0,13.25

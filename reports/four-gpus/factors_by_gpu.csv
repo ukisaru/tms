@@ -1,0 +1,8 @@
+kind,where,a10g,l4,l40s,rtxpro4500,note
+memory,compile-time example of the embedding table (stock peak 1130 MiB),gather without a tuning example; embedding and RMSNorm fused,one-row example of the table (F010),example rows capped (1130 -> 1006-1034 MiB; the table stays),small example of the table (1130 -> 128-290 MiB),the peak is set by the model shape (128256 x 4096 bf16 = 1002 MiB); same on every GPU
+memory,compile-time examples of the middle and last fragments (stock 800 MiB),-,examples capped at 1024 rows (800 -> 25-100 MiB),examples capped (42-50 MiB),tuning moved from compile time to run time (0 MiB),8192-row examples; same on every GPU
+memory,MLP intermediate at run time (stock 736 MiB),token-chunked MLP; gate/up and SiLU in one GEMM epilogue,MLP rows in chunks of 1024 (736 -> 304 MiB),not among the individuals found,activation written in the gate/up GEMM store (no intermediate),8192 x 28672 bf16 = 448 MiB; same on every GPU
+memory,lowest peak working memory reached (MiB),370,440,1006,400,
+time,decode matrix multiplies (16 rows),split-K Triton for up to 16 rows + best means per shape; -14 to -15%,small-M streaming GEMM (F001) + activations kept in L2 (F002); -3.5 to -4.5%,matrix-vector Triton kernel tuned per shape at build time; -12 to -14.5%,matrix-multiply algorithm chosen per shape by measurement at build time; -4 to -6%,change of the decode fragments vs stock
+time,prefill,-,-,-,normalization fused: -1.5 to -2.3%,only RTX PRO 4500
+time,speed cost of the memory changes (median),table example: +-0.1 pt; MLP: +0.4 to +1.2 pt,table example: +-0.1 pt; MLP: +0.6 pt,-,table example: +2.5 pt; MLP: +2.7 to +2.9 pt,effect of GPU and of the other code changes not separated

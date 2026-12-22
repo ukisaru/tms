@@ -40,6 +40,7 @@ We automatically discover optimal solutions through the acquisition and accumula
 |---|---|
 | [**A hidden 1 GB copy at compile time**](https://tugw.jp/reports/embedding-table-copy/)<br>PyTorch copies the embedding table to tune one kernel; vLLM loses KV cache. A10G · L4 · RTX PRO 4500 · PyTorch 2.10–2.16. | [upstream/pytorch/embedding-autotune-copy/](upstream/pytorch/embedding-autotune-copy) |
 | [**Compiler tuning can break across versions. Optimization knowledge survives.**](https://tugw.jp/reports/pytorch-2-13-to-2-16/)<br>PyTorch 2.13 → 2.16, vLLM 0.31.0 → 0.35.0 on A10G: what broke, how it was re-targeted, and a controlled experiment. | [reports/pytorch-2-13-to-2-16/](reports/pytorch-2-13-to-2-16) |
+| [**Same model, four GPUs: what carries over and what does not**](https://tugw.jp/reports/four-gpus/)<br>A10G · L4 · L40S · RTX PRO 4500: memory savings are the same on every GPU; time savings follow the SM count, the L2 and the clock. | [reports/four-gpus/](reports/four-gpus) |
 <!-- map:end -->
 
 Stock = the same software as is, in the same environment. Charts and details: https://tugw.jp

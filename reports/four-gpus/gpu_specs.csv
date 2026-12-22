@@ -1,0 +1,5 @@
+gpu,aws_instance,architecture,gpu_memory_gb,sm_count,memory_bandwidth_gb_s,max_power_w,sm_clock_mhz_measured,power_limit_w_measured,source
+NVIDIA A10G,g5.4xlarge,Ampere,24,80,600,300,1590,300,"SM count from torch.cuda.get_device_properties on the host; bandwidth: NVIDIA A10 datasheet (no official A10G page)"
+NVIDIA L4,g6.4xlarge,Ada Lovelace,24,58,300,72,900,72,"SM count from the host; https://www.nvidia.com/en-us/data-center/l4/"
+NVIDIA L40S,g6e.4xlarge,Ada Lovelace,48,142,864,350,1200,350,"SM count = 18,176 CUDA cores / 128; https://www.nvidia.com/en-us/data-center/l40s/"
+NVIDIA RTX PRO 4500 Blackwell Server Edition,g7.4xlarge,Blackwell,32,82,800,165,690,165,"SM count from the host; RTX PRO 4500 Blackwell Server Edition datasheet; clock: -lgc 727 held 682-697 MHz"
