@@ -2,10 +2,47 @@
 
 Report page: https://tugw.jp/reports/where-the-time-goes/
 
-Besides the compiled code, the serving time depends on how vLLM sizes its KV cache, which requests it admits, and which kernels it uses outside the compiled graph. The report has two cases:
+TMS explores how PyTorch compiles a model and finds faster or leaner code for each GPU. Part of the serving time is decided elsewhere: by how vLLM sizes its KV cache, which requests it admits, and which kernels it uses outside the compiled graph.
 
-- **Case 1. Faster steps or fewer steps** (A10G, December 16–17): this folder. Reported in [vLLM RFC #68546](https://github.com/vllm-project/vllm/issues/68546) and [PyTorch #210220](https://github.com/pytorch/pytorch/issues/210220).
-- **Case 2. Admit to finish + tuned decode: use all the memory, admit only what can finish, tune the decode kernels** (four GPUs, December 22–23): [`admit-to-finish/`](admit-to-finish/). Five changes outside the compiler (factors [F011](../../factors/F011_decode_size_autotune.md)–[F015](../../factors/F015_reserve_output_at_admission.md)) that beat the best code TMS found on all four GPUs.
+| The best code | Outside the compiler | And |
+|---|---|---|
+| **Gained through fewer steps.** Its kernels on the same steps were as fast as stock or slower: +0.2% to +2.4% on the three GPUs with a record. | **Memory, admission and decode kernels beat it.** The same fewer steps, with faster kernels: −0.61% to −3.89% against the best code on four GPUs. | **Faster kernels still count.** Decode kernel tuning alone: −2.8% on A10G, −1.7% on RTX PRO 4500 on the same steps; little on L4. |
+
+![Time against stock split into fewer steps and kernels on the same steps, best code and the five changes, four GPUs](figures/split.svg)
+
+Time against stock, split into two parts: fewer scheduler steps, and the kernels on the same steps. Kernels: measured on A10G (runs with identical steps), estimated on L40S, RTX PRO 4500 and L4 from stock runs with different schedules (within about 0.2% where checked). Fewer steps = total ÷ kernels. The best code has no scheduler record on L4. The best code and the five changes were not combined. Numbers: [`admit-to-finish/analysis/why.py`](admit-to-finish/analysis/why.py).
+
+The best code found by exploring the compiler beat stock with fewer steps; on the same steps its kernels were as fast as stock or slower. Five changes around vLLM reached the same fewer steps through memory and admission and made the decode kernels faster, and beat the best code on all four GPUs. Faster kernels still pay: tuning the decode kernels alone cut 2.8% on A10G, and a code-generation change for decode cut 1.49% on PyTorch 2.16 ([PyTorch #210220](https://github.com/pytorch/pytorch/issues/210220)).
+
+## Two cases
+
+- **Case 1. Faster steps or fewer steps** (A10G, December 16–17): [below](#case-1-faster-steps-or-fewer-steps), configurations and runs in this folder. Already reported: [vLLM RFC #68546](https://github.com/vllm-project/vllm/issues/68546), [PyTorch #210220](https://github.com/pytorch/pytorch/issues/210220).
+- **Case 2. Admit to finish + tuned decode: use all the memory, admit only what can finish, tune the decode kernels** (four GPUs, December 22–23): [below](#case-2-admit-to-finish--tuned-decode), everything to repeat the comparison in [`admit-to-finish/`](admit-to-finish/). New; factors [F011](../../factors/F011_decode_size_autotune.md)–[F015](../../factors/F015_reserve_output_at_admission.md).
+
+## Case 2. Admit to finish + tuned decode
+
+One idea in two halves. **Memory and admission:** give the KV cache all the memory vLLM reserves by estimate, and admit a request only when its whole output will fit, so every admitted request finishes without preemption and as many run at once as the memory allows. **Decode kernels:** pick, on each GPU, the fastest kernels for the small shapes that run in every decode step.
+
+![Serving time is steps times time per step; which change acts on which](figures/where.svg)
+
+| Half | Factor | Change | Where the change is |
+|---|---|---|---|
+| decode kernels | [F011](../../factors/F011_decode_size_autotune.md) | autotune at decode sizes | vLLM setting that runs Inductor's autotune |
+| decode kernels | [F012](../../factors/F012_attention_by_step.md) | attention by step | vLLM's choice of attention kernel (similar routing: vLLM PR #74362) |
+| decode kernels | [F013](../../factors/F013_lm_head_triton.md) | lm_head in Triton | a kernel outside vLLM |
+| memory | [F014](../../factors/F014_no_cudagraph_estimate.md) | no CUDA graph estimate | vLLM setting, not on by default |
+| admission | [F015](../../factors/F015_reserve_output_at_admission.md) | reserve the output at admission | vLLM scheduler (similar mechanism: vLLM PR #66680) |
+
+PyTorch 2.13.0, vLLM 0.31.0, Llama-3.1-8B-Instruct, median of 9 timings (3 runs × 3). Only the first output token of every request was compared with stock.
+
+| | L4 | L40S | RTX PRO 4500 | A10G |
+|---|---|---|---|---|
+| stock | 158.04 s | 57.08 s | 138.18 s | 113.60 s |
+| best code found by TMS | 146.86 s | 54.55 s | 129.77 s | 112.10 s |
+| **the five changes** | **145.97 s** | **52.43 s** | **127.53 s** | **108.95 s** |
+| the five changes vs. best code | **−0.61%** | **−3.89%** | **−1.73%** | **−2.81%** |
+
+All 9 timings of the five changes were shorter than all 9 of the best code on every GPU. Why, change by change, the configurations, the patches, the runner, every run and the raw outputs: [`admit-to-finish/`](admit-to-finish/).
 
 ## Case 1. Faster steps or fewer steps
 
