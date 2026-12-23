@@ -54,31 +54,45 @@ The "same steps" rows: A10G compares runs with exactly the same steps (`no_cudag
 
 [`code/serving_patches.py`](code/serving_patches.py) holds the three patches; [`configs/`](configs/) the `LLM()` arguments (`.json`) and environment (`.env`) of every configuration.
 
-The patches in `serving_patches.py` are the code of the measured runs, moved into one module with public variable names. The module itself has not been run on a GPU yet; it records which patches it applied (`patches` in the output) and how often the reservation refused a request (`patch_stats`).
-
 ## Run it yourself
 
-1. One GPU: AWS g5.4xlarge (A10G), g6.4xlarge (L4), g6e.4xlarge (L40S) or g7.4xlarge (RTX PRO 4500), us-east-1, Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04).
-2. torch 2.13.0+cu130, Triton 3.7.1, vLLM 0.31.0: [`../../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/`](../../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/).
-3. For each configuration (`stock`, `admit_to_finish_tuned_decode`, and the parts in [`configs/`](configs/)), in a fresh process, with the SM clock locked (1,590 / 900 / 1,200 / 720 MHz):
+What you need besides this folder: one GPU and the model weights.
+
+1. One GPU: AWS g5.4xlarge (A10G), g6.4xlarge (L4), g6e.4xlarge (L40S) or g7.4xlarge (RTX PRO 4500), us-east-1, Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04), NVIDIA driver 595.112.07.
+2. Python 3.12 with torch 2.13.0+cu130, Triton 3.7.1 and vLLM 0.31.0, exactly as in [`pip_freeze.txt`](../../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/pip_freeze.txt) ([`collect_env.txt`](../../../upstream/common/g5-a10g/env/torch-2.13_vllm-0.31.0/collect_env.txt)). All four machines had the same versions. We set `CUDA_HOME` to the CUDA 13 toolkit of the pip wheels (`<venv>/lib/python3.12/site-packages/nvidia/cu13`) and put its `bin` on `PATH`.
+3. Model: [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) from Hugging Face, in a local directory. We did not record the revision. Check yours with the first output tokens of stock: [`results/stock_first_tokens.json`](results/stock_first_tokens.json) (the same on all four GPUs).
+4. All runs of one GPU, in our order (configurations alternated in 3 rounds, a fresh process and a locked SM clock for every run):
+
+```
+cd code
+bash run_all.sh <a10g|l4|l40s|rtxpro4500> /path/to/Llama-3.1-8B-Instruct out
+python ../analysis/collect.py "RTX PRO 4500" out > my_runs.csv
+python ../analysis/why.py my_runs.csv
+```
+
+`run_all.sh` sets, per GPU:
+
+| GPU | SM clock (`nvidia-smi -lgc`) | `--requests` | `--gpu-memory-utilization` |
+|---|---|---|---|
+| A10G | 1,590 MHz | 156 | 0.9 |
+| L4 | 900 MHz | 143 | 0.9 |
+| L40S | 1,200 MHz | 156 | 0.4478 |
+| RTX PRO 4500 | 727 MHz requested, reads 720 MHz | 156 | 0.6335 |
+
+One run by hand:
 
 ```
 cd code
 source ../configs/admit_to_finish_tuned_decode.env      # only for configurations with an .env
-python run_case.py --model <Llama-3.1-8B-Instruct> --kw "$(cat ../configs/admit_to_finish_tuned_decode.json)" \
-    --requests 156 --gpu-memory-utilization 0.4478 --out admit_to_finish_tuned_decode_1.json
+python run_case.py --model /path/to/Llama-3.1-8B-Instruct --kw "$(cat ../configs/admit_to_finish_tuned_decode.json)" \
+    --requests 156 --gpu-memory-utilization 0.4478 --out admit_to_finish_tuned_decode_r0.json
 ```
 
-| GPU | `--requests` | `--gpu-memory-utilization` |
-|---|---|---|
-| A10G | 156 | 0.9 |
-| L4 | 143 | 0.9 |
-| L40S | 156 | 0.4478 |
-| RTX PRO 4500 | 156 | 0.6335 |
+`run_case.py` sets `VLLM_ENABLE_V1_MULTIPROCESSING=0` (the scheduler runs in the same process, so it can be counted and patched), `VLLM_DISABLE_COMPILE_CACHE=1`, `TORCHINDUCTOR_COMPILE_THREADS=1` and `VLLM_USE_FLASHINFER_SAMPLER=0`, as in our runs. A configuration is faster when all 9 of its timings are shorter than all 9 of the other, decided before measuring.
 
-4. 3 runs per configuration, configurations alternated in 3 rounds. A configuration is faster when all 9 of its timings are shorter than all 9 of the other.
+`analysis/why.py` needs stock runs with at least two different schedules to estimate the kernels on the same steps. The first run on a machine compiles with an empty Inductor cache and gets about 0.25 GiB less KV cache than later runs (vLLM's compile cache is off, Inductor's is not), which gives the second schedule. That also moves stock across the preemption zones: L4 stock 150.53 s in its first run (25,344 tokens, 4 preemptions) and 158.04 s later (27,408 tokens, 52). Keep the order of the rounds.
 
-The first run on a machine compiles with an empty Inductor cache and gets about 0.25 GiB less KV cache than later runs (vLLM's compile cache is off, Inductor's is not). That moves stock across the preemption zones: L4 stock 150.53 s in its first run (25,344 tokens, 4 preemptions) and 158.04 s later (27,408 tokens, 52). Keep the order of the rounds, or clear `/tmp/torchinductor_$USER` before every run if you want every run cold.
+`run_case.py` and `serving_patches.py` are the code of the measured runs with public names, moved into two files. These two files themselves have not been run on a GPU yet; `run_case.py` records which patches it applied (`patches`) and how often the reservation refused a request (`patch_stats`). We checked `collect.py` and `why.py` on our own runs written in the `run_case.py` format.
 
 ## Results
 
@@ -86,6 +100,7 @@ The first run on a machine compiles with an empty Inductor cache and gets about 
 |---|---|
 | [`results/four_gpus_runs.csv`](results/four_gpus_runs.csv) | every run on four GPUs (December 22–23): times, KV cache blocks, scheduler steps, preemptions, max running, prompt tokens computed, decode-only steps, first tokens equal to the first stock run. `stock_on_the_TMS_runner`: stock kernels run with the exploration's measuring tool (the runner of the best code) |
 | [`results/a10g_runs.csv`](results/a10g_runs.csv) | the A10G runs of December 16–17 (below) |
+| [`results/stock_first_tokens.json`](results/stock_first_tokens.json) | the first output token of every request in the first stock run of each GPU, to check your weights and workload |
 | [`results/decode_gemm_autotune.csv`](results/decode_gemm_autotune.csv) | the 16-row decode matrix multiplies: best Triton kernel and cuBLAS, from the start-up logs of the first `decode_size_autotune` run |
 
 Also on A10G (December 22–23): adding 8,192 to `compile_sizes` (`decode_size_autotune_with_8192`) raised the start-up peak by 0.13 GiB; the first run got 25,232 tokens and 52 preemptions (119.41 s). With the KV cache fixed (`..._fixed_kv`: `kv_cache_memory_bytes` 3,447,717,888), it was 0.20% faster than `[8, 16]`, with 152 of 156 first tokens equal to stock, so it is not one of the five changes.

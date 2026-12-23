@@ -27,6 +27,8 @@ a = ap.parse_args()
 os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0')   # the scheduler runs in this process, so it can be counted and patched
 os.environ.setdefault('VLLM_DISABLE_COMPILE_CACHE', '1')
 os.environ.setdefault('TORCHINDUCTOR_COMPILE_THREADS', '1')
+os.environ.setdefault('VLLM_USE_FLASHINFER_SAMPLER', '0')                    # as in the measured runs
+os.environ.setdefault('VLLM_NO_USAGE_STATS', '1')
 
 import vllm  # noqa: E402,F401
 import serving_patches  # noqa: E402

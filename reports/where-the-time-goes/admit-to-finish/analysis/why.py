@@ -1,6 +1,7 @@
 """Case 2 (admit to finish + tuned decode): why it beat the best compiled code. Every number of Case 2 of the report, from the per-run CSVs.
 
-    python analysis/why.py
+    python analysis/why.py                      # our runs
+    python analysis/why.py my_runs.csv          # your runs, from analysis/collect.py
 
 1. Results per GPU: median of 9 timings (3 runs x 3), against stock and against the best compiled code.
 2. Same schedule: runs with exactly the same scheduler steps, prompt tokens and decode-only steps differ only in their kernels.
@@ -15,12 +16,15 @@ import statistics as st
 import numpy as np
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-R = list(csv.DictReader(open(os.path.join(H, 'results', 'four_gpus_runs.csv'), encoding='utf-8')))
-A10 = list(csv.DictReader(open(os.path.join(H, 'results', 'a10g_runs.csv'), encoding='utf-8')))
-for r in A10:
-    r['gpu'] = 'A10G (Dec 16-17)'
-R += A10
-GPUS = ['A10G (Dec 16-17)', 'A10G', 'L4', 'L40S', 'RTX PRO 4500']
+import sys
+R = list(csv.DictReader(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'results', 'four_gpus_runs.csv'), encoding='utf-8')))   # or your own CSV from collect.py
+if len(sys.argv) == 1:      # our runs: add the A10G runs of December 16-17
+    A10 = list(csv.DictReader(open(os.path.join(H, 'results', 'a10g_runs.csv'), encoding='utf-8')))
+    for r in A10:
+        r['gpu'] = 'A10G (Dec 16-17)'
+    R += A10
+GPUS = [g for g in ['A10G (Dec 16-17)', 'A10G', 'L4', 'L40S', 'RTX PRO 4500'] if any(r['gpu'] == g for r in R)]
+GPUS += sorted({r['gpu'] for r in R} - set(GPUS))
 
 
 def times(rows):
@@ -65,9 +69,12 @@ for g in GPUS:
                                                                           for c, v in sorted(cfg.items())))
 
 print('\n## 3. Stock kernels on another schedule')
-for g in ('L4', 'L40S', 'RTX PRO 4500'):
+for g in [x for x in GPUS if x != 'A10G (Dec 16-17)']:
     rows = [r for r in R if r['gpu'] == g and r.get('prefill_tokens')]
     stock = [r for r in rows if r['configuration'] in ('stock', 'stock_on_the_TMS_runner')]
+    if len({(r['prefill_tokens'], r['decode_only_steps']) for r in stock}) < 2:
+        print('\n### %s: needs stock runs with at least two different schedules (the first, cold run usually differs)' % g)
+        continue
     X = np.array([[float(r['prefill_tokens']), float(r['decode_only_steps'])] for r in stock])
     y = np.array([st.median(times([r])) for r in stock])
     c, *_ = np.linalg.lstsq(X, y, rcond=None)
