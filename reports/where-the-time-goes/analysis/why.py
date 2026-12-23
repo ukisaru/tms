@@ -1,0 +1,86 @@
+"""Why the changes outside the compiler beat the best compiled code: every number of the report from the per-run CSVs.
+
+    python analysis/why.py
+
+1. Results per GPU: median of 9 timings (3 runs x 3), against stock and against the best compiled code.
+2. Same schedule: runs with exactly the same scheduler steps, prompt tokens and decode-only steps differ only in their kernels.
+3. Stock kernels on another schedule: on each GPU, the runs with stock kernels (stock in its rounds with different KV cache sizes)
+   fit  time = a x prompt tokens computed + b x decode-only steps  (per run; all counters cover the whole run).
+   The fit gives what stock kernels would take on the schedule of any other run; the rest is the kernels' effect.
+"""
+import csv
+import os
+import statistics as st
+
+import numpy as np
+
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = list(csv.DictReader(open(os.path.join(H, 'results', 'four_gpus_runs.csv'), encoding='utf-8')))
+A10 = list(csv.DictReader(open(os.path.join(H, 'results', 'runs.csv'), encoding='utf-8')))
+for r in A10:
+    r['gpu'] = 'A10G (Dec 16-17)'
+    r['first_tokens_equal_to_stock'] = r['first_tokens_equal_to_stock_of_156']
+R += A10
+GPUS = ['A10G (Dec 16-17)', 'A10G', 'L4', 'L40S', 'RTX PRO 4500']
+
+
+def times(rows):
+    return [float(r['time_s_%d' % i]) for r in rows for i in (1, 2, 3)]
+
+
+def num(r, k):
+    return int(r[k]) if r.get(k) not in (None, '') else None
+
+
+print('## 1. Results')
+for g in GPUS:
+    rows = [r for r in R if r['gpu'] == g]
+    by = {}
+    for r in rows:
+        by.setdefault(r['configuration'], []).append(r)
+    s = st.median(times(by['stock']))
+    b = st.median(times(by['best_code_found_by_TMS'])) if 'best_code_found_by_TMS' in by else None
+    print('\n### %s' % g)
+    print('| configuration | median s | vs stock | vs best code | all 9 shorter than best code | steps per run | preemptions | max running | first tokens equal to stock |')
+    print('|---|---|---|---|---|---|---|---|---|')
+    for c, rr in by.items():
+        t = times(rr)
+        m = st.median(t)
+        vb = '%+.2f%%' % (100 * (m / b - 1)) if b and c != 'best_code_found_by_TMS' else ''
+        sh = ('yes' if max(t) < min(times(by['best_code_found_by_TMS'])) else 'no') if vb else ''
+        print('| %s | %.3f | %+.2f%% | %s | %s | %s | %s | %s | %s |' % (c, m, 100 * (m / s - 1), vb, sh, [num(r, 'scheduler_steps') for r in rr],
+              [num(r, 'preemptions') for r in rr], [num(r, 'max_running') for r in rr], [r['first_tokens_equal_to_stock'] for r in rr]))
+
+print('\n## 2. Same schedule, different kernels')
+for g in GPUS:
+    rows = [r for r in R if r['gpu'] == g and r.get('scheduler_steps')]
+    key = lambda r: (r['scheduler_steps'], r.get('prefill_tokens'), r.get('decode_only_steps'), r['preemptions'])
+    groups = {}
+    for r in rows:
+        groups.setdefault(key(r), {}).setdefault(r['configuration'], []).append(r)
+    for k, cfg in groups.items():
+        if len(cfg) > 1:
+            base = 'stock' if 'stock' in cfg else sorted(cfg)[0]
+            m0 = st.median(times(cfg[base]))
+            print('%s, steps %s, preemptions %s: ' % (g, k[0], k[3]) + ', '.join('%s %.3f s (%+.2f%% vs %s)' % (c, st.median(times(v)), 100 * (st.median(times(v)) / m0 - 1), base)
+                                                                          for c, v in sorted(cfg.items())))
+
+print('\n## 3. Stock kernels on another schedule')
+for g in ('L4', 'L40S', 'RTX PRO 4500'):
+    rows = [r for r in R if r['gpu'] == g and r.get('prefill_tokens')]
+    stock = [r for r in rows if r['configuration'] in ('stock', 'stock_on_the_TMS_runner')]
+    X = np.array([[float(r['prefill_tokens']), float(r['decode_only_steps'])] for r in stock])
+    y = np.array([st.median(times([r])) for r in stock])
+    c, *_ = np.linalg.lstsq(X, y, rcond=None)
+    print('\n### %s: %.1f us per prompt token, %.2f ms per decode-only step (per run of 4 generations); residuals of the stock runs %s s'
+          % (g, c[0] * 1e6, c[1] * 1e3, np.round(y - X @ c, 3).tolist()))
+    for cfg in ('best_code_found_by_TMS', 'outside_the_compiler', 'decode_size_autotune', 'attention_by_step', 'lm_head_triton'):
+        rr = [r for r in rows if r['configuration'] == cfg]
+        if not rr:
+            print('%s: no scheduler record' % cfg)
+            continue
+        eff = []
+        for r in rr:
+            p = float(r['prefill_tokens']) * c[0] + float(r['decode_only_steps']) * c[1]
+            eff.append(100 * (st.median(times([r])) / p - 1))
+        print('%s: kernels vs stock kernels on the same schedule %s %%' % (cfg, ['%+.2f' % e for e in eff]))
