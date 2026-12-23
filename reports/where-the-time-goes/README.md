@@ -1,6 +1,13 @@
-# Faster steps or fewer steps: where LLM serving time goes
+# Outside the compiler: what else decides LLM serving time
 
 Report page: https://tugw.jp/reports/where-the-time-goes/
+
+Besides the compiled code, the serving time depends on how vLLM sizes its KV cache, which requests it admits, and which kernels it uses outside the compiled graph. The report has two cases:
+
+- **Case 1. Faster steps or fewer steps** (A10G, December 16–17): this folder. Reported in [vLLM RFC #68546](https://github.com/vllm-project/vllm/issues/68546) and [PyTorch #210220](https://github.com/pytorch/pytorch/issues/210220).
+- **Case 2. ZALCR: use all the memory, admit only what can finish, tune the decode kernels** (four GPUs, December 22–23): [`zalcr/`](zalcr/). Five changes outside the compiler (factors [F011](../../factors/F011_decode_size_autotune.md)–[F015](../../factors/F015_reserve_output_at_admission.md)) that beat the best code TMS found on all four GPUs.
+
+## Case 1. Faster steps or fewer steps
 
 The end-to-end time of a batch in vLLM is the number of scheduler steps times the time per step. How many requests run at once, which the KV cache memory decides, sets the number of steps. The kernels set the time per step. Splitting each measurement this way shows which of the two a change actually moved.
 
