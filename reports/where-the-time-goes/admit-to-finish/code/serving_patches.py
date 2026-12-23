@@ -1,23 +1,23 @@
-"""The A, L and R parts of ZALCR, applied to vLLM 0.31.0 in the same process (VLLM_ENABLE_V1_MULTIPROCESSING=0).
+"""Three of the five changes of Case 2 (attention by step, lm_head in Triton, reserve the output at admission), applied to vLLM 0.31.0 in the same process (VLLM_ENABLE_V1_MULTIPROCESSING=0).
 
 Call install() after `import vllm` and before creating the LLM. Each change is switched on by its own environment variable:
 
-  A  ATTENTION_PREFILL_FLASH=1
+  ATTENTION_PREFILL_FLASH=1
       For use with attention_config={"backend": "TRITON_ATTN"}. In steps that contain a prefill (max_query_len > 1) the Triton
       attention backend calls FlashAttention (vllm.vllm_flash_attn.flash_attn_varlen_func) on the same paged KV cache instead.
       Decode-only steps stay on the Triton kernel. Stock vLLM uses FlashAttention for both.
 
-  L  LM_HEAD_TRITON=BN,BK,WARPS,STAGES   (the runs used 64,128,4,5)
+  LM_HEAD_TRITON=BN,BK,WARPS,STAGES   (the runs used 64,128,4,5)
       The lm_head matrix multiply runs as a Triton kernel when the input is 2-D bf16 with at most 16 rows, the weight has more
       than 100,000 rows and there is no bias (decode steps of Llama-3.1-8B: M <= 16, K 4,096, N 128,256). Otherwise cuBLAS as in stock.
 
-  R  RESERVE_OUTPUT_AT_ADMISSION=1
+  RESERVE_OUTPUT_AT_ADMISSION=1
       When the scheduler allocates blocks for a request that is WAITING or PREEMPTED (admission), it also reserves the blocks that
       every running request still needs to finish its output (prompt + max_tokens, capped at max_model_len) and the blocks the new
       request needs for its own output. If they do not fit, the request is not admitted in this step. An admitted request is never
       preempted. Uses the reserved_blocks argument of KVCacheManager.allocate_slots in vLLM 0.31.0.
 
-ZALCR = Z + A + L + C + R. Z is compilation_config={"compile_sizes": [8, 16]} and C is vLLM's own
+The other two are compilation_config={"compile_sizes": [8, 16]} and vLLM's own
 VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0; neither needs code.
 """
 import math

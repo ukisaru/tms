@@ -1,4 +1,4 @@
-"""ZALCR: why it beat the best compiled code. Every number of the ZALCR part of the report, from the per-run CSVs.
+"""Case 2 (admit to finish + tuned decode): why it beat the best compiled code. Every number of Case 2 of the report, from the per-run CSVs.
 
     python analysis/why.py
 
@@ -73,7 +73,7 @@ for g in ('L4', 'L40S', 'RTX PRO 4500'):
     c, *_ = np.linalg.lstsq(X, y, rcond=None)
     print('\n### %s: %.1f us per prompt token, %.2f ms per decode-only step (per run of 4 generations); residuals of the stock runs %s s'
           % (g, c[0] * 1e6, c[1] * 1e3, np.round(y - X @ c, 3).tolist()))
-    for cfg in ('best_code_found_by_TMS', 'ZALCR', 'Z', 'A', 'L'):
+    for cfg in ('best_code_found_by_TMS', 'admit_to_finish_tuned_decode', 'decode_size_autotune', 'attention_by_step', 'lm_head_triton'):
         rr = [r for r in rows if r['configuration'] == cfg]
         if not rr:
             print('%s: no scheduler record' % cfg)
