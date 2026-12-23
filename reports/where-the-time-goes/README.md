@@ -16,7 +16,7 @@ PyTorch 2.13.0, vLLM 0.31.0, Llama-3.1-8B-Instruct, median of 9 timings (3 runs 
 | outside_the_compiler vs. best code | **−0.61%** | **−3.89%** | **−1.73%** | **−2.81%** |
 | first tokens equal to stock (best code / outside) | — / 143 of 143 | 153 / 156 of 156 | 154 / 156 of 156 | 151 / 156 of 156 |
 
-All 9 timings of `outside_the_compiler` are shorter than all 9 of the best code on every GPU. A10G was measured on December 16–17, the other three on December 22–23.
+All 9 timings of `outside_the_compiler` are shorter than all 9 of the best code on every GPU. Answers were checked by the first output token of every request only (a 1-token pass after the timings); later tokens were not compared. A10G was measured on December 16–17, the other three on December 22–23.
 
 ## Why
 
