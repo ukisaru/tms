@@ -100,6 +100,7 @@ python run_case.py --model /path/to/Llama-3.1-8B-Instruct --kw "$(cat ../configs
 |---|---|
 | [`results/four_gpus_runs.csv`](results/four_gpus_runs.csv) | every run on four GPUs (December 22–23): times, KV cache blocks, scheduler steps, preemptions, max running, prompt tokens computed, decode-only steps, first tokens equal to the first stock run. `stock_on_the_TMS_runner`: stock kernels run with the exploration's measuring tool (the runner of the best code) |
 | [`results/a10g_runs.csv`](results/a10g_runs.csv) | the A10G runs of December 16–17 (below) |
+| [`results/raw/`](results/raw/) | every run as measured, one folder per GPU and date: the vLLM log (`.log`: KV cache size, start-up memory, the autotune tables of `decode_size_autotune`), the scheduler record of every step (`.sched.json`: requests running and tokens scheduled per step, preemptions), the result (`.json`: the 3 times, KV cache blocks, first output token and its top-20 log-probabilities, patches applied, reservation counts) and `clocks.csv` (SM clock read before every run). File names: `<configuration>_r<position in the run order>`. The runs of the best code are not included |
 | [`results/stock_first_tokens.json`](results/stock_first_tokens.json) | the first output token of every request in the first stock run of each GPU, to check your weights and workload |
 | [`results/decode_gemm_autotune.csv`](results/decode_gemm_autotune.csv) | the 16-row decode matrix multiplies: best Triton kernel and cuBLAS, from the start-up logs of the first `decode_size_autotune` run |
 

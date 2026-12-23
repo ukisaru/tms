@@ -1,0 +1,20 @@
+time,run,sm_clock_before_run
+12/23 03:04:01,stock_on_the_TMS_runner_r0,720 MHz
+12/23 03:19:49,stock_r1,720 MHz
+12/23 03:32:34,best_code_found_by_TMS_r2,720 MHz
+12/23 03:45:34,decode_size_autotune_r3,720 MHz
+12/23 03:58:29,attention_by_step_r4,720 MHz
+12/23 04:10:51,lm_head_triton_r5,720 MHz
+12/23 04:23:36,admit_to_finish_tuned_decode_r6,720 MHz
+12/23 04:35:42,stock_r7,720 MHz
+12/23 04:48:26,best_code_found_by_TMS_r8,720 MHz
+12/23 05:01:20,decode_size_autotune_r9,720 MHz
+12/23 05:13:33,attention_by_step_r10,720 MHz
+12/23 05:25:47,lm_head_triton_r11,720 MHz
+12/23 05:38:05,admit_to_finish_tuned_decode_r12,720 MHz
+12/23 05:49:48,stock_r13,720 MHz
+12/23 06:02:10,best_code_found_by_TMS_r14,720 MHz
+12/23 06:15:09,decode_size_autotune_r15,720 MHz
+12/23 06:27:28,attention_by_step_r16,720 MHz
+12/23 06:39:44,lm_head_triton_r17,720 MHz
+12/23 06:52:03,admit_to_finish_tuned_decode_r18,720 MHz
