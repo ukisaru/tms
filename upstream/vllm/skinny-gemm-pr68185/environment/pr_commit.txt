@@ -1,0 +1,4 @@
+vLLM PR: https://github.com/vllm-project/vllm/pull/68185
+Head repository: Medhavin38/vllm
+Head commit: ae5ef0727701ab8a63a35d80de4b03ad2e93b4ef (PR updated 2026-12-23T15:01:21Z)
+Files used: vllm/model_executor/kernels/linear/triton_skinny_gemm.py (kernel), vllm/model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py (SM89 table), benchmarks/kernels/benchmark_triton_skinny_gemm.py (timing, tuning grid)

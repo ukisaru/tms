@@ -1,0 +1,136 @@
+gpu,shape,M,impl,detail,max_rel_err,criterion,pass
+L40S,qkv,8,F.linear,cuBLAS,0.003478077007457614,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,8,inductor,Triton template,0.003478077007457614,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,8,pr_tuned,"(16, 32, 128, 4, 3)",0.003478077007457614,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,8,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",0.003478077007457614,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,16,F.linear,cuBLAS,0.0027999007143080235,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,16,inductor,Triton template,0.0027999007143080235,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,16,pr_tuned,"(16, 16, 128, 4, 3)",0.0027999007143080235,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,16,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",0.0027999007143080235,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,40,pr_table,"(32, 32, 128, 4, 5)",0.003148323856294155,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,48,pr_table,"(32, 32, 128, 4, 5)",0.0033514006063342094,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,56,pr_table,"(32, 32, 128, 4, 5)",0.00315461796708405,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,64,pr_table,"(32, 32, 128, 4, 5)",0.0031668005976825953,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,72,pr_table,"(64, 64, 128, 8, 2)",0.0030259108170866966,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,80,pr_table,"(64, 32, 128, 4, 4)",0.003214888507500291,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,88,pr_table,"(64, 64, 128, 8, 2)",0.003157912753522396,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,96,pr_table,"(64, 32, 128, 4, 4)",0.003071123966947198,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,104,pr_table,"(64, 64, 128, 8, 2)",0.0033379439264535904,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,112,pr_table,"(32, 128, 128, 4, 2)",0.0033290970604866743,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,120,pr_table,"(64, 64, 128, 8, 2)",0.003226030617952347,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,128,pr_table,"(64, 64, 128, 8, 2)",0.0034091363195329905,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,168,pr_table,"(64, 64, 128, 4, 2)",0.003044738667085767,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,184,pr_table,"(64, 64, 128, 4, 2)",0.003169821808114648,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,192,pr_table,"(64, 64, 128, 4, 2)",0.0028879675082862377,max|out-ref|/max|ref| < 0.01,True
+L40S,qkv,200,pr_table,"(128, 64, 128, 4, 2)",0.003159178886562586,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,8,F.linear,cuBLAS,0.0020890121813863516,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,8,inductor,Triton template,0.0020890121813863516,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,8,pr_tuned,"(16, 32, 128, 4, 3)",0.0020890121813863516,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,8,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",0.0020890121813863516,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,16,F.linear,cuBLAS,0.0027902612928301096,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,16,inductor,Triton template,0.0027902612928301096,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,16,pr_tuned,"(16, 32, 128, 4, 5)",0.0027902612928301096,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,16,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",0.0027902612928301096,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,48,pr_table,"(32, 32, 128, 4, 5)",0.003351400140672922,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,64,pr_table,"(32, 32, 128, 4, 5)",0.0029284677002578974,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,72,pr_table,"(32, 64, 128, 4, 3)",0.0031984609086066484,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,80,pr_table,"(32, 32, 128, 4, 5)",0.0030261161737143993,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,88,pr_table,"(32, 128, 128, 4, 3)",0.003214889205992222,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,96,pr_table,"(32, 64, 128, 4, 3)",0.003158016363158822,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,104,pr_table,"(64, 64, 128, 4, 2)",0.0030711235012859106,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,112,pr_table,"(64, 64, 128, 4, 2)",0.00331761222332716,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,120,pr_table,"(64, 64, 128, 4, 2)",0.0033766378182917833,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,128,pr_table,"(64, 64, 128, 4, 2)",0.0032260301522910595,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,144,pr_table,"(64, 128, 128, 8, 2)",0.003336050547659397,max|out-ref|/max|ref| < 0.01,True
+L40S,o_proj,192,pr_table,"(64, 128, 128, 8, 2)",0.0031233378686010838,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,8,F.linear,cuBLAS,0.0028987270779907703,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,8,inductor,Triton template,0.0028987270779907703,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,8,pr_tuned,"(16, 64, 128, 4, 2)",0.0028987270779907703,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,8,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",0.0028987270779907703,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,16,F.linear,cuBLAS,0.002960019279271364,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,16,inductor,Triton template,0.002960019279271364,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,16,pr_tuned,"(16, 64, 128, 4, 2)",0.002960019279271364,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,16,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",0.002952441107481718,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,24,pr_table,"(16, 16, 128, 4, 5)",0.003050460945814848,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,32,pr_table,"(16, 16, 128, 4, 5)",0.00308043509721756,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,40,pr_table,"(32, 32, 128, 4, 5)",0.0032125781290233135,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,48,pr_table,"(32, 32, 128, 4, 5)",0.0031917623709887266,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,56,pr_table,"(16, 32, 128, 4, 5)",0.0029627694748342037,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,64,pr_table,"(32, 32, 128, 4, 5)",0.003034446621313691,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,72,pr_table,"(32, 64, 128, 4, 4)",0.0027141855098307133,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,80,pr_table,"(32, 64, 128, 8, 4)",0.0031026466749608517,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,88,pr_table,"(32, 64, 128, 8, 4)",0.003068035002797842,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,96,pr_table,"(32, 64, 128, 4, 4)",0.0029494494665414095,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,104,pr_table,"(64, 64, 128, 4, 3)",0.0028127029072493315,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,112,pr_table,"(64, 64, 128, 8, 3)",0.003009109990671277,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,120,pr_table,"(32, 64, 128, 4, 3)",0.0030366196297109127,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,128,pr_table,"(128, 64, 128, 4, 2)",0.003252043854445219,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,136,pr_table,"(64, 128, 128, 4, 3)",0.002756546251475811,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,152,pr_table,"(64, 64, 128, 8, 3)",0.002772596664726734,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,160,pr_table,"(64, 128, 128, 4, 3)",0.0026044733822345734,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,168,pr_table,"(64, 128, 128, 4, 3)",0.002938091056421399,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,176,pr_table,"(64, 128, 128, 4, 3)",0.002962816273793578,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,184,pr_table,"(64, 128, 64, 8, 4)",0.002889462513849139,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,192,pr_table,"(64, 64, 64, 4, 4)",0.003083971096202731,max|out-ref|/max|ref| < 0.01,True
+L40S,gate_up,208,pr_table,"(128, 64, 128, 4, 3)",0.002932516857981682,max|out-ref|/max|ref| < 0.01,True
+L40S,down,8,F.linear,cuBLAS,0.0019182334654033184,max|out-ref|/max|ref| < 0.01,True
+L40S,down,8,inductor,Triton template,0.0019182334654033184,max|out-ref|/max|ref| < 0.01,True
+L40S,down,8,pr_tuned,"(16, 32, 128, 4, 3)",0.0019182334654033184,max|out-ref|/max|ref| < 0.01,True
+L40S,down,8,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",0.0019182334654033184,max|out-ref|/max|ref| < 0.01,True
+L40S,down,16,F.linear,cuBLAS,0.0020225222688168287,max|out-ref|/max|ref| < 0.01,True
+L40S,down,16,inductor,Triton template,0.0020225222688168287,max|out-ref|/max|ref| < 0.01,True
+L40S,down,16,pr_tuned,"(16, 32, 128, 4, 3)",0.0020225222688168287,max|out-ref|/max|ref| < 0.01,True
+L40S,down,16,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",0.0020225222688168287,max|out-ref|/max|ref| < 0.01,True
+L40S,down,40,pr_table,"(32, 32, 128, 4, 5)",0.0029219030402600765,max|out-ref|/max|ref| < 0.01,True
+L40S,down,48,pr_table,"(32, 32, 128, 4, 5)",0.0032999140676110983,max|out-ref|/max|ref| < 0.01,True
+L40S,down,56,pr_table,"(32, 32, 128, 4, 5)",0.0035444824025034904,max|out-ref|/max|ref| < 0.01,True
+L40S,down,64,pr_table,"(32, 32, 128, 4, 5)",0.002196226269006729,max|out-ref|/max|ref| < 0.01,True
+L40S,down,80,pr_table,"(32, 128, 128, 8, 2)",0.0028903461061418056,max|out-ref|/max|ref| < 0.01,True
+L40S,down,88,pr_table,"(32, 128, 128, 8, 2)",0.0030502036679536104,max|out-ref|/max|ref| < 0.01,True
+L40S,down,104,pr_table,"(64, 64, 128, 4, 2)",0.002502240939065814,max|out-ref|/max|ref| < 0.01,True
+L40S,down,112,pr_table,"(64, 64, 128, 4, 2)",0.0029399641789495945,max|out-ref|/max|ref| < 0.01,True
+L40S,down,128,pr_table,"(64, 64, 128, 4, 2)",0.0031787329353392124,max|out-ref|/max|ref| < 0.01,True
+L40S,down,144,pr_table,"(64, 128, 128, 8, 3)",0.003398528089746833,max|out-ref|/max|ref| < 0.01,True
+L40S,down,152,pr_table,"(64, 128, 128, 4, 2)",0.0031456188298761845,max|out-ref|/max|ref| < 0.01,True
+L40S,down,168,pr_table,"(64, 128, 128, 4, 2)",0.0036194685380905867,max|out-ref|/max|ref| < 0.01,True
+L40S,down,176,pr_table,"(64, 128, 128, 4, 2)",0.0030826632864773273,max|out-ref|/max|ref| < 0.01,True
+L40S,down,192,pr_table,"(64, 128, 128, 4, 2)",0.0031922059133648872,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,8,F.linear,cuBLAS,0.002447238191962242,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,8,inductor,Triton template,0.002447238191962242,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,8,pr_tuned,"(16, 16, 128, 4, 5)",0.002447238191962242,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,8,tms,"lm_head Triton GEMM (64, 128, 4, 5)",0.002447238191962242,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,16,F.linear,cuBLAS,0.0029600844718515873,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,16,inductor,Triton template,0.0029600844718515873,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,16,pr_tuned,"(16, 16, 128, 4, 5)",0.0029600844718515873,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,16,tms,"lm_head Triton GEMM (64, 128, 4, 5)",0.0029600844718515873,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,8,pr_table,"(16, 16, 128, 4, 5)",0.0031402672175318003,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,24,pr_table,"(16, 32, 128, 4, 5)",0.0029428096022456884,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,32,pr_table,"(32, 32, 128, 4, 5)",0.0028880180325359106,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,40,pr_table,"(32, 32, 128, 4, 5)",0.002812313614413142,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,48,pr_table,"(32, 32, 128, 4, 5)",0.003013927023857832,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,56,pr_table,"(32, 32, 128, 4, 5)",0.003029936458915472,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,64,pr_table,"(32, 32, 128, 4, 5)",0.002941001672297716,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,72,pr_table,"(32, 64, 128, 8, 4)",0.002618662314489484,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,80,pr_table,"(32, 64, 128, 4, 4)",0.0028827108908444643,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,88,pr_table,"(32, 128, 128, 8, 3)",0.002876183483749628,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,96,pr_table,"(32, 64, 128, 4, 4)",0.0028007582295686007,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,104,pr_table,"(64, 128, 128, 8, 3)",0.002949167974293232,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,112,pr_table,"(64, 128, 128, 8, 3)",0.0028861539904028177,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,120,pr_table,"(64, 128, 128, 8, 3)",0.0029857263434678316,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,128,pr_table,"(64, 128, 128, 4, 3)",0.002883472479879856,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,136,pr_table,"(64, 128, 128, 4, 3)",0.0028759522829204798,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,144,pr_table,"(64, 128, 128, 4, 3)",0.0027387989684939384,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,152,pr_table,"(64, 128, 128, 4, 3)",0.002944178879261017,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,160,pr_table,"(64, 128, 128, 4, 3)",0.002738518640398979,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,168,pr_table,"(64, 128, 128, 4, 3)",0.0027870191261172295,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,176,pr_table,"(64, 128, 128, 8, 3)",0.0025793707463890314,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,184,pr_table,"(64, 128, 128, 4, 3)",0.002749587642028928,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,192,pr_table,"(64, 128, 128, 4, 3)",0.0029116221703588963,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,200,pr_table,"(128, 64, 128, 4, 2)",0.002830763580277562,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,208,pr_table,"(64, 128, 128, 4, 3)",0.00283426302485168,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,216,pr_table,"(128, 64, 128, 4, 2)",0.0028186922427266836,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,224,pr_table,"(128, 64, 128, 4, 2)",0.002828022697940469,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,232,pr_table,"(128, 64, 64, 8, 4)",0.0026571943890303373,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,240,pr_table,"(128, 64, 128, 8, 2)",0.0028890587855130434,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,248,pr_table,"(128, 128, 64, 8, 3)",0.0027669568080455065,max|out-ref|/max|ref| < 0.01,True
+L40S,lm_head,256,pr_table,"(128, 128, 64, 8, 4)",0.0026254637632519007,max|out-ref|/max|ref| < 0.01,True

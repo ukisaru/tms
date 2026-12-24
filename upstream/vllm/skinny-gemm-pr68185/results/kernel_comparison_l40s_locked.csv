@@ -1,0 +1,101 @@
+gpu,clock,shape,M,N,K,condition,impl,note,status,median_us,min_us,max_us,n,vs_f_linear_pct,other_gpu_processes
+L40S,locked 1200 MHz,qkv,8,6144,4096,A_dram,F.linear,cuBLAS,measured,75.25,75.21,75.28,6,0.0,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,A_dram,inductor,Triton template,measured,73.16,73.16,73.17,6,-2.77,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,A_dram,pr_table,"no entry in the PR table for (N=6144, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,72.1,72.1,72.11,6,-4.18,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,72.29,72.26,72.35,6,-3.92,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,B_reuse,F.linear,cuBLAS,measured,40.13,40.08,40.22,6,0.0,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,B_reuse,inductor,Triton template,measured,28.23,28.21,28.25,6,-29.64,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,B_reuse,pr_table,"no entry in the PR table for (N=6144, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,24.33,24.32,24.35,6,-39.36,0
+L40S,locked 1200 MHz,qkv,8,6144,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,36.36,36.28,36.4,6,-9.38,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,A_dram,F.linear,cuBLAS,measured,75.27,75.24,75.29,6,0.0,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,A_dram,inductor,Triton template,measured,73.24,73.22,73.26,6,-2.71,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,A_dram,pr_table,"no entry in the PR table for (N=6144, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,72.16,72.15,72.17,6,-4.14,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,71.82,71.8,71.86,6,-4.59,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,B_reuse,F.linear,cuBLAS,measured,41.72,41.7,41.74,6,0.0,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,B_reuse,inductor,Triton template,measured,27.96,27.93,27.97,6,-32.97,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,B_reuse,pr_table,"no entry in the PR table for (N=6144, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,27.68,27.64,27.69,6,-33.66,0
+L40S,locked 1200 MHz,qkv,16,6144,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,41.64,41.57,41.68,6,-0.18,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,A_dram,F.linear,cuBLAS,measured,52.75,52.73,52.78,6,0.0,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,A_dram,inductor,Triton template,measured,48.56,48.55,48.57,6,-7.95,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,A_dram,pr_table,"no entry in the PR table for (N=4096, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,48.88,48.87,48.89,6,-7.34,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,49.06,49.04,49.07,6,-7.0,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,B_reuse,F.linear,cuBLAS,measured,35.06,35.05,35.07,6,0.0,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,B_reuse,inductor,Triton template,measured,18.05,18.05,18.05,6,-48.52,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,B_reuse,pr_table,"no entry in the PR table for (N=4096, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,17.57,17.56,17.57,6,-49.9,0
+L40S,locked 1200 MHz,o_proj,8,4096,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,28.85,28.84,28.89,6,-17.71,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,A_dram,F.linear,cuBLAS,measured,52.8,52.78,52.8,6,0.0,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,A_dram,inductor,Triton template,measured,48.53,48.52,48.53,6,-8.08,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,A_dram,pr_table,"no entry in the PR table for (N=4096, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 3)",measured,48.91,48.89,48.92,6,-7.37,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,48.58,48.57,48.59,6,-7.99,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,B_reuse,F.linear,cuBLAS,measured,35.84,35.83,35.85,6,0.0,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,B_reuse,inductor,Triton template,measured,17.72,17.7,17.73,6,-50.56,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,B_reuse,pr_table,"no entry in the PR table for (N=4096, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 3)",measured,22.94,22.93,22.95,6,-36.0,0
+L40S,locked 1200 MHz,o_proj,16,4096,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 1, 4, 2, 'none', 'workspace')",measured,32.9,32.88,32.91,6,-8.2,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,A_dram,F.linear,cuBLAS,measured,332.34,332.19,332.39,6,0.0,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,A_dram,inductor,Triton template,measured,329.4,329.34,329.51,6,-0.89,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,A_dram,pr_table,"no entry in the PR table for (N=28672, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 128, 128, 8, 2)",measured,328.95,328.87,328.96,6,-1.02,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",measured,319.85,319.71,320.02,6,-3.76,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,B_reuse,F.linear,cuBLAS,measured,332.48,332.37,332.56,6,0.0,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,B_reuse,inductor,Triton template,measured,329.13,329.13,329.18,6,-1.01,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,B_reuse,pr_table,"no entry in the PR table for (N=28672, K=4096, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 128, 128, 8, 2)",measured,328.54,328.48,328.57,6,-1.18,0
+L40S,locked 1200 MHz,gate_up,8,28672,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",measured,319.85,319.69,319.95,6,-3.8,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,A_dram,F.linear,cuBLAS,measured,335.03,334.95,335.09,6,0.0,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,A_dram,inductor,Triton template,measured,330.96,330.92,331.26,6,-1.21,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,A_dram,pr_table,"no entry in the PR table for (N=28672, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 128, 128, 8, 2)",measured,330.41,330.36,330.75,6,-1.38,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",measured,319.8,319.66,319.98,6,-4.54,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,B_reuse,F.linear,cuBLAS,measured,335.55,335.43,335.67,6,0.0,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,B_reuse,inductor,Triton template,measured,331.4,331.23,331.55,6,-1.24,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,B_reuse,pr_table,"no entry in the PR table for (N=28672, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 128, 128, 8, 2)",measured,330.54,330.46,330.55,6,-1.49,0
+L40S,locked 1200 MHz,gate_up,16,28672,4096,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (16, 512, 4, 4, 1, 'evict_first', 'atomic_fp32')",measured,319.4,319.28,319.52,6,-4.81,0
+L40S,locked 1200 MHz,down,8,4096,14336,A_dram,F.linear,cuBLAS,measured,169.36,169.34,170.91,6,0.0,0
+L40S,locked 1200 MHz,down,8,4096,14336,A_dram,inductor,Triton template,measured,169.7,169.19,169.83,6,0.2,0
+L40S,locked 1200 MHz,down,8,4096,14336,A_dram,pr_table,"no entry in the PR table for (N=4096, K=14336, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,down,8,4096,14336,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,165.22,165.21,165.48,6,-2.45,0
+L40S,locked 1200 MHz,down,8,4096,14336,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",measured,161.46,161.38,161.55,6,-4.66,0
+L40S,locked 1200 MHz,down,8,4096,14336,B_reuse,F.linear,cuBLAS,measured,168.67,168.66,168.69,6,0.0,0
+L40S,locked 1200 MHz,down,8,4096,14336,B_reuse,inductor,Triton template,measured,169.0,168.82,169.15,6,0.2,0
+L40S,locked 1200 MHz,down,8,4096,14336,B_reuse,pr_table,"no entry in the PR table for (N=4096, K=14336, M=8)",not measured,,,,0,,0
+L40S,locked 1200 MHz,down,8,4096,14336,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,164.82,164.8,164.86,6,-2.28,0
+L40S,locked 1200 MHz,down,8,4096,14336,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",measured,160.85,160.79,160.9,6,-4.64,0
+L40S,locked 1200 MHz,down,16,4096,14336,A_dram,F.linear,cuBLAS,measured,169.85,169.79,170.38,6,0.0,0
+L40S,locked 1200 MHz,down,16,4096,14336,A_dram,inductor,Triton template,measured,167.22,167.16,167.64,6,-1.55,0
+L40S,locked 1200 MHz,down,16,4096,14336,A_dram,pr_table,"no entry in the PR table for (N=4096, K=14336, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,down,16,4096,14336,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,165.75,165.68,166.2,6,-2.41,0
+L40S,locked 1200 MHz,down,16,4096,14336,A_dram,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",measured,160.92,160.83,160.94,6,-5.25,0
+L40S,locked 1200 MHz,down,16,4096,14336,B_reuse,F.linear,cuBLAS,measured,169.02,169.0,169.06,6,0.0,0
+L40S,locked 1200 MHz,down,16,4096,14336,B_reuse,inductor,Triton template,measured,168.32,168.22,168.39,6,-0.41,0
+L40S,locked 1200 MHz,down,16,4096,14336,B_reuse,pr_table,"no entry in the PR table for (N=4096, K=14336, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,down,16,4096,14336,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 32, 128, 4, 3)",measured,165.28,165.25,165.3,6,-2.21,0
+L40S,locked 1200 MHz,down,16,4096,14336,B_reuse,tms,"Y_10 gemv (BN, BK, split_k, warps, stages, evict, reduce) = (32, 512, 1, 8, 1, 'evict_first', 'workspace')",measured,160.33,160.31,160.35,6,-5.14,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,A_dram,F.linear,cuBLAS,measured,1466.42,1466.01,1466.68,6,0.0,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,A_dram,inductor,Triton template,measured,1452.28,1452.19,1452.95,6,-0.96,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,A_dram,pr_table,"PR table entry (16, 16, 128, 4, 5)",measured,1442.93,1442.76,1443.12,6,-1.6,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 5)",measured,1442.96,1442.82,1443.12,6,-1.6,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,A_dram,tms,"lm_head Triton GEMM (64, 128, 4, 5)",measured,1451.01,1450.78,1451.16,6,-1.05,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,B_reuse,F.linear,cuBLAS,measured,1466.33,1465.75,1466.47,6,0.0,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,B_reuse,inductor,Triton template,measured,1452.63,1452.06,1452.98,6,-0.93,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,B_reuse,pr_table,"PR table entry (16, 16, 128, 4, 5)",measured,1442.16,1441.92,1442.74,6,-1.65,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 5)",measured,1442.38,1441.72,1442.53,6,-1.63,0
+L40S,locked 1200 MHz,lm_head,8,128256,4096,B_reuse,tms,"lm_head Triton GEMM (64, 128, 4, 5)",measured,1451.19,1450.73,1451.29,6,-1.03,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,A_dram,F.linear,cuBLAS,measured,1481.7,1481.37,1482.11,6,0.0,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,A_dram,inductor,Triton template,measured,1464.08,1463.96,1464.22,6,-1.19,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,A_dram,pr_table,"no entry in the PR table for (N=128256, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,A_dram,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 5)",measured,1456.72,1456.54,1457.0,6,-1.69,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,A_dram,tms,"lm_head Triton GEMM (64, 128, 4, 5)",measured,1464.9,1464.81,1465.14,6,-1.13,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,B_reuse,F.linear,cuBLAS,measured,1481.4,1480.99,1481.65,6,0.0,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,B_reuse,inductor,Triton template,measured,1463.83,1463.53,1464.06,6,-1.19,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,B_reuse,pr_table,"no entry in the PR table for (N=128256, K=4096, M=16)",not measured,,,,0,,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,B_reuse,pr_tuned,"PR kernel, best of the PR grid (35 valid configs) tuned here: (16, 16, 128, 4, 5)",measured,1456.52,1456.33,1456.69,6,-1.68,0
+L40S,locked 1200 MHz,lm_head,16,128256,4096,B_reuse,tms,"lm_head Triton GEMM (64, 128, 4, 5)",measured,1464.55,1464.37,1464.93,6,-1.14,0
